@@ -795,8 +795,10 @@ button{-webkit-appearance:none;appearance:none}
 .daytab{padding:4px;overflow-wrap:anywhere}
 .daytab.cur{background:var(--blue);border-color:var(--blue);color:#fff}
 .daytab.done::after{content:" ✓"}
+@media(max-width:999px){
+  .daytabs.on{grid-template-columns:repeat(3,minmax(0,1fr))}   /* the bigger tab text fits three a row on an upright iPad */
+}
 @media(max-width:680px){
-  .daytabs.on{grid-template-columns:repeat(3,minmax(0,1fr))}
   .navbtn.pybtn{margin-left:0}
 }
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -813,7 +815,8 @@ button{-webkit-appearance:none;appearance:none}
 .stepn,.barrow .rnd{font:750 18px/1.25 var(--body);color:var(--mute)}
 .wrap .panel{display:block;min-height:0;padding:clamp(14px,2.5vw,24px);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #254d430b;background:var(--card)}
 .two,.lcol,.rcol{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;gap:12px}
-@media(min-width:700px){
+/* two halves only on a screen wider than tall (the owner, 2026-12-01: on an upright iPad the left box became a long strip); talk-engine.js WIDE matches this */
+@media(min-width:700px) and (min-aspect-ratio:1/1){
   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
   .learnp .two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}
 }
@@ -955,15 +958,20 @@ body{font-size:22px}
 @media(min-width:700px) and (min-height:560px){
   .wrap .panel.fill{display:flex;flex-direction:column;min-height:calc(100vh - var(--ptop,200px) - 32px);min-height:calc(100dvh - var(--ptop,200px) - 32px)}
   .panel.fill>.two{flex:1 1 auto}
-  .learnp.fill>.two{align-items:stretch}
+  .learnp.fill>.two{align-items:center;justify-content:space-evenly}   /* the picture box keeps its own height; upright, the two blocks spread down the card */
   .learnp.fill .lcol{justify-content:center;gap:18px}
   .learnp.fill .rcol{justify-content:center;gap:26px}
   .learnp.fill .learndock{padding-top:14px}
-  .panel.fill .qbox{align-items:stretch}
+  .panel.fill .qbox{align-items:center;align-content:center;justify-content:center;gap:24px}   /* the question and the answers side by side in the middle (the owner, 2026-12-01) */
   .panel.fill .qbox .lcol{gap:20px}
-  .panel.fill .qbox .ldock{margin-top:auto}
   .panel.fill .qbox .rcol{justify-content:center;gap:18px}
   .panel.fill .qbox .opts{gap:14px}
+}
+/* an upright iPad has room to spare: a bigger picture and sentence on the learn card */
+@media(min-width:700px) and (min-height:560px) and (max-aspect-ratio:1/1){
+  .learnp.fill .lcol{padding:24px}
+  .learnp.fill .bigemoji{font-size:clamp(60px,9vw,92px)}
+  .learnp.fill .learnsent{font-size:clamp(46px,7.5vw,74px)}
 }
 </style>
 <style>
@@ -2021,9 +2029,9 @@ function learn(D, S, done) {   // five cards: the picture and the English on the
   }
   card();
 }
-/* two halves (from 700 px): the answer and Next go under the question on the left, so the answers on the right have the room (the owner, 2026-11-30);
-   narrower, they stay at the bottom of the card. Turning the screen across 700 px moves them. */
-var WIDE = window.matchMedia ? matchMedia('(min-width:700px)') : null, curDock = null;
+/* two halves (from 700 px, on a screen wider than tall): the answer and Next go under the question on the left, so the answers on the right have the room (the owner, 2026-11-30);
+   narrower or upright, they stay at the bottom of the card. Turning the screen moves them. */
+var WIDE = window.matchMedia ? matchMedia('(min-width:700px) and (min-aspect-ratio:1/1)') : null, curDock = null;
 function placeDock() {
   if (!curDock || !curDock.p.isConnected) return;
   var c = curDock, wide = WIDE && WIDE.matches && c.L;
@@ -2078,7 +2086,7 @@ var upTo = null;   // where the top-left button goes back to: the weeks from a w
 function setUp(label, fn) { var b = document.getElementById('lvbtn'); upTo = fn; b.hidden = !fn; if (fn) b.innerHTML = '◀ ' + label; }
 document.getElementById('lvbtn').onclick = function () { if (upTo) afterVoice(upTo, this); };
 function weekOf(D) { return WEEKS.filter(function (W) { return W.n === D.week; })[0]; }
-function weekName(W) { var i = W.title.indexOf(': '); return { n: i < 0 ? W.title : W.title.slice(0, i), sub: i < 0 ? '' : W.title.slice(i + 2) }; }   // 'Week 2: everyday life' → Week 2 / everyday life
+function weekName(W) { var i = W.title.indexOf(': '), sub = i < 0 ? '' : W.title.slice(i + 2); return { n: i < 0 ? W.title : W.title.slice(0, i), sub: sub.charAt(0).toUpperCase() + sub.slice(1) }; }   // 'Week 2: everyday life' → Week 2 / Everyday life (a capital on its own line: the owner, 2026-12-01)
 function daysOf(W) { return W.days.concat(W.review ? [W.review] : []); }
 function leave() { closePopups(); hideTabs(); app.classList.remove('big'); app.removeAttribute('data-step'); app.innerHTML = ''; curFill = null; showTotal(); window.scrollTo(0, 0); }
 function menu() {
