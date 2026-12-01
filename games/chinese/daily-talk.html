@@ -441,7 +441,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Daily Talk · 日常对话</title>
 <meta name="theme-color" content="#0f766e">
-<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
 /* The shared look of every Chinese lesson game. A lesson sets its own colours (--page, --blue, --blue-s, --blue-d) and its .opt::before. */
 :root{
@@ -779,262 +778,133 @@ button{-webkit-appearance:none;appearance:none}
 .pnote{font-size:15px;color:var(--mute);margin-top:12px}
 </style>
 <style>
-/* Daily Talk 日常对话: the look of the sentence game. Used together with _engine/chinese-engine.css (the shared buttons, cards, boxes). */
-.weekh{margin:22px 0 -4px;font-size:22px;color:var(--blue-d)}
+/* Daily Talk layout. The shared stylesheet supplies the writing and readings dialogs. */
+.top{width:100%;max-width:1040px;margin:0 auto;padding:10px clamp(12px,3vw,28px);background:transparent;border-bottom:1px solid var(--line);gap:8px}
+.top h1{flex:1 1 auto;font-size:clamp(19px,2.4vw,24px)}
+.top .stamps{font:750 15px/1.4 var(--body);padding:5px 10px}
+.wrap,.wrap.big,.navrow,.daytabs{width:100%;max-width:1040px;margin:0 auto;padding-inline:clamp(12px,3vw,28px)}
+.wrap{--ens:clamp(17px,2vw,21px);--eng:15px;padding-block:12px 24px}
+.navrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
+.navbtn,.daytab{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--blue-d);font:750 15px/1.25 var(--body);text-decoration:none}
+.navbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px}
+.navbtn.pybtn{margin-left:auto}
+.navbtn.waiting{opacity:.7}
+.pybtn[aria-pressed="false"]{background:var(--blue-s)}
+.daytabs{display:none;gap:6px;padding-top:8px}
+.daytabs.on{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.daytab{padding:4px;overflow-wrap:anywhere}
+.daytab.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.daytab.done::after{content:" ✓"}
+@media(max-width:680px){
+  .daytabs.on{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .navbtn.pybtn{margin-left:0}
+}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.hero{text-align:left;padding:12px 0 4px}
+.hero .big{display:none}
+.hero p{max-width:62ch;margin:8px 0 0}
+.weekh{margin:18px 0 0;font-size:21px;color:var(--blue-d)}
+.lv{min-width:0;border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.lv .n{width:44px;height:44px;border-radius:10px;font-size:20px}
+.lv h3{font-size:18px}
 .lv p{overflow-wrap:anywhere}
-.stephead{font:800 20px var(--display);color:var(--blue-d);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
-.stephead .rnd{font:800 15px var(--display);color:#b3261e;background:#ffe9e7;border-radius:999px;padding:2px 12px}
-.qbox{display:flex;flex-direction:column;align-items:center}
-.enq{font:700 24px/1.35 var(--body);color:var(--ink);margin:8px auto 0;max-width:620px}
-.enq.small{font-size:20px;color:var(--mute)}
-/* a sentence with its pinyin over every word */
-.sent{display:inline-block;line-height:1.1;text-align:center}
-.wd{display:inline-flex;flex-direction:column;align-items:center;margin:0 5px;vertical-align:bottom}
-.wp{display:block;font:800 .42em/1.2 var(--display);color:var(--blue);letter-spacing:0;white-space:nowrap}
-.wh{display:block;font-size:1em;line-height:1.15}
-.wend{display:inline-block;vertical-align:bottom;margin-left:1px;line-height:1.15}
-.sentline{font-size:44px;margin:8px 0 2px;overflow-wrap:anywhere}
-.sent.right .wh{color:var(--green)}
-.bigemoji{font-size:84px;margin:2px 0 6px}
-.learnp .starbox{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px auto 0;background:#fffaf0;border:3px solid #e9c46a;border-radius:18px;padding:8px 14px;max-width:520px}
-.stlab{font:800 16px var(--display);color:#b7791f}
-.starc{border:0;background:#fff;border-radius:14px;padding:4px 14px;display:inline-flex;align-items:center;gap:12px;box-shadow:0 3px 0 #e9c46a}
-.starc .big1{font-size:46px;line-height:1.1;color:var(--red)}
-.starc .sp{font:800 20px var(--display);color:var(--ink)}
-.sayit{font:800 20px var(--display);color:var(--blue-d);flex-basis:100%;text-align:center;order:-1}
-.bigspeak{min-width:64px;min-height:64px;font-size:30px}
-.askline{display:flex;align-items:center;justify-content:center;gap:12px;font-size:38px;margin-top:6px}
-.opts.col{flex-direction:column;align-items:center;gap:12px;width:100%}
-.opt.pic{width:130px;height:120px;font-size:68px}
-.opt.cn{font-size:34px;line-height:1.1;height:auto;min-height:92px;width:100%;max-width:640px;justify-content:center;padding:8px 14px}
-.opt.cn .wp{font-size:.4em}
-.opt.cn::before{display:none}
-.opt.ok .wh,.opt.ok .wp{color:var(--green)}
+.barrow{flex-wrap:wrap;gap:8px}
+.barrow .bar{min-width:48px;height:7px;background:var(--blue-s);box-shadow:none}
+.stepn,.barrow .rnd{font:750 15px/1.25 var(--body);color:var(--mute)}
+.wrap .panel{display:block;min-height:0;padding:clamp(14px,2.5vw,24px);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #254d430b;background:var(--card)}
+.two,.lcol,.rcol{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;gap:12px}
+@media(min-width:700px){
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+  .learnp .two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}
+}
+.qbox .lcol>.say{align-self:stretch;margin:0;text-align:left;font:800 clamp(17px,2vw,21px)/1.3 var(--body);color:var(--blue-d)}
+.enq{max-width:100%;margin:0;color:var(--ink);font:750 var(--ens)/1.4 var(--body);overflow-wrap:anywhere}
+.enq[role="button"]{display:grid;place-items:center;min-height:44px;border-radius:8px}
+.bigemoji{font-size:clamp(36px,6vw,56px);margin:0}
+.learnp .lcol{padding:12px;border-radius:12px;background:var(--blue-s);gap:5px}
+.sentrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:100%}
+.sentline,.askline,.hintslot{max-width:100%;font-size:clamp(27px,4vw,37px);line-height:1.18}
+.learnsent{font-size:clamp(32px,4.7vw,50px)}
+.sent{display:inline-block;max-width:100%;line-height:1.15;text-align:center}
+.wd{display:inline-flex;max-width:100%;flex-direction:column;align-items:center;margin:0 .1em;vertical-align:bottom}
+.wp,.cm .spy{display:block;font:750 15px/1.25 var(--body);color:var(--blue);letter-spacing:0}
+.wh{display:block;line-height:1.2}
+.nbw{display:inline-block;max-width:100%;white-space:nowrap}
+.wend{display:inline-block;vertical-align:bottom;line-height:1.2}
+.wendg{display:inline-flex;flex-direction:column;align-items:flex-start}
+.wendg .wg{visibility:hidden}
+.wg{display:block;font:750 var(--eng)/1.2 var(--body);color:var(--accent);margin-bottom:2px;white-space:normal}
+.nopy .wp,.nopy .spy,.nopy .pyhelp{display:none}
+.sent.right .wh,.opt.ok .wh,.opt.ok .wp{color:var(--green)}
 .opt.no .wh,.opt.no .wp{color:var(--red)}
-.tile{padding:4px 12px;min-height:76px}
-.tl{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
-.tl .wp{font-size:.5em}
-.bline .tile{background:#fff}
-.bline{min-height:96px}
-.fb{min-height:34px}
-.panel .row:last-of-type{margin-top:14px}
-@media (min-width:600px){
-  .big .sentline{font-size:60px}
-  .big .askline{font-size:48px}
-  .big .bigemoji{font-size:100px}
-  .big .enq{font-size:30px}.big .enq.small{font-size:24px}
-  .big .opt.pic{width:150px;height:134px;font-size:76px}
-  .big .opt.cn{font-size:42px;max-width:760px}
-  .big .tile{min-height:92px;font-size:42px}
-  .big .starc .big1{font-size:56px}
-}
-/* a card is a column of its own so everything stays on one screen: tighter when the screen is short */
-@media (max-height:760px){
-  .big .sentline{font-size:48px}.big .bigemoji{font-size:72px}.big .enq{font-size:26px}
-  .big .opt.pic{height:110px}.big .opt.cn{min-height:76px;font-size:36px}
-}
-.bline{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
-.starc .poly,.sent.right .poly{color:inherit}
-.opt.ok .poly,.opt.no .poly{color:inherit}
-/* the pinyin switch */
-.nopy .wp,.nopy .spy{display:none}
-/* a clear row to go back (the owner, 2026-11-22): to the list of days, or to the Chinese part of the home page; and the pinyin switch */
-.navrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%;max-width:1280px;margin:0 auto;padding:10px 16px 0}
-.navbtn{display:inline-flex;align-items:center;min-height:54px;border:3px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:0 20px;font:800 20px var(--display);white-space:nowrap;text-decoration:none;box-shadow:0 4px 0 var(--blue-s)}
-.navbtn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--blue-s)}
-.navbtn.waiting{opacity:.55}
-.navbtn.pybtn{margin-left:auto;font-size:18px}
-.pybtn[aria-pressed="false"]{background:var(--blue);color:#fff}
-/* two halves (the owner, 2026-11-22): on a wide screen the card is split, the picture or the question on the left, the sentence or the answers on the right, with big type */
-.two{display:flex;flex-direction:column;align-items:center;width:100%}
-.lcol,.rcol{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
-@media (min-width:800px){
-  .wrap.big{max-width:1280px}
-  .big .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:44px;align-items:center}
-  .big .sentline{font-size:80px;margin:0 0 8px}
-  .big .bigemoji{font-size:150px;margin:0}
-  .big .enq{font-size:38px;margin-top:6px}.big .enq.small{font-size:30px}
-  .big .askline{font-size:66px;flex-wrap:wrap}
-  .big .opt.pic{width:150px;height:136px;font-size:84px}
-  .big .opt{width:140px;height:124px;font-size:76px}
-  .big .opt.cn{font-size:46px;min-height:104px;max-width:none}
-  .big .opts{margin-top:0}
-  .big .tile{min-height:104px;font-size:54px;padding:4px 14px}
-  .big .bline{min-height:120px;max-width:none}
-  .big .starc .big1{font-size:68px}.big .starc .sp{font-size:26px}.big .stlab{font-size:19px}
-  .big .sayit{font-size:24px}
-  .big .say{font-size:22px}
-  .big .btn{font-size:28px;min-height:68px}
-  .big .bigspeak{min-width:84px;min-height:84px;font-size:40px}
-  .big .stephead{font-size:24px}
-}
-@media (min-width:800px) and (max-height:860px){
-  .big .sentline{font-size:76px}.big .bigemoji{font-size:128px}
-  .big .enq{font-size:34px}.big .enq.small{font-size:28px}
-  .big .askline{font-size:60px}
-  .big .opt.pic{width:140px;height:126px;font-size:78px}
-  .big .opt{width:132px;height:116px;font-size:70px}
-  .big .opt.cn{font-size:42px;min-height:92px}
-  .big .tile{min-height:96px;font-size:50px}
-  .big .bline{min-height:108px}
-  .big .starc .big1{font-size:62px}
-  .big .btn{font-size:26px;min-height:64px}
-  .big .bigspeak{min-width:76px;min-height:76px;font-size:36px}
-}
-@media (min-width:600px){.big .panel{min-height:calc(100vh - 330px);min-height:calc(100dvh - 330px)}}   /* the row of back buttons above takes some of the screen */
-@media (min-width:800px) and (max-height:860px){
-  .big .panel{padding-top:10px;padding-bottom:12px}
-  .big .sentline{font-size:70px;margin-bottom:4px}
-  .big .panel .row:last-of-type{margin-top:6px}
-  .big .say{margin-bottom:4px}
-  .big .learnp .starbox{margin-top:8px}
-  .big .bigemoji{font-size:120px}
-}
-@media (min-width:800px){.big .sentline.long{font-size:60px}}
-.nopy .pyhelp{display:none}
-.nbw{white-space:nowrap}
-@media (max-width:480px){   /* a phone: smaller back buttons, so they take one or two rows, and three pictures fit in a row */
-  .navbtn{min-height:44px;font-size:16px;padding:0 12px}.navbtn.pybtn{margin-left:0;font-size:15px}
-  .opt.pic{width:104px;height:100px;font-size:56px}
-}
-/* the learn card (the owner, 2026-11-22): picture, sentence and English on the left; a 田字格 to write the character on the right; Back / Next along the bottom */
-.learnp .bigemoji{font-size:84px}
-.sayrow{margin-top:8px;flex-wrap:nowrap}
-.sayrow .sayit{flex-basis:auto;order:0;text-align:left;font-size:20px}
-.learnnav{margin-top:10px}
-.wbox2{display:flex;flex-direction:column;align-items:center;width:100%}
-.wlab2{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 8px;font:800 18px var(--display);color:var(--mute)}
-.wlab2 .starc .big1{font-size:40px;color:var(--blue)}.wlab2 .starc .sp{font-size:20px}
-.wbox2 .wmsg{min-height:24px;margin:6px 0 0;font-size:17px;text-align:center}
-.wbox2 .wbtns{margin-top:8px}
-@media (min-width:700px){
-  .big .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:36px;align-items:center}
-  .big .wbtns .btn{min-height:50px;font-size:20px;padding:4px 16px}
-  .big .wlab2 .starc .big1{font-size:50px}
-  .big .learnnav .btn{min-height:60px;font-size:24px}
-}
-/* tapping a character */
-.wch{cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:rgba(15,118,110,.25)}
+.sent.gl .poly,.bline.glb .poly{display:inline-block;line-height:1}
+.opt.ok .poly,.opt.no .poly,.sent.right .poly,.starc .poly{color:inherit}
+.wch,.sent,.enq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wch{display:inline-grid;min-width:44px;min-height:44px;place-items:center;cursor:pointer;border-radius:7px}
 .wch:active{background:var(--blue-s)}
-.tapnote{margin:6px 0 0;font:800 18px var(--display);color:var(--blue-d)}
-.writepop .ask-box.wbig{max-width:520px;width:100%;padding:18px 16px 14px}
-.writepop .wlab2{margin-top:4px;padding:0 40px}
-.btn.small{min-height:44px;font-size:17px;padding:4px 16px}
-@media (min-width:700px) and (max-height:860px){.big .learnp .bigemoji{font-size:108px}.big .learnsent{font-size:80px}.big .learnsent.long{font-size:62px}.big .learnp .enq{font-size:36px}}
-/* the answer and the Next button stay on the screen (the owner, 2026-11-22: on an iPad with the browser bars showing, Next was below the screen after building a sentence) */
-.dock{position:sticky;bottom:0;z-index:4;background:rgba(255,255,255,.97);margin:6px -12px -12px;padding:4px 12px 12px;border-radius:0 0 22px 22px}
-.dock .fb{margin-top:4px}
-.dock .row{margin-top:4px}
-@media (min-width:700px) and (max-height:800px){   /* a short screen: landscape iPad with the browser bars showing */
-  .navrow{padding-top:6px}.navbtn{min-height:44px;font-size:17px;padding:0 16px}.navbtn.pybtn{font-size:16px}
-  .top{padding-top:6px;padding-bottom:6px}
-  .big .sentline{font-size:56px}.big .learnsent{font-size:64px}.big .learnsent.long{font-size:52px}.big .askline{font-size:46px}
-  .big .bigemoji,.big .learnp .bigemoji{font-size:80px}
-  .big .enq,.big .learnp .enq{font-size:28px}.big .enq.small{font-size:24px}
-  .big .opt.pic{width:112px;height:100px;font-size:60px}.big .opt{width:108px;height:94px;font-size:56px}
-  .big .opt.cn{font-size:34px;min-height:70px}
-  .big .tile{min-height:76px;font-size:40px}.big .bline{min-height:84px}
-  .big .btn{font-size:22px;min-height:54px}.big .learnnav .btn{min-height:54px;font-size:22px}
-  .big .bigspeak{min-width:64px;min-height:64px;font-size:30px}
-  .big .stephead{font-size:19px;margin-bottom:4px}
-  .big .panel{padding-top:8px}
-  .big .say{font-size:18px;margin-bottom:2px}
-}
-.qdock{min-height:120px}   /* room kept for the answer and Next, so the card does not jump when an answer is given */
-/* the answers of "hear it": the picture and its English, stacked */
-.opt.picopt{display:flex;align-items:center;justify-content:flex-start;gap:16px;width:100%;max-width:640px;height:auto;min-height:84px;padding:6px 16px;text-align:left}
-.picopt .pe{font-size:54px;line-height:1;flex:0 0 auto;font-family:var(--body)}
-.picopt .pt{font:700 26px/1.25 var(--body);color:var(--ink)}
-.opt.picopt.ok .pt{color:var(--green)}.opt.picopt.no .pt{color:var(--red)}
-@media (min-width:700px){
-  .big .opt.picopt{width:100%;max-width:none;height:auto;min-height:100px;font-size:inherit}
-  .big .picopt .pe{font-size:64px}.big .picopt .pt{font-size:32px}
-}
-@media (min-width:700px) and (max-height:800px){
-  .big .opt.picopt{min-height:80px}.big .picopt .pe{font-size:50px}.big .picopt .pt{font-size:26px}
-}
-@media (max-width:480px){.opt.picopt{min-height:72px}.picopt .pe{font-size:44px}.picopt .pt{font-size:21px}}
-/* "listen again" is a button with words; the prompt to speak sits with the button that moves on */
-.listenbtn{min-height:52px;font-size:20px}
-.sayit2{flex-basis:100%;margin:0 0 2px;text-align:center;font:800 20px var(--display);color:var(--blue-d)}
-.big .learnnav .sayit2{font-size:22px}
-@media (min-width:700px) and (max-height:800px){.big .listenbtn{min-height:48px;font-size:19px}.big .learnnav .sayit2{font-size:18px}}
-/* record me */
-.sayrow{flex-wrap:wrap;gap:8px}
-.recbtn,.recplay{min-height:52px;font-size:20px;padding:4px 16px}
-.recbtn.recording{background:#d6246e;border-color:#d6246e;color:#fff;box-shadow:0 5px 0 #9b1550}
-.recplay:disabled{opacity:.4}
-.recmsg{min-height:22px;margin:4px 0 0;font:700 16px/1.3 var(--body);color:var(--mute);text-align:center}
-@media (min-width:700px) and (max-height:800px){.big .recbtn,.big .recplay,.big .listenbtn{min-height:46px;font-size:17px;padding:2px 12px}.recmsg{font-size:14px;min-height:18px;margin-top:2px}}
-/* the Hint of "hear it": the Chinese stays hidden until it is asked for */
-.hintslot{min-height:2.1em;font-size:40px;line-height:1.1;display:flex;align-items:flex-end;justify-content:center;margin-bottom:4px}
-.hintbtn{min-height:52px;font-size:20px}.hintbtn:disabled{opacity:.45}
-.hintslot .wd{margin:0 4px}
-@media (min-width:700px){.big .hintslot{font-size:60px}.big .hintbtn{min-height:60px;font-size:24px}}
-@media (min-width:700px) and (max-height:800px){.big .hintslot{font-size:46px}.big .hintbtn{min-height:50px;font-size:20px}}
-@media (max-width:480px){.hintslot{font-size:34px}}
-/* the tabs of a day */
-.daytabs{display:none;gap:8px;flex-wrap:wrap;width:100%;max-width:1280px;margin:0 auto;padding:8px 16px 0}
-.daytabs.on{display:flex}
-.daytab{min-height:48px;padding:0 18px;border:3px solid var(--blue-s);background:#fff;color:var(--blue-d);border-radius:14px;font:800 19px var(--display);white-space:nowrap;box-shadow:0 3px 0 var(--blue-s)}
-.daytab.cur{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue-d)}
-.daytab.done::after{content:" ✓";color:var(--green)}
-.daytab.cur.done::after{color:#fff}
-@media (min-width:700px) and (max-height:800px){.daytabs{padding-top:5px}.daytab{min-height:42px;font-size:17px;padding:0 14px}}
-@media (max-width:480px){.daytab{min-height:42px;font-size:15px;padding:0 10px}}
-.stephead{display:none}   /* the part's name is on its tab */
-.barrow .rnd{font:800 15px var(--display);color:#b3261e;background:#ffe9e7;border-radius:999px;padding:2px 12px;white-space:nowrap}
-@media (min-width:700px){.big .many .tile{min-height:76px;font-size:42px;padding:2px 12px}.big .many .bline{min-height:92px}}
-@media (min-width:700px) and (max-height:860px){.big .many .tile{min-height:66px;font-size:36px}.big .many .bline{min-height:76px}}
-/* an upright iPad (700-799 px wide): the learn card's columns are narrow, so the type is smaller (the code review, 2026-11-22) */
-@media (min-width:700px) and (max-width:799px){.big .learnsent{font-size:64px}.big .learnsent.long{font-size:52px}.big .learnp .bigemoji{font-size:104px}.big .learnp .enq{font-size:32px}}
-/* big learn card only from 700 px wide (on a phone these sizes made the page twice as high as the screen) */
-@media (min-width:700px){.big .learnsent{font-size:92px}.big .learnsent.long{font-size:70px}.big .learnp .bigemoji{font-size:150px}.big .learnp .enq{font-size:44px}}
-@media (min-width:700px) and (max-width:799px){.big .learnsent{font-size:64px}.big .learnsent.long{font-size:52px}.big .learnp .bigemoji{font-size:104px}.big .learnp .enq{font-size:32px}}
-@media (min-width:700px) and (max-height:860px){.big .learnp .bigemoji{font-size:108px}.big .learnsent{font-size:80px}.big .learnsent.long{font-size:62px}.big .learnp .enq{font-size:36px}}
-@media (min-width:700px) and (max-width:799px) and (max-height:860px){.big .learnsent{font-size:64px}.big .learnsent.long{font-size:52px}}
-@media (max-width:699px){.learnsent{font-size:48px}.learnsent.long{font-size:40px}.learnp .bigemoji{font-size:70px}.learnp .enq{font-size:24px}}
-/* the buttons next to "listen again" keep their size on a taller screen too (the engine's .big .btn is stronger than a single class) */
-.btn.listenbtn,.btn.recbtn,.btn.recplay{min-height:52px;font-size:20px;padding:4px 16px}
-@media (min-width:700px) and (max-height:800px){.big .btn.recbtn,.big .btn.recplay,.big .btn.listenbtn{min-height:46px;font-size:17px;padding:2px 12px}}
-/* a long press on a character or an English line must not start iOS text selection */
-.wch,.sent,.sentline,.enq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tapnote{margin:0;font:700 15px/1.4 var(--body);color:var(--mute)}
+.listenbtn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:5px 11px;border:1px solid var(--line);border-radius:10px;background:var(--blue-s);color:var(--blue-d);font:800 15px/1.2 var(--body)}
+.listenbtn2 .lbi{font-size:19px}
+.wrap .btn{min-height:44px;padding:6px 14px;border-radius:10px;box-shadow:none;font:800 16px/1.25 var(--body)}
+.wrap .btn.ghost{border:1px solid var(--line);background:var(--card)}
+.wrap .recbtn.recording{background:var(--red);color:#fff;border-color:var(--red)}
+.wrap .recbtn.starting{background:#f7eddb}
+.recmsg{margin:0 0 7px;font:700 15px/1.35 var(--body);color:var(--mute);text-align:center}
+.recplay[hidden]{display:none}
+.dock{position:sticky;bottom:0;z-index:4;margin-top:12px;padding:8px 0 4px;background:var(--card);border-top:1px solid var(--line)}
+.dock .row,.qbox .row{gap:8px;margin-top:4px}
+.dock:empty,.qdock:not(:has(button)){display:none}
+.learnnav .btn{flex:1 1 115px;max-width:235px}
+.learndock{position:static}
+.big .fb,.dock .fb{min-height:0;margin:0;font:800 16px/1.35 var(--body)}
+.qbox .ldock{width:100%;margin-top:0}
+.qbox .speak{min-width:44px;min-height:44px;font-size:20px}
+.hintslot:empty{display:none}
+.hintbtn:disabled{opacity:.55}
+.qbox .opts{margin:0;gap:8px}
+.opts.col,.opts.expl{width:100%;flex-direction:column;align-items:stretch}
+.qbox .opt{min-width:44px;min-height:48px;width:auto;height:auto;padding:5px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:none;font-size:31px}
+.qbox .opt.ok{border-color:var(--green);background:var(--green-s)}
+.qbox .opt.no{border-color:var(--red);background:var(--red-s)}
+.qbox .opt.cn,.qbox .opt.picopt{width:100%;max-width:none}
+.opt.cn::before{display:none}
+.qbox .opt.picopt,.opts.expl .opt{justify-content:flex-start;gap:10px;text-align:left}
+.picopt .pe{font:700 28px/1 var(--body);flex:0 0 auto}
+.picopt .pbody{display:grid;gap:3px;min-width:0}
+.picopt .pt,.cm .cen{font:750 var(--ens)/1.3 var(--body);overflow-wrap:anywhere}
+.picopt .pcn{font-size:22px;text-align:left}
+.cm{display:flex;align-items:center;gap:8px;min-width:0}
+.cm .ce{font:700 23px/1 var(--body)}
+.cm .ct{display:grid}
+.qbox .tile{min-width:44px;min-height:44px;padding:3px 7px;border:1px solid var(--line);border-radius:9px;background:var(--blue-s);font-size:25px;box-shadow:none}
+.tl{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+.qbox .bline{width:100%;min-height:52px;margin:0;padding:4px 0;gap:5px;border-bottom-width:2px}
+.qbox .tiles{min-height:0;gap:6px;margin:0}
+.bwg{order:-1;flex-basis:100%;margin:0}
+.wbox2{display:flex;flex-direction:column;align-items:center;width:100%}
+.wlab2{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px;padding:0 36px;font:750 17px var(--body);color:var(--mute)}
+.starc{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 10px;color:var(--blue-d)}
+.starc .big1{font-size:30px}
+.wbox2 .wmsg{min-height:24px;margin:6px 0 0;font-size:16px;text-align:center}
+.wbox2 .wbtns{margin-top:8px}
 .tzg,.tzg *{touch-action:none}
 .writepop{overscroll-behavior:contain}
-@media (min-width:700px) and (max-height:800px){.big .learnsent{font-size:64px}.big .learnsent.long{font-size:52px}.big .learnp .bigemoji{font-size:80px}.big .learnp .enq{font-size:28px}}
-.recbtn.starting{background:#fff3cd;border-color:#e8a317;color:#7a5200;box-shadow:0 5px 0 #e8a317;animation:pulse 1s ease-in-out infinite alternate}
-@keyframes pulse{from{opacity:1}to{opacity:.65}}
-@media (prefers-reduced-motion:reduce){.recbtn.starting{animation:none}}
-/* the English under each word (the owner, 2026-11-27: "so everyone knows which Chinese and English words match"): small, centred under its word. It is NOT
-   pinyin (.wg, not .wp), so the pinyin switch leaves it on. A gloss wider than its word widens the word's box, so glosses never overlap; the sentence wraps by word boxes. */
-.wg{display:block;font-family:var(--body);font-weight:700;font-size:max(14px,.28em);line-height:1.25;color:#9a4a12;white-space:nowrap;letter-spacing:0;margin-top:.08em;padding:0 .12em}
-.sent.gl .wd{margin:0 .12em}
-.wendg{display:inline-flex;flex-direction:column;align-items:flex-start}
-.wendg .wem{display:block;line-height:1.15}
-.wendg .wg{visibility:hidden}
-.tl .wg{font-size:max(13px,.3em)}
-.sent.gl .poly,.bline.glb .poly{display:inline-block;line-height:1}   /* the dotted line under a grey character sits right under it, clear of the English */
-.bline.glb .tile{padding:2px 6px}   /* a built sentence with its English: the tiles hardly grow, so Next stays on a short screen */
-.bline.glb .tl .wp,.bline.glb .tl .wh{line-height:1.02}
-.bline.glb .tl .wg{line-height:1.1;margin-top:3px;padding:0}
-.bwg{flex-basis:100%;text-align:center;font-size:22px;margin:0}
-.opt.cn .sent.gl{line-height:1.05}
-.opt.cn.long .sent.gl{font-size:.86em}.opt.cn.long.longer .sent.gl{font-size:.74em}   /* an answer that still takes two lines with its English: smaller, so three long answers fit an upright iPad */
-/* a sentence with its English under the words that still takes two lines is set a little smaller (fitSent) */
-.sentline.long.longer{font-size:36px}
-@media (min-width:700px){.big .sentline.long.longer{font-size:52px}}
-@media (min-width:700px) and (max-height:800px){.big .sentline.long.longer{font-size:44px}}
-.hintslot.long{font-size:30px}.hintslot.long.longer{font-size:26px}   /* the Hear-it reveal in a narrow column */
-@media (min-width:700px){.big .hintslot.long{font-size:48px}.big .hintslot.long.longer{font-size:40px}}
-@media (min-width:700px) and (max-height:800px){.big .hintslot.long{font-size:40px}.big .hintslot.long.longer{font-size:34px}}
-.askline.long{font-size:30px}.askline.long.longer{font-size:26px}   /* the question of "what do you answer" with its English under the words */
-@media (min-width:700px){.big .askline.long{font-size:48px}.big .askline.long.longer{font-size:40px}}
-@media (min-width:700px) and (max-height:800px){.big .askline.long{font-size:40px}.big .askline.long.longer{font-size:34px}}
+.writepop .ask-box.wbig{width:100%;max-width:520px;padding:16px}
+.polybox .ppy small{font-size:15px}
+@media(prefers-reduced-motion:reduce){
+  .qbox .opt.no,.qbox .bline.no{animation:none}
+  .bar i{transition:none}
+}
 </style>
 <style>
-/* Daily Talk: the sentences a family says every day, five a day. Each sentence has a picture, pinyin, English and one "star" character to learn.
-   All sentences are our own. The first week: waking up, getting ready, eating, please and thank you, bedtime. */
-:root{ --page:#f0fdfa; --blue:#0f766e; --blue-s:#ccfbf1; --blue-d:#115e59; }   /* this game's colors */
+:root{
+  --page:#f5f7f2;--card:#fffefa;--ink:#24352e;--mute:#4b6257;
+  --blue:#254d43;--blue-d:#254d43;--blue-s:#eaf0e7;--line:#ccd9d0;
+  --accent:#9c5638;--red:#983e36;--red-s:#fbece7;--green:#296445;--green-s:#e7f2e8;
+  --body:system-ui,sans-serif;--display:system-ui,sans-serif;
+}
+.top h1,.hero h2,.weekh{font-family:Georgia,var(--han),serif}
 </style>
 </head>
 <body>
@@ -1094,11 +964,19 @@ var WEEKS = [{
         { w: ['我', '累', '了'], p: ['wǒ', 'lèi', 'le'], g: ['I', 'tired', '(now)'], end: '。', en: "I'm tired.", e: '😩', star: { c: '累', py: 'lèi', en: 'tired' }, no: ['石', '车'] },
         { w: ['我', '想', '睡觉'], p: ['wǒ', 'xiǎng', 'shuìjiào'], g: ['I', 'want to', 'go to sleep'], end: '。', en: 'I want to go to sleep.', e: '😴', star: { c: '睡', py: 'shuì', en: 'sleep' }, no: ['石', '鸟'] },
         { w: ['请', '关灯'], p: ['qǐng', 'guāndēng'], g: ['please', 'turn off the light'], end: '。', en: 'Please turn off the light.', e: '💡', star: { c: '灯', py: 'dēng', en: 'light; lamp' }, no: ['月', '石'] },
-        { w: ['晚安'], p: ['wǎn’ān'], g: ['good night'], t: ['晚', '安'], tp: ['wǎn', 'ān'], end: '！', en: 'Good night!', e: '🌙', star: { c: '安', py: 'ān', en: 'peaceful; safe' }, no: ['月', '石'] },
+        { w: ['晚安'], p: ["wǎn'ān"], g: ['good night'], t: ['晚', '安'], tp: ['wǎn', 'ān'], end: '！', en: 'Good night!', e: '🌙', star: { c: '安', py: 'ān', en: 'peaceful; safe' }, no: ['门', '石'] },
         { w: ['明天', '见'], p: ['míngtiān', 'jiàn'], g: ['tomorrow', 'see you'], end: '！', en: 'See you tomorrow!', e: '👋', star: { c: '见', py: 'jiàn', en: 'see; meet' }, no: ['石', '月'] }
       ] }
   ]
 }];
+/* a character's pinyin, English and picture, shown in "Fill in" once it is answered (the owner, 2026-11-30): every wrong choice (no) needs one here;
+   a star character uses its own py and en from the sentence and takes only its picture from here (abstract words have none) */
+var CHARS = {
+  '大': ['dà', 'big', '🐘'], '月': ['yuè', 'moon', '🌕'], '石': ['shí', 'stone', '🪨'], '鱼': ['yú', 'fish', '🐟'], '车': ['chē', 'car', '🚗'], '门': ['mén', 'door', '🚪'],
+  '鸟': ['niǎo', 'bird', '🐦'], '山': ['shān', 'mountain', '⛰️'], '水': ['shuǐ', 'water', '💧'], '日': ['rì', 'sun; day', '☀️'], '木': ['mù', 'wood; tree', '🌳'], '云': ['yún', 'cloud', '☁️'],
+  '好': [, , '👍'], '我': [, , '🙋'], '你': [, , '👉'], '洗': [, , '🧼'], '衣': [, , '👕'], '书': [, , '📖'], '在': [, , '📍'], '饿': [, , '🤤'], '饭': [, , '🍚'],
+  '吃': [, , '😋'], '面': [, , '🍜'], '饱': [, , '😌'], '谢': [, , '🙏'], '不': [, , '🚫'], '对': [, , '✅'], '累': [, , '😩'], '睡': [, , '😴'], '灯': [, , '💡'], '见': [, , '👀']
+};
 </script>
 <script>
 /* Hanzi Writer 3.7.3 (from npm, unchanged below this comment except that its source-map line is left out). Used for the "Write it" page.
@@ -1231,23 +1109,6 @@ function speaking() {   // is a recording still being said? (an interrupted or p
 }
 var sayTok = 0;   // goes up with every say(): a line waiting its turn (the English after the Chinese) is dropped when something else was said meanwhile
 var RECORDING = false, recOwner = null;   // recOwner: the recorder that opened the microphone; a late callback of an older one must not undo it
-var MINE_WEB = false;   // off: "My voice" plays from the recorded file in an <audio> player, as in the version before it was played through Web Audio (the owner heard a big echo with Web Audio, 2026-11-23)
-var KEEP_MIC = false;   // off: the microphone is opened at the tap and let go after each take, as in the version that worked on the iPad (keeping it ready was not confirmed on a real iPad)
-var WARM = null, micOK = false;   // the microphone, kept ready while the learn cards are open (opening it at the tap took seconds on iPad), once this page has been allowed
-try { if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'microphone' }).then(function (p) { if (p.state === 'granted') micOK = true; }, function () {}); } catch (e) {}
-function dropMic() {   // let go of the microphone: leaving the learn cards, the day, or the app
-  if (WARM && WARM.stream) WARM.stream.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} });
-  var had = !!WARM; WARM = null; if (had) { dbg('microphone released'); reviveSound(); }
-}
-function warmMic() {   // called when a learn card opens, and only when the page has been allowed already: no question is asked here
-  if (!KEEP_MIC || WARM || !micOK || RECORDING || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return;
-  var mine = WARM = { stream: null }, t0 = performance.now();
-  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
-    if (WARM !== mine) { s.getTracks().forEach(function (k) { k.stop(); }); return; }
-    mine.stream = s; dbg('microphone kept ready (took ' + Math.round(performance.now() - t0) + ' ms)');
-    s.getAudioTracks().forEach(function (k) { k.onended = function () { if (WARM === mine) WARM = null; }; });
-  }, function () { if (WARM === mine) WARM = null; micOK = false; });
-}   // true while the child's microphone is open: nothing else is said (it would be recorded)
 function say(t) {
   if (RECORDING) return;
   if (curRec) curRec.stopMine();   // the child's own recording stops when the model voice starts
@@ -1389,10 +1250,12 @@ function setPinyin(on, keep) { save.nopy = !on; if (!keep) store(); document.bod
 document.body.classList.toggle('nopy', !!save.nopy);
 (function () { var b = document.getElementById('pybtn'); if (b) { b.onclick = function () { setPinyin(!!save.nopy); }; setPinyin(!save.nopy, true); } })();   // at load nothing is written: the account script must not see a change that is not one
 function cutSound() { sayTok++; if (voiceDone) voiceDone(); stopSound(); if (pendBtn) pendBtn.classList.remove('waiting'); pending = pendBtn = null; }   // stops what is said now, and what waits to be said
-function sayThen(a, b, alive) {   // say a, and when it is over b (the English after the Chinese), unless the child moved on or tapped something else
+function sayThen(a, b, alive) {   // say a, and when it is over b (the Chinese after the English, 2026-11-30), unless the child moved on or tapped something else
+  if (RECORDING || (alive && !alive())) return;
   say(a);
   if (!b) return;
-  var my = sayTok, w = voiceWait;
+  var my = sayTok, w = voiceDone && voiceWait;
+  if (!w) return say(b);
   if (w) w.then(function () { if (my === sayTok && (!alive || alive())) say(b); });
 }
 function enLine(it, cls) {   // the English of a sentence: tap it to hear it again (the English is read out too: the owner, 2026-11-22)
@@ -1423,6 +1286,7 @@ WEEKS.forEach(function (W) {
       if (s.indexOf(it.star.c) < 0) console.error('Daily Talk: the star character is not in ' + it.id);
       if (!it.no || it.no.length !== 2 || it.no.some(function (c) { return s.indexOf(c) >= 0; })) console.error('Daily Talk: the two wrong characters of ' + it.id + ' are missing or in the sentence');
       if (it.t && (!it.tp || it.t.length !== it.tp.length || it.t.join('') !== s)) console.error('Daily Talk: pieces, their pinyin or their sum differ in ' + it.id);
+      (it.no || []).forEach(function (k) { if (!window.CHARS || !CHARS[k] || !CHARS[k][1]) console.error('Daily Talk: the wrong character ' + k + ' of ' + it.id + ' has no pinyin and English in CHARS'); });
       if (it.no && it.no[0] === it.no[1]) console.error('Daily Talk: the two wrong characters of ' + it.id + ' are the same');
     });
     var em = {}; D.items.forEach(function (it) { if (em[it.e]) console.error('Daily Talk: the picture ' + it.e + ' is used twice in ' + D.id); em[it.e] = 1; });
@@ -1477,17 +1341,11 @@ function ruby(it, blank, tap) {   // the sentence with its pinyin over every wor
 function gloss(s, it) {   // s = a sentence made by ruby(it)
   if (!s || !it.g || s.classList.contains('gl')) return s;
   s.classList.add('gl');
-  s.querySelectorAll('.wd').forEach(function (d, n) { d.appendChild(txt('span', 'wg', it.g[n] || '')); });
-  var m = s.querySelector('.wend'); if (m) { var t = m.textContent; m.textContent = ''; m.classList.add('wendg'); m.appendChild(txt('span', 'wem', t)); m.appendChild(txt('span', 'wg', ' ')); }   // the mark stays level with the characters
+  s.querySelectorAll('.wd').forEach(function (d, n) { d.insertBefore(txt('span', 'wg', it.g[n] || ''), d.firstChild); });   // on top: the English first, then the pinyin and the Chinese (the owner, 2026-11-30)
+  var m = s.querySelector('.wend'); if (m) { var t = m.textContent; m.textContent = ''; m.classList.add('wendg'); m.appendChild(txt('span', 'wg', ' ')); m.appendChild(txt('span', 'wem', t)); }   // the mark stays level with the characters
   return s;
 }
-function fitSent(s) {   // a sentence with its English under the words is wider: when it takes two lines, a smaller size is tried (the word boxes wrap, never overlap)
-  var box = s && s.closest('.sentline, .hintslot, .askline, .opt.cn'); if (!box) return;
-  function rows() { var t = {}; s.querySelectorAll('.wd').forEach(function (d) { t[Math.round(d.offsetTop / 8)] = 1; }); return Object.keys(t).length; }
-  if (rows() > 1 && !box.classList.contains('long')) box.classList.add('long');
-  if (rows() > 1) box.classList.add('longer');
-}
-function speakBtn(t, big, en) { var b = E('button', 'speak' + (big ? ' bigspeak' : ''), '🔊'); b.type = 'button'; b.setAttribute('aria-label', 'Listen'); b.onclick = function () { unlockSound(); if (en) sayThen(t, en, function () { return b.isConnected; }); else say(t); }; return b; }   // a tap is always a valid moment to wake the sound (iPad)
+function speakBtn(t, big, en) { var b = E('button', 'speak' + (big ? ' bigspeak' : ''), '🔊'); b.type = 'button'; b.setAttribute('aria-label', 'Listen'); b.onclick = function () { unlockSound(); if (en) sayThen(en, t, function () { return b.isConnected; }); else say(t); }; return b; }   // a tap is always a valid moment to wake the sound (iPad)
 function pick2(from, exclude) {   // two other sentences, never the one asked about, its partner in a question and answer, or one with the same picture
   var out = [], ban = {}; exclude.forEach(function (x) { ban[x.id] = 1; if (x.e) ban['e' + x.e] = 1; });
   shuffle(from).forEach(function (x) { if (out.length < 2 && !ban[x.id] && !ban['e' + x.e]) out.push(x); });
@@ -1516,11 +1374,12 @@ function qListen(D, it) {   // the voice says a sentence: pick its picture
     hr.appendChild(speakBtn(sentOf(it), true)); hr.appendChild(hb); L.appendChild(hr);
     var opts = E('div', 'opts col'), right = null, done = false;
     shuffle([it].concat(others(D, it, mateOf(D, it)))).forEach(function (x) {   // each answer: its picture and its English, one under the other (the owner, 2026-11-22: pictures alone are too hard to guess)
-      var b = E('button', 'opt wide picopt'); b.type = 'button'; b.appendChild(txt('span', 'pe', x.e)); b.appendChild(txt('span', 'pt', x.en));
+      var b = E('button', 'opt wide picopt'), pb = E('span', 'pbody'); b.type = 'button'; b.appendChild(txt('span', 'pe', x.e)); pb.appendChild(txt('span', 'pt', x.en)); b.appendChild(pb); b._x = x;
       if (x === it) right = b;
       b.onclick = function () {
         if (done) return; done = true; var ok = x === it; answerFx(b, ok, right);
-        slot.innerHTML = ''; slot.appendChild(gloss(ruby(it), it)); fitSent(slot.firstChild); hb.disabled = true;   // once answered, the Chinese shows, with the English under each word (the owner, 2026-11-27)
+        opts.querySelectorAll('.picopt').forEach(function (o) { var c = E('span', 'pcn'); c.appendChild(ruby(o._x)); o.querySelector('.pbody').appendChild(c); });   // once answered, each answer shows its Chinese under its English (the owner, 2026-11-30)
+        slot.innerHTML = ''; slot.appendChild(gloss(ruby(it), it)); hb.disabled = true;   // once answered, the Chinese shows, with the English under each word (the owner, 2026-11-27)
         answer(ok, sentOf(it));
       };
       opts.appendChild(b);
@@ -1528,12 +1387,13 @@ function qListen(D, it) {   // the voice says a sentence: pick its picture
     R.appendChild(opts);
   } };
 }
-function glossAll(opts, list) { opts.querySelectorAll('.opt.cn').forEach(function (b, n) { fitSent(gloss(b.querySelector('.sent'), list[n])); }); }   // after an answer: the English under the words of EVERY Chinese answer (the owner, 2026-11-27)
+function glossAll(opts, list) { opts.querySelectorAll('.opt.cn').forEach(function (b, n) { gloss(b.querySelector('.sent'), list[n]); }); }   // after an answer: the English under the words of EVERY Chinese answer (the owner, 2026-11-27)
 function qEn(D, it) {   // an English line: pick the Chinese sentence
   return { first: [it.en], texts: [sentOf(it), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
     L.appendChild(txt('p', 'say', 'How do you say it in Chinese?'));
-    L.appendChild(enLine(it, 'enq q'));
+    L.appendChild(enLine(it, 'enq'));
+    var sk = speakBtn(it.en, true); sk.classList.add('enspk'); sk.setAttribute('aria-label', 'Hear the English again'); L.appendChild(sk);   // reads the English again (the owner, 2026-11-30)
     var opts = E('div', 'opts col'), right = null, done = false, list = shuffle([it].concat(others(D, it, mateOf(D, it))));
     list.forEach(function (x) {
       var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x));
@@ -1546,7 +1406,7 @@ function qEn(D, it) {   // an English line: pick the Chinese sentence
 }
 function qAnswer(D, it, p) {   // someone says a sentence: pick the right thing to answer
   var a = byId(p.a), ban = {}; (p.x || []).forEach(function (id) { ban[id] = 1; });
-  return { first: [sentOf(it), it.en], texts: [sentOf(it), sentOf(a), it.en], render: function (box, answer) {
+  return { first: [it.en, sentOf(it)], texts: [sentOf(it), sentOf(a), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
     L.appendChild(txt('p', 'say', 'Someone says this to you. What do you answer?'));
     var q = E('div', 'askline'), qs = ruby(it); q.appendChild(speakBtn(sentOf(it), false, it.en)); q.appendChild(qs); L.appendChild(q);
@@ -1557,7 +1417,7 @@ function qAnswer(D, it, p) {   // someone says a sentence: pick the right thing 
     list.forEach(function (x) {
       var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x));
       if (x === a) right = b;
-      b.onclick = function () { if (done) return; done = true; var ok = x === a; answerFx(b, ok, right); gloss(qs, it); fitSent(qs); glossAll(opts, list); answer(ok, sentOf(a)); };
+      b.onclick = function () { if (done) return; done = true; var ok = x === a; answerFx(b, ok, right); gloss(qs, it); glossAll(opts, list); answer(ok, sentOf(a)); };
       opts.appendChild(b);
     });
     R.appendChild(opts);
@@ -1572,11 +1432,17 @@ function qStar(D, it) {   // the sentence with its star character hidden: pick t
     L.appendChild(enLine(it, 'enq small'));
     var opts = E('div', 'opts'), right = null, done = false;
     shuffle([c].concat(it.no)).forEach(function (x) {
-      var b = E('button', 'opt'); b.type = 'button'; b.appendChild(txt('span', 'han nopoly', x));   // nopoly: a grey dotted answer would give itself away
+      var b = E('button', 'opt'); b.type = 'button'; b.appendChild(txt('span', 'han nopoly cc', x)); b._c = x;   // nopoly: a grey dotted answer would give itself away
       if (x === c) right = b;
       b.onclick = function () {
         if (done) return; done = true; var ok = x === c; answerFx(b, ok, right);
-        var whole = gloss(ruby(it), it); line.replaceChild(whole, r); if (ok) whole.classList.add('right'); fitSent(whole);
+        opts.classList.add('expl');   // once answered: the choices stand one under the other, each with its pinyin, its English and a picture (the owner, 2026-11-30)
+        opts.querySelectorAll('.opt').forEach(function (o) {
+          var k = o._c, d = (window.CHARS && CHARS[k]) || [], py = k === c ? it.star.py : d[0], en = k === c ? it.star.en : d[1];
+          var m = E('span', 'cm'); if (d[2]) m.appendChild(txt('span', 'ce', d[2]));
+          var tx = E('span', 'ct'); if (py) tx.appendChild(txt('span', 'spy', py)); if (en) tx.appendChild(txt('span', 'cen', en)); m.appendChild(tx); o.appendChild(m);
+        });
+        var whole = gloss(ruby(it), it); line.replaceChild(whole, r); if (ok) whole.classList.add('right');
         answer(ok, sentOf(it));
       };
       opts.appendChild(b);
@@ -1589,7 +1455,7 @@ function qBuild(D, it) {   // tap the pieces in order
   return { first: [it.en], texts: [sentOf(it), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
     L.appendChild(txt('p', 'say', 'Build the sentence. Tap the pieces in order.'));
-    L.appendChild(enLine(it, 'enq q'));
+    L.appendChild(enLine(it, 'enq'));
     if (units.length >= 5) box.classList.add('many');   // five or more pieces: smaller tiles, so the card still fits
     var line = E('div', 'bline'), tiles = E('div', 'tiles'), put = [], done = false, btns = [];
     function tileHtml(i) { var h = E('span', 'han tl'); h.appendChild(txt('span', 'wp', up[i])); h.appendChild(txt('span', 'wh', units[i])); return h; }
@@ -1599,17 +1465,16 @@ function qBuild(D, it) {   // tap the pieces in order
       if (it.end) line.appendChild(txt('span', 'endmark han', it.end));
       btns.forEach(function (b, i) { b.style.visibility = put.indexOf(i) >= 0 ? 'hidden' : 'visible'; });
       if (put.length === units.length && !done) {
-        done = true; var ok = put.every(function (i, n) { return units[i] === units[orderIdx(n)]; });
-        line.classList.add(ok ? 'ok' : 'no'); if (!ok) { put = units.map(function (u, n) { return n; }); redraw(); line.classList.add('no'); }
+        done = true; var ok = put.every(function (i, n) { return units[i] === units[n]; });   // the right order is the order in the data
+        line.classList.add(ok ? 'ok' : 'no'); if (!ok) { put = units.map(function (u, n) { return n; }); redraw(); }
         if (it.g) {   // built: the English under each word (a one-word sentence built from its characters: the English of the whole word, under the line)
           line.classList.add('glb');
           if (it.t) line.appendChild(txt('span', 'wg bwg', it.g[0]));
-          else line.querySelectorAll('.tile .tl').forEach(function (h, n) { h.appendChild(txt('span', 'wg', it.g[n] || '')); });
+          else line.querySelectorAll('.tile .tl').forEach(function (h, n) { h.insertBefore(txt('span', 'wg', it.g[n] || ''), h.firstChild); });   // above, as everywhere: English, pinyin, Chinese
         }
         answer(ok, sentOf(it));
       }
     }
-    function orderIdx(n) { return n; }   // the right order is the order in the data
     shuffle(units.map(function (u, i) { return i; })).forEach(function (i) {
       var b = E('button', 'tile'); b.type = 'button'; b.appendChild(tileHtml(i)); btns[i] = b;
       b.onclick = function () { if (done || put.indexOf(i) >= 0) return; put.push(i); redraw(); };
@@ -1620,9 +1485,9 @@ function qBuild(D, it) {   // tap the pieces in order
 }
 
 /* ---------- a day: learn the sentences, then the questions ---------- */
-var TABLAB = { learn: '📖 Learn', listen: '👂 Hear', en: '💬 Say', answer: '↩️ Answer', star: '🔤 Find', build: '🧩 Build' };   // the tabs at the top of a day (the owner, 2026-11-22: the child picks the part to do)
+var TABLAB = { learn: '📖 Learn 学一学', listen: '👂 Listen 听一听', en: '💬 Say it 怎么说', answer: '↩️ Reply 怎么答', star: '🔤 Fill in 填一填', build: '🧩 Build 拼一拼' };   // the tabs at the top of a day, in English and Chinese (the owner, 2026-11-30) (the owner, 2026-11-22: the child picks the part to do)
 var tabsEl = document.getElementById('daytabs');
-function hideTabs() { if (tabsEl) { tabsEl.classList.remove('on'); tabsEl.innerHTML = ''; } dropMic(); if (curRec) { curRec.dispose(); curRec = null; } }   // the day is left (menu, or finished): no tab stays behind, no microphone, no recording   // the day is left (menu, or finished)
+function hideTabs() { if (tabsEl) { tabsEl.classList.remove('on'); tabsEl.innerHTML = ''; } if (curRec) { curRec.dispose(); curRec = null; } }   // the day is left (menu, or finished): no tab stays behind, no recording
 var STEPS = [
   { key: 'learn', title: 'Learn the sentences', zh: '学句子' },
   { key: 'listen', title: 'Hear it, find the answer', zh: '听一听' },
@@ -1643,10 +1508,9 @@ function questionsOf(D, S) {
   items.forEach(function (it) { out.push(S.key === 'listen' ? qListen(D, it) : S.key === 'en' ? qEn(D, it) : S.key === 'star' ? qStar(D, it) : qBuild(D, it)); });
   return D.review ? out : shuffle(out);
 }
-function leaveLearn(S) { if (S && S.key !== 'learn') dropMic(); }
-function closePopups() { var w = document.querySelector('.writepop, .polybox'); while (w) { w.remove(); w = document.querySelector('.writepop, .polybox'); } curWrite = null; }   // a box left open over a card that has gone
-function head(D, S, si, sn, k, kn, round, label, frac) {
-  closePopups(); leaveLearn(S);
+function closePopups() { var w = document.querySelector('.writepop, .polybox'); while (w) { w.dismiss(); w = document.querySelector('.writepop, .polybox'); } curWrite = null; }   // a box left open over a card that has gone
+function head(D, S, k, kn, round, label, frac) {
+  closePopups();
   if (curRec) { curRec.dispose(); curRec = null; }   // a recording is dropped when its card is left
   var f = frac != null ? frac : kn ? k / kn : 0;   // the bar: how far in this part
   var br = E('div', 'barrow'), bar = E('div', 'bar'); bar.appendChild(E('i')); bar.firstChild.style.width = Math.round(100 * f) + '%'; br.appendChild(bar);
@@ -1686,7 +1550,7 @@ function playDay(D, from, pts, of, sp, isNew) {
   function tabs() {
     if (!tabsEl) return; tabsEl.innerHTML = ''; tabsEl.classList.add('on');
     steps.forEach(function (S, i) {
-      var b = E('button', 'daytab' + (i === st.s ? ' cur' : '') + (st.sp[S.key] ? ' done' : '')); b.type = 'button'; b.textContent = TABLAB[S.key] || S.title;
+      var b = E('button', 'daytab' + (i === st.s ? ' cur' : '') + (st.sp[S.key] ? ' done' : '')); b.type = 'button'; var lab = TABLAB[S.key] || S.title, cut = lab.search(/[一-鿿]/); if (cut > 0) { b.appendChild(document.createTextNode(lab.slice(0, cut))); b.appendChild(txt('span', 'han nopoly', lab.slice(cut))); } else b.textContent = lab;
       b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === st.s ? 'true' : 'false'); b.setAttribute('aria-label', S.title + ' ' + S.zh + (st.sp[S.key] ? ', done' : ''));
       b.onclick = function () {   // at once: it stops the voice, it does not wait for it
         closePopups();
@@ -1701,8 +1565,8 @@ function playDay(D, from, pts, of, sp, isNew) {
     if (st.prev) delete st.sp[S.key];
     recalc(); st.base = { pts: st.pts, of: st.of };
     persist(); tabs(); refreshTotal();
-    if (S.key === 'learn') learn(D, S, st.s, steps.length, finishStep);
-    else runQs(D, S, st, steps.length, questionsOf(D, S), 1, finishStep);
+    if (S.key === 'learn') learn(D, S, finishStep);
+    else runQs(D, S, st, questionsOf(D, S), 1, finishStep);
   }
   function finishStep() {
     var S = steps[st.s];
@@ -1802,6 +1666,7 @@ function writePopup(ch, it, n) {
   var wb = writeBox({ c: ch, py: it.p[n], en: word.length > 1 ? 'in ' + word : '', hear: hearIt });
   var shut = function () { navAt = Date.now(); o.remove(); if (curWrite === wb) curWrite = null; document.removeEventListener('keydown', esc, true); };
   var esc = function (e) { if (!o.isConnected) { document.removeEventListener('keydown', esc, true); return; } if (e.key === 'Escape' && !document.querySelector('.polybox')) shut(); };   // the readings box above it closes first
+  o.dismiss = shut;
   x.onclick = shut; o.onclick = function (e) { if (e.target === o) shut(); }; document.addEventListener('keydown', esc, true);
   box.appendChild(x); box.appendChild(wb.el);
   if (POLY[ch]) { var pr = E('div', 'row'), pb = E('button', 'btn ghost small', 'All readings <span class="han nopoly">多音字</span>'); pb.type = 'button'; pb.onclick = function () { polyOpen(ch); }; pr.appendChild(pb); box.appendChild(pr); }
@@ -1821,51 +1686,84 @@ document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.
    The recording lives only in this page's memory (never saved, never sent anywhere) and is dropped when the card is left. */
 var curRec = null;
 function recSupported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
-function recorder() {   // returns { recB, playB, msg, dispose, active, stop, stopMine }
-  var recB = E('button', 'btn ghost recbtn'), playB = E('button', 'btn ghost recplay', '▶ My voice'), msg = E('p', 'recmsg', 'Now say it yourself: tap 🎤. <span class="han nopoly">听完，自己说一遍。</span>');
-  recB.type = playB.type = 'button'; playB.disabled = true; playB.setAttribute('aria-label', 'Play my voice 我的声音');
-  var stream = null, mr = null, chunks = [], url = null, audio = null, timer = 0, askTimer = 0, stopTimer = 0, state = 'idle', gone = false, playing = false, mineBuf = null, mineNode = null, tTap = 0, tStop = 0, takeType = '', finished = true, me = {};
+function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMine }
+  var recB = E('button', 'btn ghost recbtn'), playB = E('button', 'btn ghost recplay', '▶ My voice'), msg = E('p', 'recmsg', 'Now say it yourself: tap 🎤 Record me. <span class="han nopoly">听完，自己说一遍。</span>');
+  recB.type = playB.type = 'button'; playB.disabled = true; playB.hidden = true; playB.setAttribute('aria-label', 'Play my voice 我的声音');   // "My voice" shows only if the take could not play by itself (2026-11-30)
+  var stream = null, mr = null, chunks = [], url = null, audio = null, timer = 0, askTimer = 0, stopTimer = 0, playbackTimer = 0, requestId = 0, playbackId = 0, state = 'idle', gone = false, playing = false, tTap = 0, tStop = 0, takeType = '', finished = true, me = {};
   function ms(t0) { return Math.round(performance.now() - t0) + ' ms'; }   // state: idle, ask (waiting for the microphone), rec
   function show() {
-    recB.textContent = { idle: '🎤 Record me', ask: '🎤 Getting ready…', rec: '⏹ Stop', stopping: '⏳ Saving…' }[state] || '🎤 Record me';
+    var idle = url ? '🎤 Record again' : '🎤 Record me';
+    recB.textContent = { idle: idle, ask: '🎤 Getting ready…', rec: '⏹ Stop', stopping: '⏳ Saving…' }[state] || idle;
     recB.setAttribute('aria-label', state === 'rec' ? 'Stop 停止' : 'Record me 跟读录音'); recB.classList.toggle('recording', state === 'rec'); recB.classList.toggle('starting', state === 'ask'); recB.disabled = state === 'ask' || state === 'stopping';
     playB.textContent = playing ? '⏸ Playing…' : '▶ My voice'; playB.disabled = !url || state !== 'idle';
   }
   function release() {   // let go of the microphone, and give iPad its normal sound back
     clearTimeout(timer); clearTimeout(askTimer); clearTimeout(stopTimer);
-    var keep = stream && WARM && WARM.stream === stream;   // the ready microphone stays open for the next take
-    if (stream && !keep) stream.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} });
+    if (stream) stream.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} });
     stream = null;
-    if (recOwner === me || recOwner === null) { RECORDING = false; recOwner = null; if (!WARM || !WARM.stream) reviveSound(); }   // only the recorder that opened the microphone gives it back
+    if (recOwner === me) { RECORDING = false; recOwner = null; reviveSound(); }   // only the recorder that opened the microphone gives it back
   }
   function finishTake() {   // the take is over (the recorder said so, or it did not answer in time)
     if (finished) return; finished = true; clearTimeout(stopTimer);
-    dbg('recording saved after ' + ms(tStop)); release(); state = 'idle'; mineBuf = null;
+    dbg('recording saved after ' + ms(tStop)); release(); state = 'idle';
     if (!gone && chunks.length) {
+      playB.hidden = true;
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(new Blob(chunks, { type: (mr && mr.mimeType) || takeType || 'audio/mp4' }));
-      audio = new Audio(); audio.preload = 'auto'; audio.src = url; audio.onended = audio.onpause = function () { playing = false; show(); }; try { audio.load(); } catch (e) {}   // ready before the tap
-      msg.textContent = 'Tap ▶ to hear yourself, then 🔊 to hear the model.';
-      if (MINE_WEB && AC && AC.decodeAudioData && window.Blob && Blob.prototype.arrayBuffer) { var td = performance.now(), mine = url; new Blob(chunks).arrayBuffer().then(function (ab) { AC.decodeAudioData(ab, function (b) { if (url === mine) { mineBuf = b; dbg('my voice ready (decoded in ' + ms(td) + ')'); } }, function () { dbg('my voice could not be decoded: it will play from the file'); }); }); }
+      if (!audio) audio = new Audio();   // the player that was woken inside the tap (prime), so iPad lets it play without another tap
+      audio.preload = 'auto'; audio.src = url; audio.onended = audio.onpause = function () { playing = false; show(); }; try { audio.load(); } catch (e) {}
+      playbackTimer = setTimeout(autoPlay, 350);   // the owner, 2026-11-30: after Stop the take plays by itself (after reviveSound's second switch at 300 ms, which could pause it on iPad)
     } else if (!gone) msg.textContent = 'I did not hear anything. Tap 🎤 and try again.';
+    chunks = [];
+    detachRecorder();
     show();
   }
-  function stopRec() { try { if (mr && mr.state !== 'inactive') { state = 'stopping'; show(); tStop = performance.now(); mr.stop(); clearTimeout(stopTimer); stopTimer = setTimeout(finishTake, 3000); } } catch (e) {} }   // if the recorder never answers, the take is finished after 3 s   // the button says so at once; the recording is finished a moment later
-  function stopMine() {
-    if (mineNode) { var n = mineNode; mineNode = null; try { n.onended = null; n.stop(0); } catch (e) {} }
-    if (audio) { try { audio.pause(); } catch (e) {} }
-    playing = false;
+  function stopRec() {
+    if (state !== 'rec') return;
+    state = 'stopping'; show(); tStop = performance.now();
+    try {
+      if (mr.state !== 'inactive') mr.stop();
+      stopTimer = setTimeout(finishTake, 3000);
+    } catch (e) { fail('Could not finish recording. Tap Record me to try again.'); }
   }
-  function fail(text) { release(); state = 'idle'; msg.textContent = text; show(); }
+  function stopMine() {
+    clearTimeout(playbackTimer);
+    playbackId++;
+    if (audio) audio.pause();
+    playing = false;
+    show();
+  }
+  function detachRecorder() {
+    if (!mr) return;
+    mr.onstop = mr.ondataavailable = mr.onerror = null;
+    try { if (mr.state !== 'inactive') mr.stop(); } catch (e) {}
+    mr = null;
+  }
+  function fail(text) {
+    requestId++;
+    detachRecorder();
+    finished = true; chunks = [];
+    release(); state = 'idle'; msg.textContent = text; show();
+  }
+  function prime() {   // inside a tap: the player plays a moment of silence, so iPad allows it to play the take later without a tap
+    try { if (!audio) audio = new Audio(); if (url && audio.src === url) return; var u = silentUrl(); audio.onended = audio.onpause = null; audio.src = u; var q = audio.play(); if (q && q.then) q.then(function () { if (audio.src === u) audio.pause(); }, function () {}); } catch (e) {}
+  }
+  function autoPlay() {
+    if (gone || document.hidden || state !== 'idle' || !url) return;
+    var attempt = ++playbackId;
+    try { audio.currentTime = 0; } catch (e) {}
+    playing = true; msg.textContent = 'That was you! Tap 🔊 Listen again to hear it said.'; show();
+    var p = audio.play(); if (p && p.catch) p.catch(function () { if (gone || attempt !== playbackId) return; playing = false; playB.hidden = false; msg.textContent = 'Tap ▶ My voice to hear yourself.'; show(); });   // the browser would not play it by itself: the button is the way
+    dbg('my voice played by itself after Stop');
+  }
   recB.onclick = function () {
     if (state === 'ask' || state === 'stopping') return;   // a second tap while Safari is asking must not open a second microphone
     unlockSound();
-    if (state === 'rec') return stopRec();
-    cutSound(); stopMine(); tTap = performance.now();
+    if (state === 'rec') { prime(); return stopRec(); }
+    cutSound(); stopMine(); prime(); tTap = performance.now();
+    var request = ++requestId;
     state = 'ask'; RECORDING = true; recOwner = me; show();
     if (!recSupported()) return fail('This browser cannot record.');
-    var w = WARM && WARM.stream;
-    if (w && w.getAudioTracks().some(function (k) { return k.readyState === 'live'; })) return gotMic(w);   // already open: no waiting
     msg.textContent = 'Getting the microphone ready… wait for the red button. (Tap Allow if Safari asks.)';
     try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}   // as in the version that recorded on the iPad
     // asked for inside the tap itself, with no extra settings: iPad Safari only opens the microphone for a request made straight from a tap, and an
@@ -1873,27 +1771,27 @@ function recorder() {   // returns { recB, playB, msg, dispose, active, stop, st
     navigator.mediaDevices.getUserMedia({ audio: true }).then(gotMic, noMic);
     clearTimeout(askTimer); askTimer = setTimeout(function () { if (state === 'ask') fail('The microphone did not answer. Tap 🎤 to try again.'); }, 20000);   // an unanswered request does not hold the button for ever
     function gotMic(s) {
+      if (gone || request !== requestId || state !== 'ask') { s.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} }); return; }   // an answer that came after the request was given up, or the card was left
       clearTimeout(askTimer);
-      if (state !== 'ask') { if (!(WARM && WARM.stream === s)) s.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} }); return; }   // an answer that came after the request was given up, or the card was left
       var took = performance.now() - tTap; dbg('microphone ready after ' + ms(tTap));
-      micOK = true; if (KEEP_MIC && (!WARM || !WARM.stream)) WARM = { stream: s };   // after the first take the microphone is kept for the learn cards
       if (gone || !recB.isConnected) { s.getTracks().forEach(function (k) { k.stop(); }); state = 'idle'; release(); return; }
       if (stream && stream !== s) stream.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} });
       stream = s; chunks = []; finished = false; takeType = '';
-      s.getAudioTracks().forEach(function (k) { k.onended = function () { if (WARM && WARM.stream === s) WARM = null; stopRec(); }; });   // another app took the microphone
+      s.getAudioTracks().forEach(function (k) { k.onended = function () { stopRec(); }; });   // another app took the microphone
       var type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].filter(function (m) { return window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0];
       try {
         mr = type ? new MediaRecorder(s, { mimeType: type }) : new MediaRecorder(s);
         mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
         takeType = type || ''; mr.onstop = finishTake;
+        mr.onerror = function () { fail('Could not record. Tap Record me to try again.'); };
         mr.start();
       } catch (e) { return fail('This browser cannot record.'); }
       state = 'rec'; msg.textContent = 'Say it now! Tap ⏹ when you are done.' + (took > 900 ? ' (the microphone needed ' + (Math.round(took / 100) / 10) + ' s to start)' : ''); show(); dbg('recording ' + sessionInfo());
       timer = setTimeout(stopRec, 10000);   // never records for ever
     }
     function noMic(err) {
+      if (gone || request !== requestId || state !== 'ask') return;
       clearTimeout(askTimer);
-      if (state !== 'ask') return;
       var n = err && err.name; dbg('microphone refused: ' + n + (err && err.message ? ' - ' + err.message : ''));
       fail(n === 'NotAllowedError' || n === 'SecurityError' ? 'The microphone is off for this page. Ask a grown-up to allow it (aA, Website Settings, Microphone), then reload the page.'
         : n === 'NotFoundError' || n === 'NotReadableError' ? 'The microphone is busy or missing. Close other apps and try again.' : 'Could not start the microphone (' + (n || 'unknown') + ').');
@@ -1903,58 +1801,68 @@ function recorder() {   // returns { recB, playB, msg, dispose, active, stop, st
     if (playing) { stopMine(); show(); return; }   // a second tap stops it
     if (!url || state !== 'idle') return;
     var t0 = performance.now(); unlockSound(); cutSound(); stopMine();
-    if (MINE_WEB && mineBuf && AC && AC.state === 'running') {   // through the same sound system as the model voice: it starts at once (not while it is asleep: then the file is played)
-      try {
-        var n = AC.createBufferSource(); n.buffer = mineBuf; n.connect(AC.destination);
-        n.onended = function () { if (mineNode === n) { mineNode = null; playing = false; show(); } };
-        mineNode = n; n.start(0); playing = true; show();
-        setTimeout(function () { if (mineNode === n) { mineNode = null; playing = false; show(); } }, (mineBuf.duration + 1) * 1000);   // never stuck on Playing dbg('my voice started after ' + ms(t0) + ' (sound ' + AC.state + ')'); return;
-      } catch (e) { mineNode = null; }
-    }
     if (!audio) { audio = new Audio(); audio.src = url; }
     audio.onended = audio.onpause = function () { playing = false; show(); };
     try { audio.currentTime = 0; } catch (e) {}
     playing = true; show();   // the button changes at once
-    var p = audio.play(); if (p && p.catch) p.catch(function () { playing = false; msg.textContent = 'Could not play it.'; show(); });
+    var attempt = ++playbackId;
+    var p = audio.play(); if (p && p.catch) p.catch(function () { if (gone || attempt !== playbackId) return; playing = false; msg.textContent = 'Could not play it.'; show(); });
     dbg('my voice played from the file, asked after ' + ms(t0));
   };
   show();
-  return { recB: recB, playB: playB, msg: msg, active: function () { return state !== 'idle'; }, stop: stopRec, stopMine: stopMine,
-    dispose: function () { gone = true; mineBuf = null; if (mr) { mr.onstop = null; mr.ondataavailable = null; try { if (mr.state !== 'inactive') mr.stop(); } catch (e) {} } finished = true; release(); stopMine(); if (url) URL.revokeObjectURL(url); url = null; } };
+  return { recB: recB, playB: playB, msg: msg, suspend: function () { stopMine(); if (state === 'ask') fail('Tap Record me when you are ready.'); else if (state === 'rec') stopRec(); }, stopMine: stopMine,
+    dispose: function () { gone = true; requestId++; detachRecorder(); finished = true; release(); stopMine(); chunks = []; if (audio) { audio.onended = audio.onpause = null; audio.removeAttribute('src'); try { audio.load(); } catch (e) {} } if (url) URL.revokeObjectURL(url); url = null; } };
 }
-document.addEventListener('visibilitychange', function () { if (document.hidden) { if (curRec && curRec.active()) curRec.stop(); dropMic(); } });   // leaving the app ends a recording
-function learn(D, S, si, sn, done) {   // five cards: the picture and the English on the left, the sentence on the right (tap a character to write it)
+document.addEventListener('visibilitychange', function () { if (document.hidden && curRec) curRec.suspend(); });
+window.addEventListener('pagehide', function () { if (curRec) menu(); });   // leaving the app ends a recording
+/* the learn card fills the screen (the owner, 2026-11-30: "fill the whole iPad screen, everything bigger"): from 700 px wide, the biggest size (--s, the
+   sentence's size; the picture, the English, the buttons follow it) at which the page still fits the screen, the sentence keeps its number of lines
+   and "listen again" stays beside it */
+function learn(D, S, done) {   // five cards: the picture and the English on the left, the sentence on the right (tap a character to write it)
   var i = 0, n = D.items.length;
   function card() {
     app.innerHTML = ''; var it = D.items[i];
-    head(D, S, si, sn, i, n, 1, 'Sentence ' + (i + 1) + '/' + n, (i + 1) / n);   // the bar is the five sentences
+    head(D, S, i, n, 1, 'Sentence ' + (i + 1) + '/' + n, (i + 1) / n);   // the bar is the five sentences
     var p = E('div', 'panel learnp'), two = E('div', 'two'), lc = E('div', 'lcol'), rc = E('div', 'rcol'); two.appendChild(lc); two.appendChild(rc); p.appendChild(two);
     lc.appendChild(E('div', 'emoji bigemoji', it.e));
     lc.appendChild(enLine(it, 'enq'));
-    var sw = E('div', 'sentline learnsent' + (sentOf(it).length >= 7 ? ' long' : '')); sw.setAttribute('data-item', it.id); sw.appendChild(gloss(ruby(it, null, true), it)); rc.appendChild(sw);   // a long sentence is a little smaller so it still fits
-    rc.appendChild(E('p', 'tapnote', 'Tap a character to write it ✍️ <span class="han nopoly">点一个字来写</span>'));
-    var sr = E('div', 'row sayrow'), lb = E('button', 'btn ghost listenbtn', '🔊 Listen again'); lb.setAttribute('aria-label', 'Listen again 再听一遍'); lb.type = 'button';   // the speaker only plays the sentence: it says so (the owner, 2026-11-22: "say it out loud" next to it was misleading)
-    lb.onclick = function () { unlockSound(); sayThen(sentOf(it), it.en, function () { return lb.isConnected; }); }; sr.appendChild(lb); rc.appendChild(sr);
-    warmMic();
-    if (recSupported()) { var rec = recorder(); curRec = rec; sr.appendChild(rec.recB); sr.appendChild(rec.playB); rc.appendChild(rec.msg); }   // record me / my voice, next to listen again
-    var r = E('div', 'row learnnav dock');
+    // the sentence with "listen again" right beside it (the owner, 2026-11-30: the buttons under the sentence were too close together for a child's finger)
+    var srow = E('div', 'sentrow'), sw = E('div', 'sentline learnsent'); sw.appendChild(gloss(ruby(it, null, true), it)); srow.appendChild(sw);   // a long sentence is a little smaller so it still fits
+    var lb = E('button', 'listenbtn2', '<span class="lbi" aria-hidden="true">🔊</span><span class="lbt">Listen again</span>'); lb.setAttribute('aria-label', 'Listen again 再听一遍'); lb.type = 'button';   // the speaker only plays the sentence: it says so (the owner, 2026-11-22: "say it out loud" next to it was misleading)
+    srow.appendChild(lb); rc.appendChild(srow);
+    rc.appendChild(E('p', 'tapnote', 'Tap any character to write it ✍️ <span class="han nopoly">每个字都能点来写</span>'));
+    var rec = recSupported() ? recorder() : null; curRec = rec;
+    lb.onclick = function () { unlockSound(); if (rec) rec.stopMine(); sayThen(it.en, sentOf(it), function () { return lb.isConnected; }); };
+    // along the bottom: Back, Record me and "I said it", all the same size (the owner, 2026-11-30)
+    var dk = E('div', 'dock learndock'), r = E('div', 'row learnnav');
+    if (rec) dk.appendChild(rec.msg);
     var nb = E('button', 'btn', 'I said it ▶'); nb.type = 'button'; nb.appendChild(document.createTextNode(' ')); nb.appendChild(E('span', 'han nopoly', '我说了'));
     nb.onclick = function () { afterVoice(function () { i++; if (i < n) card(); else done(); }, nb); };
     if (i > 0) { var bk = E('button', 'btn ghost', '◀ Back'); bk.type = 'button'; bk.onclick = function () { afterVoice(function () { i--; card(); }, bk); }; r.appendChild(bk); }
-    r.appendChild(nb); p.appendChild(r); app.appendChild(p); fitSent(sw.firstChild);
+    if (rec) { r.appendChild(rec.recB); r.appendChild(rec.playB); }   // "My voice" is hidden: the take plays by itself after Stop, and the button only shows if the browser would not play it
+    r.appendChild(nb); dk.appendChild(r); p.appendChild(dk); app.appendChild(p);
     it.w.join('').split('').forEach(function (ch) { strokesOf(ch).catch(function () {}); });   // so the writing box opens at once, even on slow Wi-Fi
     warm(D.items.map(sentOf).concat(D.items.map(function (x) { return x.en; }), D.items.reduce(function (a, x) { return a.concat(x.w); }, [])));
-    afterPaint(function () { sayThen(sentOf(it), it.en, function () { return p.isConnected; }); });   // the Chinese, then the English, so the child can listen without looking
+    afterPaint(function () { sayThen(it.en, sentOf(it), function () { return p.isConnected; }); });   // the English, then the Chinese (the owner, 2026-11-30: "we say the English first"), so the child can listen without looking
   }
   card();
 }
-function runQs(D, S, st, sn, qs, round, doneCb) {
+/* two halves (from 700 px): the answer and Next go under the question on the left, so the answers on the right have the room (the owner, 2026-11-30);
+   narrower, they stay at the bottom of the card. Turning the screen across 700 px moves them. */
+var WIDE = window.matchMedia ? matchMedia('(min-width:700px)') : null, curDock = null;
+function placeDock() {
+  if (!curDock || !curDock.p.isConnected) return;
+  var c = curDock, wide = WIDE && WIDE.matches && c.L;
+  c.d.classList.toggle('ldock', !!wide); (wide ? c.L : c.p).appendChild(c.d);
+}
+if (WIDE) { if (WIDE.addEventListener) WIDE.addEventListener('change', placeDock); else if (WIDE.addListener) WIDE.addListener(placeDock); }
+function runQs(D, S, st, qs, round, doneCb) {
   var k = 0, missed = [];
   var texts = []; qs.forEach(function (q) { texts = texts.concat(q.texts); }); warm(texts);
   function show() {
     if (k >= qs.length) return end();
     var q = qs[k]; app.innerHTML = '';
-    head(D, S, st.s, sn, k, qs.length, round);
+    head(D, S, k, qs.length, round);
     var panel = E('div', 'panel'), box = E('div', 'qbox two'), fb = E('div', 'fb'), nav = E('div', 'row'), dock = E('div', 'dock qdock'); panel.appendChild(box);
     q.render(box, function (ok, sayText) {
       beepPrep();   // the sound system is woken inside the tap
@@ -1967,19 +1875,21 @@ function runQs(D, S, st, sn, qs, round, doneCb) {
       nb.onclick = function () { afterVoice(function () { k++; show(); }, nb); }; nav.appendChild(nb);
       dock.appendChild(nav);
     });
-    dock.appendChild(fb); panel.appendChild(dock); app.appendChild(panel);   // the dock (the answer and Next) stays at the bottom of the screen, even on a short one
-    if (q.sayFirst) afterPaint(function () { say(q.sayFirst); });
-    if (q.first) afterPaint(function () { sayThen(q.first[0], q.first[1], function () { return panel.isConnected; }); });   // the Chinese, then the English (or just the English)
+    dock.appendChild(fb);
+    curDock = { d: dock, L: box.querySelector('.lcol'), p: panel };
+    app.appendChild(panel); placeDock();   // the dock (the answer and Next) stays at the bottom of the screen, even on a short one
+    if (q.sayFirst) afterPaint(function () { if (panel.isConnected) say(q.sayFirst); });
+    if (q.first) afterPaint(function () { sayThen(q.first[0], q.first[1], function () { return panel.isConnected; }); });   // the English, then the Chinese (or just the English)
   }
   function showTotalLive() { var t = total() - (save.days[D.id] ? save.days[D.id].pts : 0) + st.pts; document.getElementById('stamps').textContent = '💰 ' + fmt(t) + UNIT; }
   function end() {
     if (!missed.length) return doneCb();
-    app.innerHTML = ''; head(D, S, st.s, sn, qs.length, qs.length, round);
+    app.innerHTML = ''; head(D, S, qs.length, qs.length, round);
     var p = E('div', 'panel'); p.appendChild(E('div', 'emoji', '🔁'));
     p.appendChild(E('h2', null, 'Try the missed ones again'));
     p.appendChild(E('p', 'say', missed.length + ' to try again' + (worth(round + 1) ? ' for ' + fmt(worth(round + 1)) + UNIT + ' each.' : ' (practice, no cents).')));
     var r = E('div', 'row'), b = E('button', 'btn redo', '▶ Try again 再试一次'); b.type = 'button';
-    b.onclick = function () { afterVoice(function () { runQs(D, S, st, sn, shuffle(missed), round + 1, doneCb); }, b); }; r.appendChild(b); p.appendChild(r); app.appendChild(p);
+    b.onclick = function () { afterVoice(function () { runQs(D, S, st, shuffle(missed), round + 1, doneCb); }, b); }; r.appendChild(b); p.appendChild(r); app.appendChild(p);
   }
   show();
 }
@@ -1988,11 +1898,10 @@ function runQs(D, S, st, sn, qs, round, doneCb) {
 document.getElementById('lvbtn').onclick = function () { afterVoice(menu, this); };
 function menu() {
   closePopups();
-  if (curRec) { curRec.dispose(); curRec = null; }
   hideTabs();
   app.classList.remove('big'); app.innerHTML = ''; showTotal();
   var h = E('div', 'hero'); h.appendChild(E('div', 'big', TALK.intro.emoji)); h.appendChild(E('h2', null, TALK.intro.title));
-  h.appendChild(E('p', null, 'Five new sentences a day, about ten minutes. Look, listen, say it out loud, then play. Each answer right the first time earns 1¢; a missed one tried again earns 0.5¢, then 0.25¢, then 0.1¢. Tap 🔊 to hear. Tap a character of a sentence to write it.'));
+  h.appendChild(E('p', null, 'Five new sentences a day, about ten minutes. Look, listen, say it out loud, then play. Each answer right the first time earns 1¢; a missed one tried again earns 0.5¢, then 0.25¢, then 0.1¢. Tap 🔊 to hear. Tap any character of a sentence to write it.'));
   app.appendChild(h);
   WEEKS.forEach(function (W) {
     app.appendChild(E('h3', 'weekh', W.title + ' <span class="han nopoly">' + W.zh + '</span>'));
@@ -2062,7 +1971,7 @@ function polyWrap(root) {
     var parts = n.nodeValue.split(POLY_SPLIT), f = document.createDocumentFragment();
     parts.forEach(function (t, i) {
       if (!t) return;
-      if (i % 2) { var s = document.createElement('span'); s.className = 'poly'; s.setAttribute('data-c', t); s.textContent = t; f.appendChild(s); }
+      if (i % 2) { var s = document.createElement('span'); s.className = 'poly'; s.setAttribute('data-c', t); if (!n.parentNode.closest('button, [role=button]')) { s.tabIndex = 0; s.setAttribute('role', 'button'); } s.textContent = t; f.appendChild(s); }
       else f.appendChild(document.createTextNode(t));
     });
     n.parentNode.replaceChild(f, n);
@@ -2071,19 +1980,19 @@ function polyWrap(root) {
 function polyOpen(ch) {   // the box: every reading of the character, with words
   var d = POLY[ch]; if (!d || document.querySelector('.polybox')) return;
   if (pendBtn) pendBtn.classList.remove('waiting'); pending = pendBtn = null;
-  var o = E('div', 'ask-over polybox'), box = E('div', 'ask-box'), me = null;
+  var o = E('div', 'ask-over polybox'), box = E('div', 'ask-box');
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', ch + ': all readings');
   var x = E('button', 'ask-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
   var shut = function () { navAt = Date.now(); o.remove(); document.removeEventListener('keydown', esc, true); };   // navAt: a double tap must not also tap what is under the cross
   var esc = function (e) { if (!o.isConnected) { document.removeEventListener('keydown', esc, true); return; } if (e.key === 'Escape') shut(); };
+  o.dismiss = shut;
   x.onclick = shut; o.onclick = function (e) { if (e.target === o) shut(); }; document.addEventListener('keydown', esc, true);   // the cross, a tap beside the box, or Esc
   box.appendChild(x);
   box.appendChild(E('div', 'pbig han', ch));
   box.appendChild(E('h3', null, d.length + ' readings <span class="han">多音字</span>'));
-  var here = me ? String(me.py || '').normalize('NFC').toLowerCase().split(/[\s\/,;·]+/) : [];
   d.forEach(function (rd) {
-    var mine = here.indexOf(String(rd.py).normalize('NFC').toLowerCase()) >= 0, row = E('div', 'prd' + (mine ? ' here' : ''));
-    row.appendChild(E('div', 'ppy', rd.py + (mine ? ' <small>★ in this lesson</small>' : '')));
+    var row = E('div', 'prd');
+    row.appendChild(E('div', 'ppy', rd.py));
     row.appendChild(E('div', 'pen', rd.en));
     var ws = E('div', 'pwd');
     rd.w.forEach(function (w) { ws.appendChild(E('div', null, '<span class="han">' + w[0] + '</span> <small>' + w[1] + ' · ' + w[2] + '</small>')); });
@@ -2100,6 +2009,12 @@ function polyOpen(ch) {   // the box: every reading of the character, with words
     var s = at(e); if (!s || s.closest('button,.bubble')) return;   // inside a button its tap stays as it was (answer, speak): press and hold there
     e.stopPropagation(); e.preventDefault(); polyOpen(s.getAttribute('data-c'));
   }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var s = at(e);
+    if (!s || s !== e.target || s.tabIndex < 0) return;
+    e.preventDefault(); polyOpen(s.dataset.c);
+  });
   document.addEventListener('pointerdown', function (e) {
     var s = at(e); if (!s || !s.closest('button,.bubble')) return;
     fired = false; xy = [e.clientX, e.clientY]; clearTimeout(timer);
