@@ -926,7 +926,7 @@ var WEEKS = [{
       pairs: [{ q: 'd1.3', a: 'd1.4' }],
       items: [
         { w: ['早上', '好'], p: ['zǎoshang', 'hǎo'], g: ['morning', 'good'], end: '！', en: 'Good morning!', e: '🌅', star: { c: '好', py: 'hǎo', en: 'good' }, no: ['大', '月'] },
-        { w: ['我', '起床', '了'], p: ['wǒ', 'qǐchuáng', 'le'], g: ['I', 'get up', '(now)'], end: '。', en: "I'm up! (I got out of bed.)", e: '⏰', star: { c: '我', py: 'wǒ', en: 'I, me' }, no: ['石', '鱼'] },
+        { w: ['我', '起床', '了'], p: ['wǒ', 'qǐchuáng', 'le'], g: ['I', 'get up', '(now)'], end: '。', en: "I'm up! (I got out of bed.)", e: '⏰', star: { c: '我', py: 'wǒ', en: 'I, me' }, no: ['石', '门'] },
         { w: ['你', '睡', '得', '好', '吗'], p: ['nǐ', 'shuì', 'de', 'hǎo', 'ma'], g: ['you', 'sleep', '(how)', 'well', '?'], end: '？', en: 'Did you sleep well?', e: '🛌', star: { c: '你', py: 'nǐ', en: 'you' }, no: ['车', '石'] },
         { w: ['我', '睡', '得', '很', '好'], p: ['wǒ', 'shuì', 'de', 'hěn', 'hǎo'], g: ['I', 'sleep', '(how)', 'very', 'well'], end: '。', en: 'I slept very well.', e: '😊', star: { c: '很', py: 'hěn', en: 'very' }, no: ['月', '门'] },
         { w: ['我', '要', '刷牙'], p: ['wǒ', 'yào', 'shuāyá'], g: ['I', 'am going to', 'brush teeth'], end: '。', en: "I'm going to brush my teeth.", e: '🦷', star: { c: '要', py: 'yào', en: 'want; going to' }, no: ['月', '鸟'] }
@@ -956,7 +956,7 @@ var WEEKS = [{
         { w: ['谢谢'], p: ['xièxie'], g: ['thank you'], t: ['谢', '谢'], tp: ['xiè', 'xie'], end: '！', en: 'Thank you!', e: '🙏', star: { c: '谢', py: 'xiè', en: 'thank' }, no: ['石', '车'] },
         { w: ['不', '客气'], p: ['bú', 'kèqi'], g: ["don't", 'be polite'], end: '。', en: "You're welcome.", e: '🤗', star: { c: '不', py: 'bù (bú here)', en: 'not; no' }, no: ['月', '石'] },
         { w: ['对不起'], p: ['duìbuqǐ'], g: ['sorry'], t: ['对', '不', '起'], tp: ['duì', 'bu', 'qǐ'], end: '。', en: "I'm sorry.", e: '😔', star: { c: '对', py: 'duì', en: 'right; toward' }, no: ['月', '鸟'] },
-        { w: ['没', '关系'], p: ['méi', 'guānxi'], g: ['no', 'problem'], end: '。', en: "It's OK. (No problem.)", e: '🤝', star: { c: '没', py: 'méi', en: 'not have' }, no: ['月', '石'] }
+        { w: ['没', '关系'], p: ['méi', 'guānxi'], g: ['no', 'matter'], end: '。', en: "It's OK. (It doesn't matter.)", e: '🤝', star: { c: '没', py: 'méi', en: 'not have' }, no: ['月', '石'] }
       ] },
     { id: 'd5', title: 'Day 5: Bedtime', zh: '睡觉', e: '🌙',
       pairs: [],
@@ -979,10 +979,10 @@ var WEEKS = [{
         { w: ['厕所', '在', '哪儿'], p: ['cèsuǒ', 'zài', 'nǎr'], g: ['toilet', 'is', 'where'], end: '？', en: 'Where is the toilet?', e: '🤷', star: { c: '哪', py: 'nǎ', en: 'which; where' }, no: ['石', '山'] },
         { w: ['厕所', '在', '那儿'], p: ['cèsuǒ', 'zài', 'nàr'], g: ['toilet', 'is', 'there'], end: '。', en: 'The toilet is over there.', e: '👉', star: { c: '那', py: 'nà', en: 'that; there' }, no: ['车', '木'] },
         { w: ['你', '洗手', '了', '吗'], p: ['nǐ', 'xǐshǒu', 'le', 'ma'], g: ['you', 'wash hands', '(done)', '?'], end: '？', en: 'Did you wash your hands?', e: '🧼', star: { c: '手', py: 'shǒu', en: 'hand' }, no: ['月', '云'] },
-        { w: ['我', '洗好', '手', '了'], p: ['wǒ', 'xǐ hǎo', 'shǒu', 'le'], g: ['I', 'wash till done', 'hands', '(done)'], end: '。', en: "I've washed my hands.", e: '🙌', star: { c: '洗', py: 'xǐ', en: 'wash' }, no: ['月', '鸟'] }
+        { w: ['我', '洗好', '手', '了'], p: ['wǒ', 'xǐ hǎo', 'shǒu', 'le'], g: ['I', 'finish washing', 'hands', '(done)'], end: '。', en: "I've washed my hands.", e: '🙌', star: { c: '洗', py: 'xǐ', en: 'wash' }, no: ['月', '鸟'] }
       ] },
     { id: 'd7', title: 'Day 7: Not feeling well', zh: '不舒服', e: '🤒',
-      pairs: [{ q: 'd7.1', a: 'd7.2', x: ['d7.3'] }],
+      pairs: [{ q: 'd7.1', a: 'd7.2', x: ['d7.3', 'd6.1'] }],
       items: [
         { w: ['你', '怎么', '了'], p: ['nǐ', 'zěnme', 'le'], g: ['you', 'what', '(now)'], end: '？', en: "What's wrong?", e: '😟', star: { c: '怎', py: 'zěn', en: 'how' }, no: ['月', '石'] },
         { w: ['我', '头', '疼'], p: ['wǒ', 'tóu', 'téng'], g: ['my', 'head', 'hurts'], end: '。', en: 'My head hurts.', e: '🤕', star: { c: '头', py: 'tóu', en: 'head' }, no: ['月', '车'] },
@@ -1018,6 +1018,56 @@ var WEEKS = [{
         { w: ['我们', '去', '奶奶', '家'], p: ['wǒmen', 'qù', 'nǎinai', 'jiā'], g: ['we', 'go to', "grandma's", 'home'], end: '。', en: "We're going to Grandma's.", e: '🏡', star: { c: '家', py: 'jiā', en: 'home; family' }, no: ['月', '云'] }
       ] }
   ]
+}, {
+  n: 3, title: 'Week 3: with other people', zh: '第三周',
+  review: { id: 'r3', title: 'Week 3 review', zh: '第三周复习', e: '🏆' },
+  days: [
+    { id: 'd11', title: 'Day 11: Saying hello', zh: '打招呼', e: '👋',
+      pairs: [{ q: 'd11.4', a: 'd11.5' }],
+      items: [
+        { w: ['你好'], p: ['nǐ hǎo'], g: ['hello'], t: ['你', '好'], tp: ['nǐ', 'hǎo'], end: '！', en: 'Hello!', e: '😃', star: { c: '你', py: 'nǐ', en: 'you' }, no: ['月', '石'] },
+        { w: ['老师', '好'], p: ['lǎoshī', 'hǎo'], g: ['teacher', 'good'], end: '！', en: 'Hello, teacher!', e: '👩‍🏫', star: { c: '老', py: 'lǎo', en: 'old (老师 = teacher)' }, no: ['月', '石'] },
+        { w: ['再见'], p: ['zàijiàn'], g: ['goodbye'], t: ['再', '见'], tp: ['zài', 'jiàn'], end: '！', en: 'Goodbye!', e: '👋', star: { c: '再', py: 'zài', en: 'again' }, no: ['月', '石'] },
+        { w: ['很', '高兴', '见到', '你'], p: ['hěn', 'gāoxìng', 'jiàndào', 'nǐ'], g: ['very', 'happy', 'see', 'you'], end: '。', en: 'Nice to see you.', e: '🤝', star: { c: '高', py: 'gāo', en: 'tall; high (高兴 = happy)' }, no: ['月', '石'] },
+        { w: ['我', '也', '很', '高兴'], p: ['wǒ', 'yě', 'hěn', 'gāoxìng'], g: ['I', 'too', 'very', 'happy'], end: '。', en: "Me too! (I'm happy too.)", e: '🙌', star: { c: '也', py: 'yě', en: 'also; too' }, no: ['月', '门'] }
+      ] },
+    { id: 'd12', title: 'Day 12: Bath time', zh: '洗澡', e: '🛁',
+      pairs: [{ q: 'd12.4', a: 'd12.5' }],
+      items: [
+        { w: ['该', '洗澡', '了'], p: ['gāi', 'xǐzǎo', 'le'], g: ['time to', 'take a bath', '(now)'], end: '。', en: "It's bath time.", e: '🛁', star: { c: '该', py: 'gāi', en: 'should; time to' }, no: ['月', '石'] },
+        { w: ['水', '太', '热', '了'], p: ['shuǐ', 'tài', 'rè', 'le'], g: ['water', 'too', 'hot', '(!)'], end: '！', en: 'The water is too hot!', e: '🥵', star: { c: '热', py: 'rè', en: 'hot' }, no: ['月', '石'] },
+        { w: ['我', '不', '要', '洗头'], p: ['wǒ', 'bú', 'yào', 'xǐtóu'], g: ['I', 'not', 'want to', 'wash hair'], end: '。', en: "I don't want to wash my hair.", e: '😫', star: { c: '不', py: 'bù (bú here)', en: 'not; no' }, no: ['月', '石'] },
+        { w: ['毛巾', '在', '哪儿'], p: ['máojīn', 'zài', 'nǎr'], g: ['towel', 'is', 'where'], end: '？', en: 'Where is the towel?', e: '🤷', star: { c: '毛', py: 'máo', en: 'hair; fur (毛巾 = towel)' }, no: ['月', '石'] },
+        { w: ['毛巾', '在', '这儿'], p: ['máojīn', 'zài', 'zhèr'], g: ['towel', 'is', 'here'], end: '。', en: 'The towel is here.', e: '👇', star: { c: '这', py: 'zhè', en: 'this; here' }, no: ['石', '木'] }
+      ] },
+    { id: 'd13', title: 'Day 13: Food I like', zh: '喜欢吃', e: '🍎',
+      pairs: [{ q: 'd13.3', a: 'd13.4', x: ['d13.1'] }],
+      items: [
+        { w: ['我', '喜欢', '吃', '苹果'], p: ['wǒ', 'xǐhuan', 'chī', 'píngguǒ'], g: ['I', 'like', 'eat', 'apples'], end: '。', en: 'I like apples.', e: '🍎', star: { c: '果', py: 'guǒ', en: 'fruit' }, no: ['月', '石'] },
+        { w: ['我', '不', '喜欢', '吃', '青菜'], p: ['wǒ', 'bù', 'xǐhuan', 'chī', 'qīngcài'], g: ['I', 'not', 'like', 'eat', 'greens'], end: '。', en: "I don't like greens.", e: '🥦', star: { c: '菜', py: 'cài', en: 'vegetable; dish' }, no: ['月', '门'] },
+        { w: ['你', '喜欢', '吃', '什么'], p: ['nǐ', 'xǐhuan', 'chī', 'shénme'], g: ['you', 'like', 'eat', 'what'], end: '？', en: 'What do you like to eat?', e: '🍽️', star: { c: '喜', py: 'xǐ', en: 'happy; like' }, no: ['月', '石'] },
+        { w: ['我', '喜欢', '吃', '鱼'], p: ['wǒ', 'xǐhuan', 'chī', 'yú'], g: ['I', 'like', 'eat', 'fish'], end: '。', en: 'I like fish.', e: '🐟', star: { c: '鱼', py: 'yú', en: 'fish' }, no: ['石', '门'] },
+        { w: ['真', '好吃'], p: ['zhēn', 'hǎochī'], g: ['really', 'tasty'], end: '！', en: 'So yummy!', e: '😋', star: { c: '真', py: 'zhēn', en: 'really; true' }, no: ['月', '石'] }
+      ] },
+    { id: 'd14', title: 'Day 14: Helping out', zh: '帮忙', e: '🤝',
+      pairs: [{ q: 'd14.1', a: 'd14.2' }],
+      items: [
+        { w: ['可以', '帮', '我', '吗'], p: ['kěyǐ', 'bāng', 'wǒ', 'ma'], g: ['can', 'help', 'me', '?'], end: '？', en: 'Can you help me?', e: '🤲', star: { c: '帮', py: 'bāng', en: 'help' }, no: ['月', '石'] },
+        { w: ['没', '问题'], p: ['méi', 'wèntí'], g: ['no', 'problem'], end: '！', en: 'No problem!', e: '👌', star: { c: '问', py: 'wèn', en: 'ask (问题 = problem)' }, no: ['月', '石'] },
+        { w: ['我', '自己', '来'], p: ['wǒ', 'zìjǐ', 'lái'], g: ['I', 'myself', 'do it'], end: '。', en: "I'll do it myself.", e: '💪', star: { c: '来', py: 'lái', en: 'come; do (我来 = let me)' }, no: ['月', '石'] },
+        { w: ['我', '做好', '了'], p: ['wǒ', 'zuò hǎo', 'le'], g: ['I', 'finish', '(done)'], end: '！', en: "I'm done!", e: '🏁', star: { c: '做', py: 'zuò', en: 'do; make' }, no: ['月', '鸟'] },
+        { w: ['你', '真', '棒'], p: ['nǐ', 'zhēn', 'bàng'], g: ['you', 'really', 'great'], end: '！', en: "You're great! (Well done!)", e: '🌟', star: { c: '棒', py: 'bàng', en: 'great; stick' }, no: ['月', '石'] }
+      ] },
+    { id: 'd15', title: 'Day 15: Cold outside', zh: '穿暖和', e: '🧥',
+      pairs: [{ q: 'd15.1', a: 'd15.2', x: ['d15.3'] }],
+      items: [
+        { w: ['外面', '冷', '吗'], p: ['wàimian', 'lěng', 'ma'], g: ['outside', 'cold', '?'], end: '？', en: 'Is it cold outside?', e: '🌬️', star: { c: '冷', py: 'lěng', en: 'cold' }, no: ['月', '石'] },
+        { w: ['外面', '很', '冷'], p: ['wàimian', 'hěn', 'lěng'], g: ['outside', 'very', 'cold'], end: '。', en: "It's very cold outside.", e: '🥶', star: { c: '外', py: 'wài', en: 'outside' }, no: ['车', '鸟'] },
+        { w: ['穿上', '外套'], p: ['chuānshang', 'wàitào'], g: ['put on', 'coat'], end: '。', en: 'Put on your coat.', e: '🧥', star: { c: '穿', py: 'chuān', en: 'wear; put on' }, no: ['石', '鱼'] },
+        { w: ['我们', '走', '吧'], p: ['wǒmen', 'zǒu', 'ba'], g: ['we', 'go', "(let's)"], end: '！', en: "Let's go!", e: '🚶', star: { c: '走', py: 'zǒu', en: 'walk; go' }, no: ['月', '石'] },
+        { w: ['等等', '我'], p: ['děngdeng', 'wǒ'], g: ['wait for', 'me'], end: '！', en: 'Wait for me!', e: '✋', star: { c: '等', py: 'děng', en: 'wait' }, no: ['石', '门'] }
+      ] }
+  ]
 }];
 /* a character's pinyin, English and picture, shown in "Fill in" once it is answered (the owner, 2026-11-30): every wrong choice (no) needs one here;
    a star character uses its own py and en from the sentence and takes only its picture from here (abstract words have none) */
@@ -1027,6 +1077,8 @@ var CHARS = {
   '好': [, , '👍'], '我': [, , '🙋'], '你': [, , '👉'], '洗': [, , '🧼'], '衣': [, , '👕'], '书': [, , '📖'], '在': [, , '📍'], '饿': [, , '🤤'], '饭': [, , '🍚'],
   '上': [, , '⬆️'], '手': [, , '✋'], '头': [, , '👤'], '疼': [, , '😖'], '多': [, , '➕'], '妈': [, , '👩'], '爸': [, , '👨'], '哥': [, , '👦'], '爱': [, , '❤️'],
   '玩': [, , '🧸'], '别': [, , '🙅'], '出': [, , '🚪'], '雨': [, , '🌧️'], '伞': [, , '☂️'], '去': [, , '➡️'], '家': [, , '🏠'],
+  '老': [, , '👴'], '再': [, , '🔁'], '高': [, , '🦒'], '热': [, , '🔥'], '毛': [, , '🧶'], '果': [, , '🍎'], '菜': [, , '🥬'], '喜': [, , '😄'], '帮': [, , '🤝'],
+  '问': [, , '❓'], '做': [, , '🛠️'], '棒': [, , '👍'], '冷': [, , '🥶'], '穿': [, , '🧦'], '走': [, , '🚶'], '等': [, , '⏳'],
   '吃': [, , '😋'], '面': [, , '🍜'], '饱': [, , '😌'], '谢': [, , '🙏'], '不': [, , '🚫'], '对': [, , '✅'], '累': [, , '😩'], '睡': [, , '😴'], '灯': [, , '💡'], '见': [, , '👀']
 };
 </script>
