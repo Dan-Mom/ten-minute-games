@@ -836,7 +836,7 @@ button{-webkit-appearance:none;appearance:none}
 .nbw{display:inline-block;max-width:100%;white-space:nowrap}
 .wend{display:inline-block;vertical-align:bottom;line-height:1.2}
 .wendg{display:inline-flex;flex-direction:column;align-items:flex-start}
-.wendg .wg{visibility:hidden}
+.wendg .wg,.wendg .wp{visibility:hidden}
 .wg{display:block;font:750 var(--eng)/1.2 var(--body);color:var(--accent);margin-bottom:2px;white-space:normal}
 .nopy .wp,.nopy .spy,.nopy .pyhelp{display:none}
 .sent.right .wh,.opt.ok .wh,.opt.ok .wp{color:var(--green)}
@@ -874,6 +874,7 @@ button{-webkit-appearance:none;appearance:none}
 .picopt .pbody{display:grid;gap:3px;min-width:0}
 .picopt .pt,.cm .cen{font:750 var(--ens)/1.3 var(--body);overflow-wrap:anywhere}
 .picopt .pcn{font-size:26px;text-align:left}
+.pcn.veil{visibility:hidden}
 .cm{display:flex;align-items:center;gap:8px;min-width:0}
 .cm .ce{font:700 28px/1 var(--body)}
 .cm .ct{display:grid}
@@ -985,7 +986,7 @@ body{font-size:22px}
   .learnp .learnsent>.sent{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;width:100%}
   .learnp .learnsent .nbw{display:flex;align-items:stretch}
   .learnp .learnsent .wd,.learnp .learnsent .wendg{display:flex;flex-direction:column;justify-content:flex-end}
-  .learnp .learnsent .wg{margin-bottom:auto}
+  .learnp .learnsent .wg,.learnp .learnsent .wh,.learnp .learnsent .wem{margin-bottom:auto}   /* the room is shared: half over the pinyin, half under the characters (the owner, 2026-12-01: "move the characters up halfway") */
 }
 </style>
 <style>
@@ -1536,7 +1537,7 @@ function gloss(s, it) {   // s = a sentence made by ruby(it)
   if (!s || !it.g || s.classList.contains('gl')) return s;
   s.classList.add('gl');
   s.querySelectorAll('.wd').forEach(function (d, n) { d.insertBefore(txt('span', 'wg', it.g[n] || ''), d.firstChild); });   // on top: the English first, then the pinyin and the Chinese (the owner, 2026-11-30)
-  var m = s.querySelector('.wend'); if (m) { var t = m.textContent; m.textContent = ''; m.classList.add('wendg'); m.appendChild(txt('span', 'wg', ' ')); m.appendChild(txt('span', 'wem', t)); }   // the mark stays level with the characters
+  var m = s.querySelector('.wend'); if (m) { var t = m.textContent; m.textContent = ''; m.classList.add('wendg'); m.appendChild(txt('span', 'wg', ' ')); m.appendChild(txt('span', 'wp', ' ')); m.appendChild(txt('span', 'wem', t)); }   // the mark stays level with the characters (an empty English and pinyin line over it, like a word)
   return s;
 }
 function speakBtn(t, big, en) { var b = E('button', 'speak' + (big ? ' bigspeak' : ''), '🔊'); b.type = 'button'; b.setAttribute('aria-label', 'Listen'); b.onclick = function () { unlockSound(); if (en) sayThen(en, t, function () { return b.isConnected; }); else say(t); }; return b; }   // a tap is always a valid moment to wake the sound (iPad)
@@ -1569,10 +1570,11 @@ function qListen(D, it) {   // the voice says a sentence: pick its picture
     var opts = E('div', 'opts col'), right = null, done = false;
     shuffle([it].concat(others(D, it, mateOf(D, it)))).forEach(function (x) {   // each answer: its picture and its English, one under the other (the owner, 2026-11-22: pictures alone are too hard to guess)
       var b = E('button', 'opt wide picopt'), pb = E('span', 'pbody'); b.type = 'button'; b.appendChild(txt('span', 'pe', x.e)); pb.appendChild(txt('span', 'pt', x.en)); b.appendChild(pb); b._x = x;
+      var c = E('span', 'pcn veil'); c.setAttribute('aria-hidden', 'true'); c.appendChild(ruby(x)); pb.appendChild(c);   // its Chinese is there from the start but unseen, so the answers keep the same room before and after (the owner, 2026-12-01: "too crowded")
       if (x === it) right = b;
       b.onclick = function () {
         if (done) return; done = true; var ok = x === it; answerFx(b, ok, right);
-        opts.querySelectorAll('.picopt').forEach(function (o) { var c = E('span', 'pcn'); c.appendChild(ruby(o._x)); o.querySelector('.pbody').appendChild(c); });   // once answered, each answer shows its Chinese under its English (the owner, 2026-11-30)
+        opts.querySelectorAll('.pcn.veil').forEach(function (c) { c.classList.remove('veil'); c.removeAttribute('aria-hidden'); });   // once answered, each answer shows its Chinese under its English (the owner, 2026-11-30)
         slot.innerHTML = ''; slot.appendChild(gloss(ruby(it), it)); hb.disabled = true;   // once answered, the Chinese shows, with the English under each word (the owner, 2026-11-27)
         answer(ok, sentOf(it));
       };
