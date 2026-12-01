@@ -957,12 +957,12 @@ body{font-size:22px}
 /* the card fills the screen down to the bottom and its rows spread out (the owner, 2026-12-01); talk-engine.js sets --ptop, where the card starts */
 @media(min-width:700px) and (min-height:560px){
   .wrap .panel.fill{display:flex;flex-direction:column;min-height:calc(100vh - var(--ptop,200px) - 32px);min-height:calc(100dvh - var(--ptop,200px) - 32px)}
-  .panel.fill>.two{flex:1 1 auto}
-  .learnp.fill>.two{align-items:center;justify-content:space-evenly}   /* the picture box keeps its own height; upright, the two blocks spread down the card */
+  .panel.fill>.two{flex:0 0 auto;margin-block:auto}   /* the card's content keeps its own height and sits in the middle: Safari on the iPad put a stretched grid's content at the bottom (2026-12-01) */
+  .learnp.fill>.two{align-items:center}   /* the picture box keeps its own height */
   .learnp.fill .lcol{justify-content:center;gap:18px}
   .learnp.fill .rcol{justify-content:center;gap:26px}
   .learnp.fill .learndock{padding-top:14px}
-  .panel.fill .qbox{align-items:center;align-content:center;justify-content:center;gap:24px}   /* the question and the answers side by side in the middle (the owner, 2026-12-01) */
+  .panel.fill .qbox{align-items:center;gap:24px}   /* the question and the answers side by side in the middle (the owner, 2026-12-01) */
   .panel.fill .qbox .lcol{gap:20px}
   .panel.fill .qbox .rcol{justify-content:center;gap:18px}
   .panel.fill .qbox .opts{gap:14px}
@@ -970,6 +970,7 @@ body{font-size:22px}
 /* an upright iPad has room to spare: a bigger picture and sentence on the learn card */
 @media(min-width:700px) and (min-height:560px) and (max-aspect-ratio:1/1){
   .learnp.fill .lcol{padding:24px}
+  .learnp.fill>.two{gap:34px}
   .learnp.fill .bigemoji{font-size:clamp(60px,9vw,92px)}
   .learnp.fill .learnsent{font-size:clamp(46px,7.5vw,74px)}
 }
