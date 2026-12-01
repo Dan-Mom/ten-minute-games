@@ -807,6 +807,7 @@ button{-webkit-appearance:none;appearance:none}
 .hero{text-align:left;padding:12px 0 4px}
 .hero .big{display:none}
 .hero p{max-width:62ch;margin:8px 0 0}
+.hero p:not(.wksub){font-size:15px;line-height:1.45}   /* the how-to-play note is small (the owner, 2026-12-01: "half the size"; 15px is the team's smallest text) */
 .lv{min-width:0;border:1px solid var(--line);border-radius:14px;box-shadow:none}
 .lv .n{width:44px;height:44px;border-radius:10px;font-size:24px}
 .lv h3{font-size:22px}
@@ -826,9 +827,8 @@ button{-webkit-appearance:none;appearance:none}
 .enq[role="button"]{display:grid;place-items:center;min-height:44px;border-radius:8px}
 .bigemoji{font-size:clamp(43px,7.2vw,67px);margin:0}
 .learnp .lcol{padding:12px;border-radius:12px;background:var(--blue-s);gap:5px}
-.sentrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:100%}
 .sentline,.askline,.hintslot{max-width:100%;font-size:clamp(32px,4.8vw,44px);line-height:1.18}
-.learnsent{font-size:clamp(38px,5.6vw,60px)}
+.learnsent{font-size:clamp(46px,6.7vw,72px)}   /* 20% bigger (the owner, 2026-12-01) */
 .sent{display:inline-block;max-width:100%;line-height:1.15;text-align:center}
 .wd{display:inline-flex;max-width:100%;flex-direction:column;align-items:center;margin:0 .1em;vertical-align:bottom}
 .wp,.cm .spy{display:block;font:750 18px/1.25 var(--body);color:var(--blue);letter-spacing:0}
@@ -846,7 +846,6 @@ button{-webkit-appearance:none;appearance:none}
 .wch,.sent,.enq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wch{display:inline-grid;min-width:44px;min-height:44px;place-items:center;cursor:pointer;border-radius:7px}
 .wch:active{background:var(--blue-s)}
-.tapnote{margin:0;font:700 18px/1.4 var(--body);color:var(--mute)}
 .listenbtn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:5px 11px;border:1px solid var(--line);border-radius:10px;background:var(--blue-s);color:var(--blue-d);font:800 18px/1.2 var(--body)}
 .listenbtn2 .lbi{font-size:23px}
 .wrap .btn{min-height:44px;padding:6px 14px;border-radius:10px;box-shadow:none;font:800 19px/1.25 var(--body)}
@@ -959,7 +958,6 @@ body{font-size:22px}
 @media(min-width:700px) and (min-height:560px){
   .wrap .panel.fill{display:flex;flex-direction:column;min-height:calc(100vh - var(--ptop,200px) - 32px);min-height:calc(100dvh - var(--ptop,200px) - 32px)}
   .panel.fill>.two{flex:0 0 auto;margin-block:auto}   /* the card's content keeps its own height and sits in the middle: Safari on the iPad put a stretched grid's content at the bottom (2026-12-01) */
-  .learnp.fill>.two{align-items:center}   /* the picture box keeps its own height */
   .learnp.fill .lcol{justify-content:center;gap:18px}
   .learnp.fill .rcol{justify-content:center;gap:26px}
   .learnp.fill .learndock{padding-top:14px}
@@ -973,7 +971,21 @@ body{font-size:22px}
   .learnp.fill .lcol{padding:24px}
   .learnp.fill>.two{gap:34px}
   .learnp.fill .bigemoji{font-size:clamp(60px,9vw,92px)}
-  .learnp.fill .learnsent{font-size:clamp(46px,7.5vw,74px)}
+  .learnp.fill .learnsent{font-size:clamp(55px,9vw,89px)}
+}
+/* the learn card side by side (the owner, 2026-12-01): the sentence is as tall as the picture box, its English level with the box's top and its
+   characters with the box's bottom; "listen again" sits under the characters. Upright or narrow, the three just stack. */
+.lagain{display:flex;justify-content:center}
+@media(min-width:700px) and (min-aspect-ratio:1/1){
+  .learnp .two{grid-template-rows:auto auto;align-items:stretch;row-gap:14px}
+  .learnp .lcol{grid-column:1;grid-row:1}
+  .learnp .rcol{grid-column:2;grid-row:1;align-items:stretch}
+  .learnp .lagain{grid-column:2;grid-row:2}
+  .learnp .learnsent{flex:1 1 auto;display:flex}
+  .learnp .learnsent>.sent{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;width:100%}
+  .learnp .learnsent .nbw{display:flex;align-items:stretch}
+  .learnp .learnsent .wd,.learnp .learnsent .wendg{display:flex;flex-direction:column;justify-content:flex-end}
+  .learnp .learnsent .wg{margin-bottom:auto}
 }
 </style>
 <style>
@@ -997,7 +1009,7 @@ var TALK = { id: 'daily-talk', voice: 'daily-voice', intro: { emoji: '💬', tit
    star = the one character to learn, no = two characters that do not fit in its place (for "find the star character"),
    t and tp = the pieces for building, only when the sentence is a single word. pairs = a question and its answer (x = sentences that would also answer it). */
 var WEEKS = [{
-  n: 1, title: 'Week 1: the first words', zh: '第一周',
+  n: 1, title: 'Week 1: the first words', zh: '第一周', subzh: '最初的词语',
   review: { id: 'r1', title: 'Week 1 review', zh: '第一周复习', e: '🏆' },
   days: [
     { id: 'd1', title: 'Day 1: Waking up', zh: '起床', e: '🌅',
@@ -1047,7 +1059,7 @@ var WEEKS = [{
       ] }
   ]
 }, {
-  n: 2, title: 'Week 2: everyday life', zh: '第二周',
+  n: 2, title: 'Week 2: everyday life', zh: '第二周', subzh: '日常生活',
   review: { id: 'r2', title: 'Week 2 review', zh: '第二周复习', e: '🏆' },
   days: [
     { id: 'd6', title: 'Day 6: Toilet time', zh: '上厕所', e: '🚽',
@@ -1097,7 +1109,7 @@ var WEEKS = [{
       ] }
   ]
 }, {
-  n: 3, title: 'Week 3: with other people', zh: '第三周',
+  n: 3, title: 'Week 3: with other people', zh: '第三周', subzh: '和别人在一起',
   review: { id: 'r3', title: 'Week 3 review', zh: '第三周复习', e: '🏆' },
   days: [
     { id: 'd11', title: 'Day 11: Saying hello', zh: '打招呼', e: '👋',
@@ -1999,9 +2011,7 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden && curRec) curRec.suspend(); });
 window.addEventListener('pagehide', function () { if (curRec) menu(); });   // leaving the app ends a recording
-/* the learn card fills the screen (the owner, 2026-11-30: "fill the whole iPad screen, everything bigger"): from 700 px wide, the biggest size (--s, the
-   sentence's size; the picture, the English, the buttons follow it) at which the page still fits the screen, the sentence keeps its number of lines
-   and "listen again" stays beside it */
+/* the learn card: the picture and the English in a box on the left, the sentence on the right, "listen again" under it (talk-engine.css lays it out) */
 function learn(D, S, done) {   // five cards: the picture and the English on the left, the sentence on the right (tap a character to write it)
   var i = 0, n = D.items.length;
   function card() {
@@ -2010,11 +2020,11 @@ function learn(D, S, done) {   // five cards: the picture and the English on the
     var p = E('div', 'panel learnp'), two = E('div', 'two'), lc = E('div', 'lcol'), rc = E('div', 'rcol'); two.appendChild(lc); two.appendChild(rc); p.appendChild(two);
     lc.appendChild(E('div', 'emoji bigemoji', it.e));
     lc.appendChild(enLine(it, 'enq'));
-    // the sentence with "listen again" right beside it (the owner, 2026-11-30: the buttons under the sentence were too close together for a child's finger)
-    var srow = E('div', 'sentrow'), sw = E('div', 'sentline learnsent'); sw.appendChild(gloss(ruby(it, null, true), it)); srow.appendChild(sw);   // a long sentence is a little smaller so it still fits
+    // the sentence beside the picture box, its English level with the box's top and its characters with its bottom; "listen again" under the characters
+    // (the owner, 2026-12-01). data-item tells a tapped character which sentence it is in: without it no writing box opens.
+    var sw = E('div', 'sentline learnsent'); sw.setAttribute('data-item', it.id); sw.appendChild(gloss(ruby(it, null, true), it)); rc.appendChild(sw);
     var lb = E('button', 'listenbtn2', '<span class="lbi" aria-hidden="true">🔊</span><span class="lbt">Listen again</span>'); lb.setAttribute('aria-label', 'Listen again 再听一遍'); lb.type = 'button';   // the speaker only plays the sentence: it says so (the owner, 2026-11-22: "say it out loud" next to it was misleading)
-    srow.appendChild(lb); rc.appendChild(srow);
-    rc.appendChild(E('p', 'tapnote', 'Tap any character to write it ✍️ <span class="han nopoly">每个字都能点来写</span>'));
+    var la = E('div', 'lagain'); la.appendChild(lb); two.appendChild(la);
     var rec = recSupported() ? recorder() : null; curRec = rec;
     lb.onclick = function () { unlockSound(); if (rec) rec.stopMine(); sayThen(it.en, sentOf(it), function () { return lb.isConnected; }); };
     // along the bottom: Back, Record me and "I said it", all the same size (the owner, 2026-11-30)
@@ -2089,6 +2099,7 @@ function setUp(label, fn) { var b = document.getElementById('lvbtn'); upTo = fn;
 document.getElementById('lvbtn').onclick = function () { if (upTo) afterVoice(upTo, this); };
 function weekOf(D) { return WEEKS.filter(function (W) { return W.n === D.week; })[0]; }
 function weekName(W) { var i = W.title.indexOf(': '), sub = i < 0 ? '' : W.title.slice(i + 2); return { n: i < 0 ? W.title : W.title.slice(0, i), sub: sub.charAt(0).toUpperCase() + sub.slice(1) }; }   // 'Week 2: everyday life' → Week 2 / Everyday life (a capital on its own line: the owner, 2026-12-01)
+function subZh(W) { return W.subzh ? ' <span class="han nopoly">' + W.subzh + '</span>' : ''; }   // the week's title in Chinese too (the owner, 2026-12-01)
 function daysOf(W) { return W.days.concat(W.review ? [W.review] : []); }
 function leave() { closePopups(); hideTabs(); app.classList.remove('big'); app.removeAttribute('data-step'); app.innerHTML = ''; curFill = null; showTotal(); window.scrollTo(0, 0); }
 function menu() {
@@ -2101,7 +2112,7 @@ function menu() {
     var all = daysOf(W), nd = all.filter(function (D) { return save.days[D.id]; }).length, nm = weekName(W);
     var b = E('button', 'wk wk' + (wi % 6) + (nd === all.length ? ' done' : '')); b.type = 'button';
     var t = E('div', 'wkhead'); t.appendChild(E('span', 'wkno', String(W.n)));
-    t.appendChild(E('span', 'wkn', nm.n + ' <span class="han nopoly">' + W.zh + '</span><span class="wksub">' + nm.sub + '</span>'));
+    t.appendChild(E('span', 'wkn', nm.n + ' <span class="han nopoly">' + W.zh + '</span><span class="wksub">' + nm.sub + subZh(W) + '</span>'));
     t.appendChild(E('span', 'wkp', (nd === all.length ? '🏅 ' : '') + nd + '/' + all.length)); b.appendChild(t);
     var ul = E('ul', 'wkdays');
     all.forEach(function (D) { ul.appendChild(E('li', save.days[D.id] ? 'ok' : null, (save.days[D.id] ? '✓' : D.e) + ' ' + D.title.replace(/^Day \d+: /, '') + ' <span class="han nopoly">' + D.zh + '</span>')); });
@@ -2120,7 +2131,7 @@ function menu() {
 function weekPage(W) {
   leave(); setUp('All weeks <span class="han nopoly">全部</span>', menu);
   var nm = weekName(W), h = E('div', 'hero'); h.appendChild(E('h2', null, nm.n + ' <span class="han nopoly">' + W.zh + '</span>'));
-  if (nm.sub) h.appendChild(E('p', 'wksub', nm.sub));
+  if (nm.sub) h.appendChild(E('p', 'wksub', nm.sub + subZh(W)));
   h.appendChild(E('p', null, 'Look, listen, say it out loud, then play. Each answer right the first time earns 1¢; a missed one tried again earns 0.5¢, then 0.25¢, then 0.1¢. Tap 🔊 to hear. Tap any character of a sentence to write it.'));
   app.appendChild(h);
   var ls = E('div', 'levels wk' + (WEEKS.indexOf(W) % 6));   // the colour of the week's card on the first page
