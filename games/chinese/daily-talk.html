@@ -440,7 +440,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Daily Talk · 日常对话</title>
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#1b6f93">
 <style>
 /* The shared look of every Chinese lesson game. A lesson sets its own colours (--page, --blue, --blue-s, --blue-d) and its .opt::before. */
 :root{
@@ -780,12 +780,12 @@ button{-webkit-appearance:none;appearance:none}
 <style>
 /* Daily Talk layout. The shared stylesheet supplies the writing and readings dialogs. */
 .top{width:100%;max-width:1040px;margin:0 auto;padding:10px clamp(12px,3vw,28px);background:transparent;border-bottom:1px solid var(--line);gap:8px}
-.top h1{flex:1 1 auto;font-size:clamp(19px,2.4vw,24px)}
-.top .stamps{font:750 15px/1.4 var(--body);padding:5px 10px}
+.top h1{flex:1 1 auto;font-size:clamp(23px,2.9vw,29px)}
+.top .stamps{font:750 18px/1.4 var(--body);padding:5px 10px}
 .wrap,.wrap.big,.navrow,.daytabs{width:100%;max-width:1040px;margin:0 auto;padding-inline:clamp(12px,3vw,28px)}
-.wrap{--ens:clamp(17px,2vw,21px);--eng:15px;padding-block:12px 24px}
+.wrap{--ens:clamp(20px,2.4vw,25px);--eng:18px;padding-block:12px 24px}
 .navrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
-.navbtn,.daytab{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--blue-d);font:750 15px/1.25 var(--body);text-decoration:none}
+.navbtn,.daytab{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--blue-d);font:750 18px/1.25 var(--body);text-decoration:none}
 .navbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px}
 .navbtn.pybtn{margin-left:auto}
 .navbtn.waiting{opacity:.7}
@@ -804,31 +804,30 @@ button{-webkit-appearance:none;appearance:none}
 .hero{text-align:left;padding:12px 0 4px}
 .hero .big{display:none}
 .hero p{max-width:62ch;margin:8px 0 0}
-.weekh{margin:18px 0 0;font-size:21px;color:var(--blue-d)}
 .lv{min-width:0;border:1px solid var(--line);border-radius:14px;box-shadow:none}
-.lv .n{width:44px;height:44px;border-radius:10px;font-size:20px}
-.lv h3{font-size:18px}
+.lv .n{width:44px;height:44px;border-radius:10px;font-size:24px}
+.lv h3{font-size:22px}
 .lv p{overflow-wrap:anywhere}
 .barrow{flex-wrap:wrap;gap:8px}
 .barrow .bar{min-width:48px;height:7px;background:var(--blue-s);box-shadow:none}
-.stepn,.barrow .rnd{font:750 15px/1.25 var(--body);color:var(--mute)}
+.stepn,.barrow .rnd{font:750 18px/1.25 var(--body);color:var(--mute)}
 .wrap .panel{display:block;min-height:0;padding:clamp(14px,2.5vw,24px);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #254d430b;background:var(--card)}
 .two,.lcol,.rcol{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;gap:12px}
 @media(min-width:700px){
   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
   .learnp .two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}
 }
-.qbox .lcol>.say{align-self:stretch;margin:0;text-align:left;font:800 clamp(17px,2vw,21px)/1.3 var(--body);color:var(--blue-d)}
+.qbox .lcol>.say{align-self:stretch;margin:0;text-align:left;font:800 clamp(20px,2.4vw,25px)/1.3 var(--body);color:var(--blue-d)}
 .enq{max-width:100%;margin:0;color:var(--ink);font:750 var(--ens)/1.4 var(--body);overflow-wrap:anywhere}
 .enq[role="button"]{display:grid;place-items:center;min-height:44px;border-radius:8px}
-.bigemoji{font-size:clamp(36px,6vw,56px);margin:0}
+.bigemoji{font-size:clamp(43px,7.2vw,67px);margin:0}
 .learnp .lcol{padding:12px;border-radius:12px;background:var(--blue-s);gap:5px}
 .sentrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:100%}
-.sentline,.askline,.hintslot{max-width:100%;font-size:clamp(27px,4vw,37px);line-height:1.18}
-.learnsent{font-size:clamp(32px,4.7vw,50px)}
+.sentline,.askline,.hintslot{max-width:100%;font-size:clamp(32px,4.8vw,44px);line-height:1.18}
+.learnsent{font-size:clamp(38px,5.6vw,60px)}
 .sent{display:inline-block;max-width:100%;line-height:1.15;text-align:center}
 .wd{display:inline-flex;max-width:100%;flex-direction:column;align-items:center;margin:0 .1em;vertical-align:bottom}
-.wp,.cm .spy{display:block;font:750 15px/1.25 var(--body);color:var(--blue);letter-spacing:0}
+.wp,.cm .spy{display:block;font:750 18px/1.25 var(--body);color:var(--blue);letter-spacing:0}
 .wh{display:block;line-height:1.2}
 .nbw{display:inline-block;max-width:100%;white-space:nowrap}
 .wend{display:inline-block;vertical-align:bottom;line-height:1.2}
@@ -843,73 +842,142 @@ button{-webkit-appearance:none;appearance:none}
 .wch,.sent,.enq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wch{display:inline-grid;min-width:44px;min-height:44px;place-items:center;cursor:pointer;border-radius:7px}
 .wch:active{background:var(--blue-s)}
-.tapnote{margin:0;font:700 15px/1.4 var(--body);color:var(--mute)}
-.listenbtn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:5px 11px;border:1px solid var(--line);border-radius:10px;background:var(--blue-s);color:var(--blue-d);font:800 15px/1.2 var(--body)}
-.listenbtn2 .lbi{font-size:19px}
-.wrap .btn{min-height:44px;padding:6px 14px;border-radius:10px;box-shadow:none;font:800 16px/1.25 var(--body)}
+.tapnote{margin:0;font:700 18px/1.4 var(--body);color:var(--mute)}
+.listenbtn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:5px 11px;border:1px solid var(--line);border-radius:10px;background:var(--blue-s);color:var(--blue-d);font:800 18px/1.2 var(--body)}
+.listenbtn2 .lbi{font-size:23px}
+.wrap .btn{min-height:44px;padding:6px 14px;border-radius:10px;box-shadow:none;font:800 19px/1.25 var(--body)}
 .wrap .btn.ghost{border:1px solid var(--line);background:var(--card)}
-.wrap .recbtn.recording{background:var(--red);color:#fff;border-color:var(--red)}
-.wrap .recbtn.starting{background:#f7eddb}
-.recmsg{margin:0 0 7px;font:700 15px/1.35 var(--body);color:var(--mute);text-align:center}
+.recmsg{margin:0 0 7px;font:700 18px/1.35 var(--body);color:var(--mute);text-align:center}
 .recplay[hidden]{display:none}
 .dock{position:sticky;bottom:0;z-index:4;margin-top:12px;padding:8px 0 4px;background:var(--card);border-top:1px solid var(--line)}
 .dock .row,.qbox .row{gap:8px;margin-top:4px}
 .dock:empty,.qdock:not(:has(button)){display:none}
 .learnnav .btn{flex:1 1 115px;max-width:235px}
 .learndock{position:static}
-.big .fb,.dock .fb{min-height:0;margin:0;font:800 16px/1.35 var(--body)}
+.big .fb,.dock .fb{min-height:0;margin:0;font:800 19px/1.35 var(--body)}
 .qbox .ldock{width:100%;margin-top:0}
-.qbox .speak{min-width:44px;min-height:44px;font-size:20px}
+.qbox .speak{min-width:44px;min-height:44px;font-size:24px}
 .hintslot:empty{display:none}
 .hintbtn:disabled{opacity:.55}
 .qbox .opts{margin:0;gap:8px}
 .opts.col,.opts.expl{width:100%;flex-direction:column;align-items:stretch}
-.qbox .opt{min-width:44px;min-height:48px;width:auto;height:auto;padding:5px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:none;font-size:31px}
+.qbox .opt{min-width:44px;min-height:48px;width:auto;height:auto;padding:5px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:none;font-size:37px}
 .qbox .opt.ok{border-color:var(--green);background:var(--green-s)}
 .qbox .opt.no{border-color:var(--red);background:var(--red-s)}
 .qbox .opt.cn,.qbox .opt.picopt{width:100%;max-width:none}
 .opt.cn::before{display:none}
 .qbox .opt.picopt,.opts.expl .opt{justify-content:flex-start;gap:10px;text-align:left}
-.picopt .pe{font:700 28px/1 var(--body);flex:0 0 auto}
+.picopt .pe{font:700 34px/1 var(--body);flex:0 0 auto}
 .picopt .pbody{display:grid;gap:3px;min-width:0}
 .picopt .pt,.cm .cen{font:750 var(--ens)/1.3 var(--body);overflow-wrap:anywhere}
-.picopt .pcn{font-size:22px;text-align:left}
+.picopt .pcn{font-size:26px;text-align:left}
 .cm{display:flex;align-items:center;gap:8px;min-width:0}
-.cm .ce{font:700 23px/1 var(--body)}
+.cm .ce{font:700 28px/1 var(--body)}
 .cm .ct{display:grid}
-.qbox .tile{min-width:44px;min-height:44px;padding:3px 7px;border:1px solid var(--line);border-radius:9px;background:var(--blue-s);font-size:25px;box-shadow:none}
+.qbox .tile{min-width:44px;min-height:44px;padding:3px 7px;border:1px solid var(--line);border-radius:9px;background:var(--blue-s);font-size:30px;box-shadow:none}
 .tl{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
 .qbox .bline{width:100%;min-height:52px;margin:0;padding:4px 0;gap:5px;border-bottom-width:2px}
 .qbox .tiles{min-height:0;gap:6px;margin:0}
 .bwg{order:-1;flex-basis:100%;margin:0}
 .wbox2{display:flex;flex-direction:column;align-items:center;width:100%}
-.wlab2{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px;padding:0 36px;font:750 17px var(--body);color:var(--mute)}
+.wlab2{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px;padding:0 36px;font:750 20px var(--body);color:var(--mute)}
 .starc{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 10px;color:var(--blue-d)}
-.starc .big1{font-size:30px}
-.wbox2 .wmsg{min-height:24px;margin:6px 0 0;font-size:16px;text-align:center}
+.starc .big1{font-size:36px}
+.wbox2 .wmsg{min-height:24px;margin:6px 0 0;font-size:19px;text-align:center}
 .wbox2 .wbtns{margin-top:8px}
 .tzg,.tzg *{touch-action:none}
 .writepop{overscroll-behavior:contain}
 .writepop .ask-box.wbig{width:100%;max-width:520px;padding:16px}
-.polybox .ppy small{font-size:15px}
+.polybox .ppy small{font-size:18px}
 @media(prefers-reduced-motion:reduce){
   .qbox .opt.no,.qbox .bline.no{animation:none}
   .bar i{transition:none}
 }
+
+/* the shared stylesheet's sizes that this game uses, 20% bigger too (the owner, 2026-12-01) */
+body{font-size:22px}
+.hero h2,.wrap .panel h2{font-size:32px}
+.lv p{font-size:19px}
+.say{font-size:20px}
+.wrap .emoji{font-size:67px}
+.ask-box{font-size:23px}
+.ask-box h3{font-size:29px}
+
+/* ---------- livelier, for a child (the owner, 2026-12-01): each part has its own colour, the buttons are coloured ---------- */
+.wrap,.daytab{--k:var(--blue);--k-s:var(--blue-s)}
+[data-step="learn"],[data-k="learn"],.wk0{--k:#1b6f93;--k-s:#e2f3fb}
+[data-step="listen"],[data-k="listen"],.wk1{--k:#6a43b8;--k-s:#efe8fb}
+[data-step="en"],[data-k="en"],.wk2{--k:#b23f15;--k-s:#fdeee5}
+[data-step="answer"],[data-k="answer"],.wk3{--k:#b4245f;--k-s:#fce8f0}
+[data-step="star"],[data-k="star"],.wk4{--k:#2f7d32;--k-s:#e6f4e6}
+[data-step="build"],[data-k="build"],.wk5{--k:#8a5a00;--k-s:#fdf1d6}
+.daytab{background:var(--k-s);border-color:transparent;color:var(--k);border-radius:14px}
+.daytab.cur{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 4px 0 #0000001f}
+.wrap .bar i{background:var(--k)}
+.wrap[data-step] .panel{border:2px solid var(--k-s);border-top:7px solid var(--k);border-radius:22px}
+.learnp .lcol{background:var(--k-s);border-radius:18px}
+.qbox .lcol>.say{color:var(--k)}
+.wrap .btn{border-radius:14px;box-shadow:0 4px 0 #0000001f}
+.wrap .btn.ghost{box-shadow:0 4px 0 var(--blue-s)}
+.wrap .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0000001f}
+.learnnav .btn:not(.ghost){background:var(--green);color:#fff}
+.qdock .btn:not(.ghost){background:var(--k);color:#fff}
+.wrap .btn.recbtn{background:#d64a22;border:0;color:#fff;box-shadow:0 4px 0 #8f2c0f}
+.wrap .btn.recbtn.starting{background:#f6b49a;color:#4a1606}
+.wrap .btn.recbtn.recording{background:#a3161a;color:#fff;box-shadow:0 4px 0 #5e0b0d;animation:recpulse 1.2s ease-in-out infinite}
+@keyframes recpulse{50%{box-shadow:0 4px 0 #5e0b0d,0 0 0 8px #a3161a33}}
+.listenbtn2,.qbox .speak{background:#fff3c4;border:2px solid #f2c94c;color:#5c4400;border-radius:14px}
+.wrap .opt{border-width:2px}
+.qbox .tile{background:var(--k-s)}
+
+/* the weeks (the owner, 2026-12-01): one card a week, its days listed, tap it to open the week */
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:16px 0 10px}
+.wk{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 16px 12px;border:2px solid var(--k-s);border-radius:22px;background:var(--card);color:var(--ink);text-align:left;font:600 18px/1.35 var(--body);cursor:pointer;box-shadow:0 5px 0 var(--k-s)}
+.wk:hover{border-color:var(--k)}
+.wk:active{transform:translateY(2px);box-shadow:0 3px 0 var(--k-s)}
+.wk.done{border-color:var(--green)}
+.wkhead{display:flex;align-items:center;gap:10px}
+.wkno{flex:0 0 auto;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:var(--k);color:#fff;font:800 26px/1 var(--body)}
+.wkn{flex:1 1 auto;min-width:0;font:800 22px/1.2 var(--body);color:var(--k)}
+.wksub{display:block;font:700 18px/1.3 var(--body);color:var(--mute)}
+.hero .wksub{margin:2px 0 0;color:var(--accent)}
+.wkp{flex:0 0 auto;padding:4px 10px;border-radius:99px;background:var(--k-s);color:var(--k);font:800 18px/1.2 var(--body)}
+.wkdays{display:grid;gap:4px;margin:0;padding:10px 12px;list-style:none;border-radius:14px;background:var(--k-s)}
+.wkdays li{overflow-wrap:anywhere}
+.wkdays li.ok{color:var(--green)}
+.wkgo{align-self:flex-end;font:800 18px/1.2 var(--body);color:var(--k)}
+.navbtn[hidden]{display:none}
+.levels[class*="wk"] .lv{border-color:var(--k-s);box-shadow:0 5px 0 var(--k-s)}
+.levels[class*="wk"] .lv .n{background:var(--k)}
+.levels[class*="wk"] .lv .go{color:var(--k)}
+
+/* the card fills the screen down to the bottom and its rows spread out (the owner, 2026-12-01); talk-engine.js sets --ptop, where the card starts */
+@media(min-width:700px) and (min-height:560px){
+  .wrap .panel.fill{display:flex;flex-direction:column;min-height:calc(100vh - var(--ptop,200px) - 32px);min-height:calc(100dvh - var(--ptop,200px) - 32px)}
+  .panel.fill>.two{flex:1 1 auto}
+  .learnp.fill>.two{align-items:stretch}
+  .learnp.fill .lcol{justify-content:center;gap:18px}
+  .learnp.fill .rcol{justify-content:center;gap:26px}
+  .learnp.fill .learndock{padding-top:14px}
+  .panel.fill .qbox{align-items:stretch}
+  .panel.fill .qbox .lcol{gap:20px}
+  .panel.fill .qbox .ldock{margin-top:auto}
+  .panel.fill .qbox .rcol{justify-content:center;gap:18px}
+  .panel.fill .qbox .opts{gap:14px}
+}
 </style>
 <style>
 :root{
-  --page:#f5f7f2;--card:#fffefa;--ink:#24352e;--mute:#4b6257;
-  --blue:#254d43;--blue-d:#254d43;--blue-s:#eaf0e7;--line:#ccd9d0;
-  --accent:#9c5638;--red:#983e36;--red-s:#fbece7;--green:#296445;--green-s:#e7f2e8;
-  --body:system-ui,sans-serif;--display:system-ui,sans-serif;
+  --page:#fff8ec;--card:#ffffff;--ink:#263238;--mute:#4f6470;
+  --blue:#1b6f93;--blue-d:#155873;--blue-s:#e2f3fb;--line:#d5e3ea;
+  --accent:#b23f15;--red:#b3261e;--red-s:#fdeceb;--green:#2f7d32;--green-s:#e6f4e6;
+  --body:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;--display:var(--body);
 }
-.top h1,.hero h2,.weekh{font-family:Georgia,var(--han),serif}
 </style>
 </head>
 <body>
 <header class="top"><h1>💬 Daily Talk <span class="han">日常对话</span></h1><span class="pill-slot" data-pill-slot></span><span class="stamps" id="stamps">💰 0¢</span></header>
-<nav class="navrow" aria-label="Where to go"><button class="navbtn" id="lvbtn" type="button">◀ All days <span class="han">全部</span></button><a class="navbtn" id="chbtn" href="../../index.html#chinese">◀ Chinese <span class="han">中文课</span></a><button class="navbtn pybtn" id="pybtn" type="button" aria-pressed="true">Pinyin <span class="han">拼音</span>: on</button></nav>
+<nav class="navrow" aria-label="Where to go"><button class="navbtn" id="lvbtn" type="button" hidden>◀ All weeks <span class="han">全部</span></button><a class="navbtn" id="chbtn" href="../../index.html#chinese">◀ Chinese <span class="han">中文课</span></a><button class="navbtn pybtn" id="pybtn" type="button" aria-pressed="true">Pinyin <span class="han">拼音</span>: on</button></nav>
 <div class="daytabs" id="daytabs" role="tablist" aria-label="Parts of this day"></div>
 <div class="wrap" id="app"></div>
 <script>
@@ -1616,6 +1684,7 @@ function closePopups() { var w = document.querySelector('.writepop, .polybox'); 
 function head(D, S, k, kn, round, label, frac) {
   closePopups();
   if (curRec) { curRec.dispose(); curRec = null; }   // a recording is dropped when its card is left
+  app.setAttribute('data-step', S && S.key || '');   // each part has its own colour (the owner, 2026-12-01: livelier, it is for a child)
   var f = frac != null ? frac : kn ? k / kn : 0;   // the bar: how far in this part
   var br = E('div', 'barrow'), bar = E('div', 'bar'); bar.appendChild(E('i')); bar.firstChild.style.width = Math.round(100 * f) + '%'; br.appendChild(bar);
   if (round > 1) br.appendChild(txt('span', 'rnd', worth(round) ? ['', 'Second', 'Third', 'Fourth'][round - 1] + ' try · ' + fmt(worth(round)) + UNIT + ' each' : 'Practice · no cents'));   // on the bar's own row: no extra row
@@ -1638,6 +1707,7 @@ function playDay(D, from, pts, of, sp, isNew) {
   Object.keys(st.sp).forEach(function (k) { if (!steps.some(function (S) { return S.key === k; })) delete st.sp[k]; });   // only the parts of this day
   if (st.s >= steps.length || st.s < 0) { st.s = 0; st.sp = {}; }
   recalc();
+  var W = weekOf(D); setUp(weekName(W).n + ' <span class="han nopoly">' + W.zh + '</span>', function () { weekPage(W); });   // the top-left button goes back to this day's week
   app.classList.add('big');
   function recalc() { var p = 0, o = 0; Object.keys(st.sp).forEach(function (k) { p += st.sp[k].pts; o += st.sp[k].of; }); st.pts = Math.round(p * 100) / 100; st.of = o; }   // the total of the finished parts
   function refreshTotal() { document.getElementById('stamps').textContent = '💰 ' + fmt(total() - (save.days[D.id] ? save.days[D.id].pts : 0) + st.pts) + UNIT; }
@@ -1655,7 +1725,7 @@ function playDay(D, from, pts, of, sp, isNew) {
     if (!tabsEl) return; tabsEl.innerHTML = ''; tabsEl.classList.add('on');
     steps.forEach(function (S, i) {
       var b = E('button', 'daytab' + (i === st.s ? ' cur' : '') + (st.sp[S.key] ? ' done' : '')); b.type = 'button'; var lab = TABLAB[S.key] || S.title, cut = lab.search(/[一-鿿]/); if (cut > 0) { b.appendChild(document.createTextNode(lab.slice(0, cut))); b.appendChild(txt('span', 'han nopoly', lab.slice(cut))); } else b.textContent = lab;
-      b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === st.s ? 'true' : 'false'); b.setAttribute('aria-label', S.title + ' ' + S.zh + (st.sp[S.key] ? ', done' : ''));
+      b.setAttribute('data-k', S.key); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === st.s ? 'true' : 'false'); b.setAttribute('aria-label', S.title + ' ' + S.zh + (st.sp[S.key] ? ', done' : ''));
       b.onclick = function () {   // at once: it stops the voice, it does not wait for it
         closePopups();
         navAt = Date.now(); cutSound(); abandon(); st.s = i; next();
@@ -1691,7 +1761,7 @@ function playDay(D, from, pts, of, sp, isNew) {
     p.appendChild(E('p', 'say', 'Say the sentences to someone at home today. <span class="han nopoly">今天说给家人听！</span>'));
     var r = E('div', 'row'), i = ALLD.indexOf(D), nx = ALLD[i + 1];
     if (nx) { var b = E('button', 'btn', '▶ Next: ' + nx.title); b.type = 'button'; b.onclick = function () { afterVoice(function () { openDay(nx); }, b); }; r.appendChild(b); }
-    var m = E('button', 'btn ghost', '☰ All days'); m.type = 'button'; m.onclick = function () { afterVoice(menu, m); }; r.appendChild(m);
+    var m = E('button', 'btn ghost', '☰ ' + weekName(weekOf(D)).n + ' <span class="han nopoly">' + weekOf(D).zh + '</span>'); m.type = 'button'; m.onclick = function () { afterVoice(function () { weekPage(weekOf(D)); }, m); }; r.appendChild(m);
     p.appendChild(r); app.appendChild(p); beep(true);
   }
   next();
@@ -1944,7 +2014,7 @@ function learn(D, S, done) {   // five cards: the picture and the English on the
     nb.onclick = function () { afterVoice(function () { i++; if (i < n) card(); else done(); }, nb); };
     if (i > 0) { var bk = E('button', 'btn ghost', '◀ Back'); bk.type = 'button'; bk.onclick = function () { afterVoice(function () { i--; card(); }, bk); }; r.appendChild(bk); }
     if (rec) { r.appendChild(rec.recB); r.appendChild(rec.playB); }   // "My voice" is hidden: the take plays by itself after Stop, and the button only shows if the browser would not play it
-    r.appendChild(nb); dk.appendChild(r); p.appendChild(dk); app.appendChild(p);
+    r.appendChild(nb); dk.appendChild(r); p.appendChild(dk); app.appendChild(p); fillPanel(p);
     it.w.join('').split('').forEach(function (ch) { strokesOf(ch).catch(function () {}); });   // so the writing box opens at once, even on slow Wi-Fi
     warm(D.items.map(sentOf).concat(D.items.map(function (x) { return x.en; }), D.items.reduce(function (a, x) { return a.concat(x.w); }, [])));
     afterPaint(function () { sayThen(it.en, sentOf(it), function () { return p.isConnected; }); });   // the English, then the Chinese (the owner, 2026-11-30: "we say the English first"), so the child can listen without looking
@@ -1960,6 +2030,11 @@ function placeDock() {
   c.d.classList.toggle('ldock', !!wide); (wide ? c.L : c.p).appendChild(c.d);
 }
 if (WIDE) { if (WIDE.addEventListener) WIDE.addEventListener('change', placeDock); else if (WIDE.addListener) WIDE.addListener(placeDock); }
+/* the card reaches the bottom of the screen and its rows spread out (the owner, 2026-12-01: "half the iPad is empty"). The stylesheet does the
+   stretching from 700 px wide; this only tells it where the card starts. */
+var curFill = null;
+function fillPanel(p) { curFill = p; p.classList.add('fill'); p.style.setProperty('--ptop', Math.round(p.getBoundingClientRect().top + window.scrollY) + 'px'); }
+window.addEventListener('resize', function () { if (curFill && curFill.isConnected) fillPanel(curFill); });
 function runQs(D, S, st, qs, round, doneCb) {
   var k = 0, missed = [];
   var texts = []; qs.forEach(function (q) { texts = texts.concat(q.texts); }); warm(texts);
@@ -1981,7 +2056,7 @@ function runQs(D, S, st, qs, round, doneCb) {
     });
     dock.appendChild(fb);
     curDock = { d: dock, L: box.querySelector('.lcol'), p: panel };
-    app.appendChild(panel); placeDock();   // the dock (the answer and Next) stays at the bottom of the screen, even on a short one
+    app.appendChild(panel); placeDock(); fillPanel(panel);   // the dock (the answer and Next) stays at the bottom of the screen, even on a short one
     if (q.sayFirst) afterPaint(function () { if (panel.isConnected) say(q.sayFirst); });
     if (q.first) afterPaint(function () { sayThen(q.first[0], q.first[1], function () { return panel.isConnected; }); });   // the English, then the Chinese (or just the English)
   }
@@ -1998,36 +2073,59 @@ function runQs(D, S, st, qs, round, doneCb) {
   show();
 }
 
-/* ---------- the menu ---------- */
-document.getElementById('lvbtn').onclick = function () { afterVoice(menu, this); };
+/* ---------- the menu: all the weeks first, then the days of the week tapped (the owner, 2026-12-01: "see at a glance what each week has") ---------- */
+var upTo = null;   // where the top-left button goes back to: the weeks from a week, the week from a day; on the weeks it is hidden
+function setUp(label, fn) { var b = document.getElementById('lvbtn'); upTo = fn; b.hidden = !fn; if (fn) b.innerHTML = '◀ ' + label; }
+document.getElementById('lvbtn').onclick = function () { if (upTo) afterVoice(upTo, this); };
+function weekOf(D) { return WEEKS.filter(function (W) { return W.n === D.week; })[0]; }
+function weekName(W) { var i = W.title.indexOf(': '); return { n: i < 0 ? W.title : W.title.slice(0, i), sub: i < 0 ? '' : W.title.slice(i + 2) }; }   // 'Week 2: everyday life' → Week 2 / everyday life
+function daysOf(W) { return W.days.concat(W.review ? [W.review] : []); }
+function leave() { closePopups(); hideTabs(); app.classList.remove('big'); app.removeAttribute('data-step'); app.innerHTML = ''; curFill = null; showTotal(); window.scrollTo(0, 0); }
 function menu() {
-  closePopups();
-  hideTabs();
-  app.classList.remove('big'); app.innerHTML = ''; showTotal();
-  var h = E('div', 'hero'); h.appendChild(E('div', 'big', TALK.intro.emoji)); h.appendChild(E('h2', null, TALK.intro.title));
-  h.appendChild(E('p', null, 'Five new sentences a day, about ten minutes. Look, listen, say it out loud, then play. Each answer right the first time earns 1¢; a missed one tried again earns 0.5¢, then 0.25¢, then 0.1¢. Tap 🔊 to hear. Tap any character of a sentence to write it.'));
+  leave(); setUp(null);
+  var h = E('div', 'hero'); h.appendChild(E('h2', null, TALK.intro.title));
+  h.appendChild(E('p', null, 'Five new sentences a day, about ten minutes. Pick a week. <span class="han nopoly">选一周。</span>'));
   app.appendChild(h);
-  WEEKS.forEach(function (W) {
-    app.appendChild(E('h3', 'weekh', W.title + ' <span class="han nopoly">' + W.zh + '</span>'));
-    var ls = E('div', 'levels');
-    W.days.concat(W.review ? [W.review] : []).forEach(function (D) {
-      var d = save.days[D.id], b = E('button', 'lv' + (d ? ' done' : '')); b.type = 'button';
-      b.appendChild(E('span', 'n', d ? '✓' : D.e));
-      var t = E('div'); t.appendChild(E('h3', null, D.title + ' <span class="han nopoly">' + D.zh + '</span>'));
-      t.appendChild(E('p', null, D.review ? 'Mix up all the sentences of the week.' : D.items.map(function (x) { return sentOf(x); }).join('  ')));
-      if (d) t.appendChild(E('p', 'sc', '💰 ' + fmt(d.pts) + UNIT + ' of ' + d.of + UNIT));
-      if (save.at[D.id]) t.appendChild(E('p', 'cont', '⏯ Continue where you left off'));
-      b.appendChild(t); b.appendChild(E('span', 'go', '▶'));
-      b.onclick = function () { afterVoice(function () { openDay(D); }, b); };
-      ls.appendChild(b);
-    });
-    app.appendChild(ls);
+  var g = E('div', 'weeks');
+  WEEKS.forEach(function (W, wi) {
+    var all = daysOf(W), nd = all.filter(function (D) { return save.days[D.id]; }).length, nm = weekName(W);
+    var b = E('button', 'wk wk' + (wi % 6) + (nd === all.length ? ' done' : '')); b.type = 'button';
+    var t = E('div', 'wkhead'); t.appendChild(E('span', 'wkno', String(W.n)));
+    t.appendChild(E('span', 'wkn', nm.n + ' <span class="han nopoly">' + W.zh + '</span><span class="wksub">' + nm.sub + '</span>'));
+    t.appendChild(E('span', 'wkp', (nd === all.length ? '🏅 ' : '') + nd + '/' + all.length)); b.appendChild(t);
+    var ul = E('ul', 'wkdays');
+    all.forEach(function (D) { ul.appendChild(E('li', save.days[D.id] ? 'ok' : null, (save.days[D.id] ? '✓' : D.e) + ' ' + D.title.replace(/^Day \d+: /, '') + ' <span class="han nopoly">' + D.zh + '</span>')); });
+    b.appendChild(ul);
+    b.appendChild(E('span', 'wkgo', all.some(function (D) { return save.at[D.id]; }) ? '⏯ Continue ▶' : 'Open ▶'));
+    b.onclick = function () { afterVoice(function () { weekPage(W); }, b); };
+    g.appendChild(b);
   });
+  app.appendChild(g);
   if (Object.keys(save.days).length || Object.keys(save.at).length) {
     var ca = E('div', 'row clrall'), cb = E('button', 'btn ghost clr', '🗑 Clear everything 全部清空'); cb.type = 'button';
     cb.onclick = function () { afterVoice(function () { askBox('Clear everything? 清空全部？', 'This erases all the scores and ticks of Daily Talk for the player now playing. It cannot be undone. If you are signed in, the copy online is cleared too.', [['🗑 Yes, clear it all 清空', function () { wipe('all'); }], ['Cancel 取消', null, true]], true); }, cb); };
     ca.appendChild(cb); app.appendChild(ca);
   }
+}
+function weekPage(W) {
+  leave(); setUp('All weeks <span class="han nopoly">全部</span>', menu);
+  var nm = weekName(W), h = E('div', 'hero'); h.appendChild(E('h2', null, nm.n + ' <span class="han nopoly">' + W.zh + '</span>'));
+  if (nm.sub) h.appendChild(E('p', 'wksub', nm.sub));
+  h.appendChild(E('p', null, 'Look, listen, say it out loud, then play. Each answer right the first time earns 1¢; a missed one tried again earns 0.5¢, then 0.25¢, then 0.1¢. Tap 🔊 to hear. Tap any character of a sentence to write it.'));
+  app.appendChild(h);
+  var ls = E('div', 'levels wk' + (WEEKS.indexOf(W) % 6));   // the colour of the week's card on the first page
+  daysOf(W).forEach(function (D) {
+    var d = save.days[D.id], b = E('button', 'lv' + (d ? ' done' : '')); b.type = 'button';
+    b.appendChild(E('span', 'n', d ? '✓' : D.e));
+    var t = E('div'); t.appendChild(E('h3', null, D.title + ' <span class="han nopoly">' + D.zh + '</span>'));
+    t.appendChild(E('p', null, D.review ? 'Mix up all the sentences of the week.' : D.items.map(function (x) { return sentOf(x); }).join('  ')));
+    if (d) t.appendChild(E('p', 'sc', '💰 ' + fmt(d.pts) + UNIT + ' of ' + d.of + UNIT));
+    if (save.at[D.id]) t.appendChild(E('p', 'cont', '⏯ Continue where you left off'));
+    b.appendChild(t); b.appendChild(E('span', 'go', '▶'));
+    b.onclick = function () { afterVoice(function () { openDay(D); }, b); };
+    ls.appendChild(b);
+  });
+  app.appendChild(ls);
 }
 
 /* ---------- ✕ boxes and clearing (the same rules as the lesson games) ---------- */
@@ -2049,7 +2147,7 @@ function wipe(what) {
   if (what === 'all') { save.days = {}; save.at = {}; } else { delete save.days[what.id]; delete save.at[what.id]; }
   store(); showTotal();
   try { if (window.TMG && TMG._cloud && TMG.kid && TMG.kid !== 'guest') TMG._cloud.push(TMG.kid); } catch (e) {}
-  menu();
+  if (what === 'all') menu(); else weekPage(weekOf(what));
 }
 function clearBtn(label, what, title, text) {
   return [label, function () { askBox(title, text + ' It cannot be undone. If you are signed in, the copy online is cleared too.', [['🗑 Yes, clear it 清空', function () { wipe(what); }], ['Cancel 取消', null, true]], true); }, 'clear'];
