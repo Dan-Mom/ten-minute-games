@@ -783,7 +783,8 @@ button{-webkit-appearance:none;appearance:none}
 .top h1{flex:1 1 auto;font-size:clamp(23px,2.9vw,29px)}
 .top .stamps{font:750 18px/1.4 var(--body);padding:5px 10px}
 .wrap,.wrap.big,.navrow,.daytabs{width:100%;max-width:1040px;margin:0 auto;padding-inline:clamp(12px,3vw,28px)}
-.wrap{--ens:clamp(20px,2.4vw,25px);--eng:18px;padding-block:12px 24px}
+/* the English is twice the size it was (the owner, 2026-12-01: "英文都扩大100%"): sentences 50px and the word English 36px on an iPad, a little less on a phone */
+.wrap{--ens:clamp(30px,4.8vw,50px);--eng:clamp(24px,4.4vw,36px);padding-block:12px 24px}
 .navrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
 .navbtn,.daytab{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--blue-d);font:750 18px/1.25 var(--body);text-decoration:none}
 .navbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px}
