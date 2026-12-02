@@ -538,6 +538,18 @@ button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .sq{border:2px solid var(--line);background:#fff;border-radius:12px;min-width:74px;min-height:70px;padding:4px 6px;display:grid;place-items:center;text-align:center;line-height:1.15}
 .sq .l{font:800 24px/1 ui-monospace,Menlo,Consolas,monospace}
 .sq .w{font-size:13px;color:var(--mute)}
+.demonow{display:grid;justify-items:start;gap:2px;background:var(--brand-s);border-radius:14px;padding:8px 14px}
+.demonow small{color:var(--mute);font-size:15px}
+.demonow .l{font:800 34px/1.1 ui-monospace,Menlo,Consolas,monospace;color:var(--brand)}
+.demonow .w{font-size:20px;font-weight:700}
+.pic .demo{margin-top:4px}
+.seq .sq.gap{margin-left:14px}
+.demoline{display:grid;gap:2px;border-left:4px solid var(--brand);padding:4px 0 4px 10px;font-size:17px;line-height:1.5}
+.demoline b{color:var(--brand);font-size:15px}
+.wholedemo{margin:6px 0 2px}
+/* on a phone the cube is above the panel: the demo buttons stay at the bottom of the screen while the words scroll */
+@media (max-width:899px){ .panel>.ctrl.democtrl{order:1} .ctrl.democtrl{position:sticky;bottom:0;z-index:2;background:var(--card);padding:6px 0;margin:0 -4px;box-shadow:0 -6px 10px -8px rgba(42,33,64,.35);flex-wrap:nowrap;gap:6px}
+  .ctrl.democtrl .btn{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px} .democtrl #demoPlay{flex:2 1 0} .democtrl .tx{display:none} }
 .sq.now{border-color:var(--brand);background:var(--brand-s);box-shadow:0 0 0 3px var(--brand-s)}
 .sq.past{opacity:.4}
 .sq:disabled{cursor:default}
@@ -1070,7 +1082,8 @@ const STEPS = [
            "十字做好以后，把魔方翻过来，白色朝下。|When the cross is done, flip the cube over so white is on the bottom."],
     note: "白色棱块在最下面一层？先把它转到中间一层，再转上来。放好的块被转走了，要记得转回来。|A white edge in the bottom layer? Turn it into the middle layer first, then up. If a placed edge gets turned away, turn it back.",
     think: "先说出“这一块要去哪里”，再动手。|Say where the piece is going before you turn anything.",
-    pics: [{ view: "iso", pre: "z2", script: "", dim: "cross", cap: "白色十字：侧面颜色也对上中心块|White cross: the side colors match their centers too" }] },
+    pics: [{ view: "iso", pre: "z2", script: "", dim: "cross", cap: "白色十字：侧面颜色也对上中心块|White cross: the side colors match their centers too",
+      demo: { pre: "z2", script: "F2 D' R2", dim: "cross", cap: "两块白色棱块不在家：一块一块送回去|Two white edges are away: send them home one at a time" } }] },
   { n: 2, name: "白色角块|White corners", formulas: ["sexy"],
     look: ["白色朝下。找顶层的白色角块，看它另外两种颜色。|White on the bottom. Find a white corner on the top layer and look at its other two colors.",
            "转整个魔方，让它的家在右前方。家是那两种颜色的中心之间的底角。|Turn the whole cube so its home is at the front right. Its home is the bottom corner between the centers of those two colors.",
@@ -1278,7 +1291,7 @@ function setLang(l) {
   LANG.cur = l; try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
   applyStatic(); renderPrint();
   if (!$("#home").hidden) renderHome();
-  if (!$("#play").hidden && P.L) { drawLights(); renderPanel(); }
+  if (!$("#play").hidden) { drawLights(); if (DM.on) renderDemo(); else if (P.L) renderPanel(); }
   if (!$("#modal").hidden) { if (modalKind === "cards") openCards(cardsAt); else if (modalKind === "win") showWin(); else if (modalKind === "key") openKeyHelp(); }
 }
 document.querySelector(".langs").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
@@ -1387,9 +1400,10 @@ function picCaption(p, cube) {
   }
   return "";
 }
-function picHTML(p) {
+function picHTML(p, si, pi) {
   const c = picCube(p), hl = p.capFn === "corner" ? pieceAt(c, [1, 1, 1]).id : null;
-  return `<figure class="pic" style="margin:0">${cubeSVG(c, p.view, DIM[p.dim], hl)}<figcaption>${esc(picCaption(p, c))}</figcaption></figure>`;
+  const watch = si != null && (p.script || p.demo) ? `<button class="btn small demo noprint" data-demo="${si}:${pi}">▶ ${esc(T("看演示", "Watch it"))}</button>` : "";
+  return `<figure class="pic" style="margin:0">${cubeSVG(c, p.view, DIM[p.dim], hl)}<figcaption>${esc(picCaption(p, c))}</figcaption>${watch}</figure>`;
 }
 function formulaHTML(f) {
   const toks = parseAlg(FORMULA[f]);
@@ -1398,7 +1412,8 @@ function formulaHTML(f) {
 function stepCardHTML(st) {
   const moves = st.formulas.length ? T("公式：", "Moves: ") + st.formulas.map(f => esc(tr(FORMULA_NAME[f]))).join(T("、", ", ")) : T("不用公式", "No moves to learn");
   return `<div class="stepcard"><h3>${T("第 " + st.n + " 步", "Step " + st.n)} · ${esc(tr(st.name))}<small>${moves}</small></h3>
-    <div class="pics">${st.pics.map(picHTML).join("")}</div>
+    <div class="pics">${st.pics.map((p, pi) => picHTML(p, st.n - 1, pi)).join("")}</div>
+    ${st.demo ? `<button class="btn main demo noprint wholedemo" data-demo="${st.n - 1}:-1">▶ ${esc(T("看完整的一步：每一下对应下面哪一句", "Watch the whole step: each turn shows its line below"))}</button>` : ""}
     <ol>${st.look.map(x => `<li>${esc(tr(x))}</li>`).join("")}</ol>
     ${st.formulas.map(formulaHTML).join("")}
     ${st.note ? `<div class="note">${T("🧩 卡住了：", "🧩 Stuck: ")}${esc(tr(st.note))}</div>` : ""}
@@ -1451,7 +1466,8 @@ function renderPrint() {
 }
 
 /* ---------- the 3D cube on the screen ---------- */
-const V = { cube: makeCube(3), rx: -26, ry: -36, S: 50, els: [], dim: null, hl: null, run: 0, busy: false };
+const CUBE_N = 3;
+const V = { cube: makeCube(CUBE_N), rx: -26, ry: -36, S: 50, els: [], dim: null, hl: null, run: 0, busy: false };
 const FACE_TF = { "1,0,0": "rotateY(90deg)", "-1,0,0": "rotateY(-90deg)", "0,1,0": "rotateX(90deg)", "0,-1,0": "rotateX(-90deg)", "0,0,1": "", "0,0,-1": "rotateY(180deg)" };
 /* The camera distance grows with the cube (about 8 cube-widths away), so a big cube on an iPad is not stretched by a close-up perspective. */
 function sizeCube() {
@@ -1481,7 +1497,7 @@ function draw() {
 function rotCss(axis, deg) { const a = [0, 0, 0]; a[axis] = 1; return `rotate3d(${a[0]}, ${-a[1]}, ${a[2]}, ${-deg}deg)`; }
 const reduceMotion = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
 function animateTok(tok, done) {
-  const info = tokInfo(tok); let dur = info.whole ? 420 : 300; if (Math.abs(info.q) === 2) dur *= 1.5; if (reduceMotion) dur = 80;
+  const info = tokInfo(tok); let dur = (info.whole ? 420 : 300) * (V.slow || 1); if (Math.abs(info.q) === 2) dur *= 1.5; if (reduceMotion) dur = 80;
   const movers = []; V.cube.c.forEach((cb, i) => { if (info.whole || cb.p[info.axis] * info.sign > 0) movers.push([V.els[i], baseTf(cb)]); });
   const t0 = performance.now(), run = V.run;
   const step = now => {
@@ -1518,7 +1534,7 @@ let resizeT; window.addEventListener("resize", () => { clearTimeout(resizeT); re
 /* the seven lights under the cube: how many steps are finished */
 function drawLights() {
   const box = $("#lights");
-  if (!P.L || P.L.id === 1) { box.hidden = true; return; }
+  if (!P.L || P.L.id === 1 || (typeof DM !== "undefined" && DM.on && DM.from !== "level")) { box.hidden = true; return; }
   box.hidden = false;
   const k = stage(V.cube);
   box.innerHTML = STEPS.map((s, i) => `<div class="light ${i < k ? "on" : ""}"><b>${i < k ? "✓" : s.n}</b>${esc(tr(LIGHT[i]))}</div>`).join("");
@@ -1527,7 +1543,8 @@ function drawLights() {
 /* ---------- play ---------- */
 const P = { L: null, ti: 0, task: null, start: null, hist: [], spec: null, state: "", hint: 0, reveals: 0, fb: "", pulse: null, wrong: {}, scr: [] };
 const randSeed = () => (Math.random() * 1e9) >>> 0;
-function show(name) { for (const id of ["home", "play", "print"]) $("#" + id).hidden = id !== name; if (name === "home") renderHome(); if (name === "print") renderPrint(); window.scrollTo(0, 0); }
+function show(name) {
+  if (DM.on && name !== "play") { DM.on = false; DM.playing = false; V.slow = 1; V.run++; V.busy = false; } for (const id of ["home", "play", "print"]) $("#" + id).hidden = id !== name; if (name === "home") renderHome(); if (name === "print") renderPrint(); window.scrollTo(0, 0); }
 function renderHome() {
   $("#starTotal").textContent = "⭐ " + totalStars();
   const next = (LEVELS.find(L => !(SAVE.lv[L.id] || {}).done) || {}).id;
@@ -1572,7 +1589,7 @@ function startTask() {
     const c = makeCube(3); P.scr = scrambleFaces(task.n); applyAlg(c, P.scr); P.start = c;
   } else {
     P.start = heldSolved();
-    if (task.k === "info" || task.k === "ask") V.dim = L.id > 1 ? DIM[L.dim] : null;
+    if (task.k === "info" || task.k === "ask" || task.k === "loop") V.dim = L.id > 1 ? DIM[L.dim] : null;
   }
   V.cube = cloneCube(P.start);
   draw(); renderPanel();
@@ -1582,11 +1599,13 @@ function goalNow() {
   const t = P.task;
   if (t.k === "undo") return isSolved(V.cube);
   if (t.k === "guided" || t.k === "puz") return goalMet(V.cube, P.spec);
+  if (t.k === "loop") return P.hist.length > 0 && isSolved(V.cube);
   return false;
 }
 function buttonsFor() {
   const t = P.task, L = P.L;
   if (t.k === "undo") return FACE12;
+  if (t.k === "loop") return [t.act];
   if (t.k !== "puz") return [];
   let b = L.buttons.slice(); if (t.flipEnd && b.indexOf("flip") < 0) b.push("flip");
   if (!t.flipEnd && L.up) b = b.filter(x => x !== "flip");
@@ -1604,7 +1623,7 @@ function renderPanel() {
   const L = P.L, t = P.task, done = P.state === "done";
   let h = `<div class="phead"><button class="btn small" id="back">${esc(tr(UI.levels))}</button><h2>${esc(T("第 " + L.id + " 关", "Level " + L.id))} · ${esc(tr(L.name))}</h2>${L.id > 1 ? `<button class="btn small" id="cards">${esc(tr(UI.cards))}</button>` : ""}</div>${dotsHTML()}`;
   h += `<div class="say">${tr(t.t)}</div>`;
-  if (t.pics) h += `<div class="pics">${t.pics.map(picHTML).join("")}</div>`;
+  if (t.pics) h += `<div class="pics">${t.pics.map(p => picHTML(p)).join("")}</div>`;
   if (t.k === "ask") h += `<div class="opts">${t.opts.map((o, i) => `<button class="opt ${P.wrong[i] ? "no" : ""} ${done && i === t.ans ? "yes" : ""}" data-opt="${i}" ${done ? "disabled" : ""}>${esc(tr(o))}</button>`).join("")}</div>`;
   if (t.k === "guided") {
     h += `<div class="seq">${P.seq.map((tok, i) => `<button class="sq ${i < P.gi ? "past" : i === P.gi && !done ? "now" : ""}" data-sq="${i}" ${i !== P.gi || done ? "disabled" : ""}><span class="l">${esc(tok)}</span><span class="w">${esc(tokWords(tok))}</span></button>`).join("")}</div>`;
@@ -1616,7 +1635,7 @@ function renderPanel() {
     h += `<div class="ctrl"><button class="btn small" id="undo" ${P.hist.length ? "" : "disabled"}>${esc(tr(UI.undo))}</button><button class="btn small" id="restart">${esc(tr(UI.restart))}</button><button class="btn small" id="hint">${esc(tr(UI.hint))}</button></div>`;
   }
   const used = {}; for (const a of P.hist) if (FORMULA[a] && a !== "flip") used[a] = (used[a] || 0) + 1;
-  if (t.k === "puz" && Object.keys(used).length) h += `<div class="draghint">${esc(tr(UI.doneSoFar))}${Object.keys(used).map(a => esc(tr(FORMULA_NAME[a])) + " × " + used[a]).join(T("，", ", "))}</div>`;
+  if ((t.k === "puz" || t.k === "loop") && Object.keys(used).length) h += `<div class="draghint">${esc(tr(UI.doneSoFar))}${Object.keys(used).map(a => esc(tr(FORMULA_NAME[a])) + " × " + used[a]).join(T("，", ", "))}</div>`;
   const fb = fbText();
   if (fb) h += `<div class="fb ${P.fbKind || "hint"}" role="status">${fb}</div>`;
   if (t.k === "info" || done) h += `<div class="ctrl"><button class="btn main" id="next">${esc(tr(P.ti + 1 >= L.tasks.length ? UI.finish : UI.next))}</button></div>`;
@@ -1625,14 +1644,145 @@ function renderPanel() {
   if (P.pulse) { const b = $("#panel").querySelector(`[data-act="${CSS.escape(P.pulse)}"]`); if (b) b.classList.add("pulse"); }
   setButtons(!V.busy);
 }
-function setButtons(on) { document.querySelectorAll("#panel .mv, #panel #undo, #panel #restart, #panel #hint").forEach(b => { if (b.id === "undo") b.disabled = !on || !P.hist.length; else b.disabled = !on; }); document.querySelectorAll("#panel .sq.now").forEach(b => { b.disabled = !on; }); }
+function setButtons(on) { document.querySelectorAll("#panel .mv, #panel #undo, #panel #restart, #panel #hint, #panel #cards").forEach(b => { if (b.id === "undo") b.disabled = !on || !P.hist.length; else b.disabled = !on; }); document.querySelectorAll("#panel .sq.now").forEach(b => { b.disabled = !on; }); }
 function say(msg, kind) { P.fb = msg; P.fbKind = kind; }
 function succeed(msg) {
   P.state = "done"; P.pulse = null; V.hl = null; draw();
   say(msg || "做到了！|You did it!", "good"); renderPanel();
 }
+/* ---------- watch a step: the cube on the screen plays the step's example, one turn at a time ---------- */
+const DM = { rew: false, atStart: false, back: null, scroll: 0, on: false, si: 0, pi: 0, seq: [], i: 0, playing: false, from: "", saved: null, fast: false, start: null };
+function demoSeq(script) {
+  const out = [], units = String(script).trim().split(/\s+/).filter(Boolean), count = {}, seen = {};
+  units.forEach(u => { if (FORMULA[u]) count[u] = (count[u] || 0) + 1; });
+  const anyF = Object.keys(count).length > 0;
+  for (const u of units) {
+    const first = out.length;
+    const ui = units.indexOf(u, first ? out[first - 1].u + 1 : 0);
+    if (FORMULA[u]) { seen[u] = (seen[u] || 0) + 1; for (const t of parseAlg(FORMULA[u])) out.push({ t, f: u, k: seen[u], n: count[u], u: ui }); }
+    else for (const t of parseAlg(u)) out.push({ t, setup: anyF, u: ui });
+    if (first && out[first]) out[first].gap = true;
+  }
+  return out;
+}
+const demoPic = (si, pi) => { if (pi < 0) return STEPS[si].demo; const p = STEPS[si].pics[pi]; return p.demo || p; };
+/* the corner the demo is about: per part (p.hl, by its colors), or the corner in the picture (above its home) */
+function demoHl() {
+  const p = demoPic(DM.si, DM.pi);
+  if (p.hl && DM.seq.length) { const u = DM.seq[Math.min(DM.i, DM.seq.length - 1)].u, nm = p.hl[u]; const cb = V.cube.c.find(c => c.st.map(s => s.c).sort().join("") === nm); return cb ? cb.id : null; }
+  if (p.capFn === "corner") { const h = DM.start.h, cb = pieceAt(DM.start, [h, h, h]); return cb ? cb.id : null; }
+  return null;
+}
+function openDemo(si, pi, from) {
+  const p = demoPic(si, pi);
+  if (!DM.on) DM.saved = from === "level" ? { cube: cloneCube(V.cube), dim: V.dim, hl: V.hl, P: { hist: P.hist.slice(), gi: P.gi, state: P.state, fb: P.fb, fbKind: P.fbKind, pulse: P.pulse, hint: P.hint } } : null;
+  if (!DM.on) DM.scroll = window.scrollY || 0;
+  DM.on = true; DM.si = si; DM.pi = pi; DM.from = from; DM.i = 0; DM.playing = false; DM.back = null; DM.rew = false; DM.atStart = false;
+  V.run++; V.busy = false; V.slow = DM.fast ? 1 : 2.2;
+  const c = makeCube(CUBE_N); if (p.pre) run(c, p.pre); applyAlg(c, invertSeq(expand(p.script)));
+  DM.start = c; V.cube = cloneCube(c); V.dim = DIM[p.dim] || null; DM.seq = demoSeq(p.script); V.hl = demoHl();
+  if (!$("#modal").hidden) closeModal();
+  if ($("#play").hidden) { for (const id of ["home", "play", "print"]) $("#" + id).hidden = id !== "play"; window.scrollTo(0, 0); }
+  draw(); renderDemo();
+  try { $("#demoBack").focus({ preventScroll: true }); } catch (e) {}
+}
+function demoMoveWords(s) {
+  const b = s.t.replace(/2$/, ""), m = MOVE_TXT[b];
+  return tokLong(s.t) + (m && !/2$/.test(s.t) ? " " + m[2] : "");
+}
+function renderDemo() {
+  const st = STEPS[DM.si], p = demoPic(DM.si, DM.pi), cur = DM.seq[DM.i], done = DM.i >= DM.seq.length;
+  let h = `<div class="phead"><button class="btn small" id="demoBack">${esc(DM.from === "level" ? T("← 回到这一题", "← Back to the question") : T("← 回去", "← Back"))}</button><h2>${esc(T("第 " + st.n + " 步", "Step " + st.n))} · ${esc(tr(st.name))} · ${esc(T("演示", "Demo"))}</h2></div>`;
+  h += `<div class="say">${esc(picCaption(p, DM.start))}</div>`;
+  h += `<div class="draghint">${esc(DM.pi < 0 ? T("演示从这一步开始时的样子开始，只做这一步，不是从打乱的魔方开始。", "The demo starts from how the cube looks when this step begins, and does only this step, not the whole mixed-up cube.")
+    : T("演示从卡片上图里的样子开始，只做这一步，不是从打乱的魔方开始。", "The demo starts from the picture on the card and does only this step, not the whole mixed-up cube."))}</div>`;
+  if (DM.rew) {
+    h += `<div class="demonow"><small>${esc(T("倒回去", "Going back"))}</small><span class="w">⏪ ${esc(T("倒回开始的样子……", "Back to how it started..."))}</span></div>`;
+  } else if (DM.atStart) {
+    h += `<div class="demonow"><small>${esc(T("开始", "Start"))}</small><span class="w">${esc(DM.pi < 0 ? T("这是开始的样子。", "This is how it starts.") : T("这是开始的样子，和卡片上的图一样。", "This is how it starts, the same as the picture on the card."))}</span></div>`;
+  } else if (DM.back) {
+    h += `<div class="demonow"><small>${esc(T("退回一下", "Undoing one turn"))}</small><span class="l">${esc(DM.back)}</span><span class="w">${esc(demoMoveWords({ t: DM.back }))}</span></div>`;
+  } else if (!done) {
+    h += `<div class="demonow"><small>${esc(T(DM.i ? "下一下" : "第一下", DM.i ? "Next turn" : "First turn"))}${cur.f ? " · " + esc(tr(FORMULA_NAME[cur.f])) + (cur.n > 1 ? esc(T("（第 " + cur.k + " 遍，共 " + cur.n + " 遍）", " (time " + cur.k + " of " + cur.n + ")")) : "") : ""}</small>
+      <span class="l">${esc(cur.t)}</span><span class="w">${esc(demoMoveWords(cur))}</span></div>`;
+    if (p.lines && p.lines[cur.u] != null) { const ln = [].concat(p.lines[cur.u]);
+      h += `<div class="demoline"><b>📖 ${esc(T("卡片第 " + ln.join("、") + " 句", (ln.length > 1 ? "Card lines " : "Card line ") + ln.join(" and ")))}</b>${ln.map(n => `<span>${esc(tr(st.look[n - 1]))}</span>`).join("")}</div>`; }
+  } else h += `<div class="fb good" role="status">${esc(T("做完了！这一步就是这样。可以拿真魔方跟着做一遍。", "Done! That's this step. Try it along on a real cube."))}</div>`;
+  const seqHTML = `<div class="seq">${DM.seq.map((s, i) => `<span class="sq ${i < DM.i ? "past" : i === DM.i ? "now" : ""}${s.gap ? " gap" : ""}"><span class="l">${esc(s.t)}</span><span class="w">${esc((s.setup ? T("摆好 ", "set up ") : "") + tokWords(s.t))}</span></span>`).join("")}</div>`;
+  h += `<div class="ctrl democtrl">
+    <button class="btn small" id="demoPrev" ${DM.i ? "" : "disabled"} aria-label="${esc(T("上一下", "Back one"))}">⏮<span class="tx"> ${esc(T("上一下", "Back one"))}</span></button>
+    <button class="btn main" id="demoPlay">${DM.playing ? "⏸ " + esc(T("暂停", "Pause")) : "▶ " + esc(T(done ? "再看一遍" : "播放", done ? "Watch again" : "Play"))}</button>
+    <button class="btn small" id="demoNext" ${done ? "disabled" : ""} aria-label="${esc(T("下一下", "Next one"))}"><span class="tx">${esc(T("下一下", "Next one"))} </span>⏭</button>
+    <button class="btn small" id="demoRestart" aria-label="${esc(T("从头", "From the start"))}">⟲<span class="tx"> ${esc(T("从头", "From the start"))}</span></button>
+    <button class="btn small" id="demoSpeed" aria-label="${esc(DM.fast ? T("慢一点", "Slower") : T("快一点", "Faster"))}">${DM.fast ? "🐢" : "🐇"}<span class="tx"> ${esc(DM.fast ? T("慢一点", "Slower") : T("快一点", "Faster"))}</span></button></div>`;
+  h += seqHTML;
+  h += `<div class="draghint">${esc(T("一边看，一边拿真魔方跟着转。拖动屏幕上的魔方可以换个角度看。", "Watch, and turn a real cube along with it. Drag the cube on the screen to see it from another side."))}</div>`;
+  h += `<div class="keyline keyline-m">${keylineHTML()}</div>`;
+  $("#panel").innerHTML = h;
+  if (V.busy || DM.rew || DM.atStart) document.querySelectorAll("#demoPrev, #demoNext, #demoRestart").forEach(b => { b.disabled = true; });
+  if (DM.rew || DM.atStart) { const b = $("#demoPlay"); if (b) b.disabled = true; }
+}
+function demoStep(dir) {
+  if (V.busy) return;
+  if (dir > 0 && DM.i >= DM.seq.length) { DM.playing = false; renderDemo(); return; }
+  if (dir < 0 && DM.i === 0) return;
+  const tok = dir > 0 ? DM.seq[DM.i].t : invertTok(DM.seq[DM.i - 1].t);
+  V.busy = true; DM.back = dir < 0 ? tok : null; renderDemo();
+  const run = V.run;
+  animateTok(tok, () => {
+    if (V.run !== run) return;
+    V.busy = false; DM.back = null; DM.i += dir;
+    if (DM.i >= DM.seq.length) DM.playing = false;
+    const hl = demoHl(); if (hl !== V.hl) { V.hl = hl; draw(); }
+    renderDemo();
+    if (DM.playing && dir > 0) setTimeout(() => { if (DM.on && DM.playing && V.run === run) demoStep(1); }, DM.fast ? 150 : 650);
+  });
+}
+function demoRestart() { V.run++; V.busy = false; DM.i = 0; V.cube = cloneCube(DM.start); V.hl = demoHl(); draw(); }
+/* "watch again" and "from the start": turn the cube back, quickly but so you can see it, then show the start for a moment */
+function demoRewind(then) {
+  const run = ++V.run; V.busy = false; DM.playing = false; DM.back = null;
+  const pause = () => {
+    V.cube = cloneCube(DM.start); V.hl = demoHl(); draw(); DM.rew = false; DM.atStart = true; renderDemo();
+    setTimeout(() => { if (V.run !== run || !DM.on) return; DM.atStart = false; if (then) then(); else renderDemo(); }, 1200);
+  };
+  if (DM.i === 0) { pause(); return; }
+  DM.rew = true; V.slow = 0.35; renderDemo();
+  const back = () => {
+    if (V.run !== run || !DM.on) return;
+    if (DM.i === 0) { V.busy = false; V.slow = DM.fast ? 1 : 2.2; pause(); return; }
+    V.busy = true; animateTok(invertTok(DM.seq[DM.i - 1].t), () => { if (V.run !== run) return; DM.i--; back(); });
+  };
+  back();
+}
+function closeDemo() {
+  DM.on = false; DM.playing = false; DM.rew = false; DM.atStart = false; V.run++; V.busy = false; V.slow = 1;
+  if (DM.from === "level" && DM.saved && P.L) {
+    const s = DM.saved; V.cube = s.cube; V.dim = s.dim; V.hl = s.hl; Object.assign(P, s.P); draw(); renderPanel();
+    try { const c = $("#cards"); if (c) c.focus({ preventScroll: true }); } catch (e) {}
+  } else if (DM.from === "print") { const y = DM.scroll; show("print"); window.scrollTo(0, y); } else show("home");
+  DM.saved = null;
+}
+function demoClick(b) {
+  if (b.id === "demoBack") { closeDemo(); return; }
+  if (b.classList.contains("keyhow")) { openKeyHelp(); return; }
+  if (b.id === "demoSpeed") { DM.fast = !DM.fast; if (!DM.rew) V.slow = DM.fast ? 1 : 2.2; renderDemo(); return; }
+  if (DM.rew || DM.atStart) return;
+  if (b.id === "demoRestart") { demoRewind(null); return; }
+  if (b.id === "demoPlay") {
+    if (DM.playing) { DM.playing = false; renderDemo(); return; }
+    if (DM.i >= DM.seq.length) { demoRewind(() => { DM.playing = true; renderDemo(); demoStep(1); }); return; }
+    DM.playing = true; renderDemo(); demoStep(1); return;
+  }
+  if (V.busy) return;
+  if (b.id === "demoNext") { DM.playing = false; demoStep(1); return; }
+  if (b.id === "demoPrev") { DM.playing = false; demoStep(-1); return; }
+}
+$("#print").addEventListener("click", e => { const dm = e.target.closest("[data-demo]"); if (dm) { const [si, pi] = dm.dataset.demo.split(":").map(Number); openDemo(si, pi, "print"); } });
+
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (DM.on) { demoClick(b); return; }
   if (b.id === "back") { V.run++; show("home"); return; }
   if (b.id === "cards") { openCards(); return; }
   if (b.classList.contains("keyhow")) { openKeyHelp(); return; }
@@ -1652,8 +1802,10 @@ function doAct(a) {
 function afterAct() {
   const t = P.task;
   if (goalNow()) {
+    const n = P.hist.length;
     const k = stage(V.cube);
     const msg = t.k === "undo" ? "对！魔方回到原样了。|Yes! The cube is back to how it was."
+      : t.k === "loop" ? () => T("回来了！做了 " + n + " 遍" + tr(FORMULA_NAME[t.act]) + "，魔方变回原样。", "It's back! After " + n + " presses of the " + tr(FORMULA_NAME[t.act]).toLowerCase() + ", the cube is the way it was again.")
       : t.full ? "🎉 整个魔方拼好了！你自己做完了七步。|🎉 The whole cube is solved! You did all seven steps yourself."
       : P.L.goal === 1 && !t.flipEnd ? "十字做好了！侧面的颜色也对上了。|The cross is done, and the side colors match too!"
       : P.L.goal === 1 ? "十字做好了，白色也朝下了！|The cross is done, and white is on the bottom!"
@@ -1673,6 +1825,7 @@ const KIND = ["", "中心块|center", "棱块|edge", "角块|corner"], A_KIND = 
 const COLOR_ORDER = "WYGRBO";      /* white first, as the task words say it ("white-green edge") */
 const colsOf = cb => cb.st.map(s => s.c).sort((a, b) => COLOR_ORDER.indexOf(a) - COLOR_ORDER.indexOf(b)).map(c => tr(COLOR_NAME[c])).join(T("·", "-"));
 function tapAt(el) {
+  if (DM.on) return;
   const t = P.task; if (!t || P.state === "done" || (t.k !== "tap" && t.k !== "find")) return;
   const cel = el && el.closest ? el.closest(".cubie") : null; if (!cel) return;
   const cb = pieceById(V.cube, +cel.dataset.cid); if (!cb) return;
@@ -1734,6 +1887,7 @@ function solveFacesWithin(cube, n) {      /* the undo tasks: a turn that brings 
 }
 function giveHint() {
   const t = P.task;
+  if (t.k === "loop") { say("一直按，一边按一边数。看白色角块：它走出去，又走回来。|Keep pressing and count. Watch the white corners: they go out and come back.", "hint"); renderPanel(); return; }
   if (t.k === "undo") {
     const s = solveFacesWithin(V.cube, 3);
     if (!s) { say("走远了。按 ⟲ 重来，再试一次。|That went too far. Press ⟲ Start over and try again.", "hint"); renderPanel(); return; }
@@ -1793,7 +1947,8 @@ $("#modal").addEventListener("click", e => {
   if (e.target.id === "modal" || e.target.closest("[data-close]")) { closeModal(); return; }
   const g = e.target.closest("[data-goto]"); if (g) { closeModal(); openLevel(+g.dataset.goto); return; }
   if (e.target.closest("[data-home]")) { closeModal(); show("home"); return; }
-  const t = e.target.closest("[data-step]"); if (t) { openCards(+t.dataset.step); }
+  const t = e.target.closest("[data-step]"); if (t) { openCards(+t.dataset.step); return; }
+  const dm = e.target.closest("[data-demo]"); if (dm && !V.busy) { const [si, pi] = dm.dataset.demo.split(":").map(Number); openDemo(si, pi, P.L && !$("#play").hidden ? "level" : "home"); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#modal").hidden) closeModal(); });
 function openCards(n) {
@@ -1898,10 +2053,10 @@ show("home");
   if (slot) return;   // in a top bar: nothing to move around
   /* The lessons keep their own buttons along the screen edges (Previous / Next in a footer, controls in a header), so a pill nailed to
      one corner always sat on top of something. Keep the pill 44px tall (easy to tap) and, whenever the page layout changes, put it in
-     whichever of six edge spots does not cover a button, link or field (spots tried in this order: bottom-centre, bottom-left,
-     bottom-right, top-centre, top-left, top-right). Buttons that are always on screen (fixed or sticky) count much more than ones
-     that scroll away. It does not move during scrolling; once scrolling stops it moves only if its spot now covers something. */
-  var SPOTS = ['bc', 'bl', 'br', 'tc', 'tl', 'tr'], cur = '', timer = 0, room = false;
+     whichever of six edge spots does not cover a button, link or field, or words (spots tried in this order: bottom-centre, bottom-left,
+     bottom-right, top-centre, top-left, top-right). Buttons that are always on screen (fixed or sticky) count most, then ones that
+     scroll away, then words (2026-11-27: the pill sat on the Times Tables title, because words did not count). It does not move during scrolling; once scrolling stops it moves only if its spot now covers something. */
+  var SPOTS = ['bc', 'bl', 'br', 'tc', 'tl', 'tr'], cur = '', timer = 0, room = false, topRoom = false;
   /* On a phone the two wide pills (about 300px) covered something in every spot, for example "Begin" on a lesson's first screen.
      Below 560px wide they become two round 48px buttons (🏠 and 🔄, still easy to tap; the words stay for screen readers),
      and the page gets room at the bottom so it can always scroll clear of them. */
@@ -1944,15 +2099,39 @@ show("home");
         if (t && !e.contains(t)) continue;   /* hidden behind something else right now (for example scrolled under the footer): not a button the pill can cover */
         items.push({ r: r, hard: fixedish(e) });
       }
+      var boxes = {};
+      SPOTS.forEach(function (s) { put(s); boxes[s] = a.getBoundingClientRect(); });
+      function over(q, b) { return q.left < b.right - 1 && q.right > b.left + 1 && q.top < b.bottom - 1 && q.bottom > b.top + 1; }
+      function nearSpot(q) { return SPOTS.some(function (s) { return over(q, boxes[s]); }); }
+      /* Words count too (a title, a line of instructions): only the lines of text that are on screen near one of the spots, and not hidden behind something else. */
+      var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = tw.nextNode())) {
+        var pe = n.parentElement; if (!pe || !/\S/.test(n.nodeValue) || a.contains(pe) || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(pe.tagName) || !nearSpot(pe.getBoundingClientRect())) continue;
+        var rg = document.createRange(); rg.selectNodeContents(n); var rs = rg.getClientRects();
+        for (j = 0; j < rs.length; j++) {
+          var q = rs[j]; if (q.width < 2 || q.height < 2 || q.bottom <= 0 || q.top >= H || !nearSpot(q)) continue;
+          var tp = document.elementFromPoint(Math.min(Math.max(q.left + q.width / 2, 0), W - 1), Math.min(Math.max(q.top + q.height / 2, 0), H - 1));
+          if (tp && (tp === pe || pe.contains(tp) || tp.contains(pe))) items.push({ r: q, text: true });
+        }
+      }
       var res = {};
       SPOTS.forEach(function (s) {
-        put(s); var b = a.getBoundingClientRect(), hard = 0, soft = 0;
-        items.forEach(function (it) { var q = it.r; if (q.left < b.right - 1 && q.right > b.left + 1 && q.top < b.bottom - 1 && q.bottom > b.top + 1) { if (it.hard) hard++; else soft++; } });
-        res[s] = { hard: hard, soft: soft };
+        var b = boxes[s], hard = 0, soft = 0, text = 0;
+        items.forEach(function (it) { if (over(it.r, b)) { if (it.text) text++; else if (it.hard) hard++; else soft++; } });
+        res[s] = { hard: hard, soft: soft, text: text };
       });
+      function free(x) { return x.hard + x.soft + x.text === 0; }
       var best = '', c = res[cur];
-      for (j = 0; j < SPOTS.length; j++) { var x = res[SPOTS[j]]; if (!best || x.hard < res[best].hard || (x.hard === res[best].hard && x.soft < res[best].soft)) best = SPOTS[j]; }
-      if (!(c && c.hard === 0 && (c.soft === 0 || res[best].hard > 0 || res[best].soft > 0))) cur = best;
+      for (j = 0; j < SPOTS.length; j++) { var x = res[SPOTS[j]], y = res[best]; if (!best || x.hard < y.hard || (x.hard === y.hard && (x.soft < y.soft || (x.soft === y.soft && x.text < y.text)))) best = SPOTS[j]; }
+      /* Nothing is free at the top of the page (the title fills the top, the content the bottom): make a strip of room above the page once, and the buttons sit in it. */
+      if (!free(res[best]) && !topRoom && (window.scrollY || 0) < 4) {
+        topRoom = true;
+        document.body.style.paddingTop = 'calc(' + (getComputedStyle(document.body).paddingTop || '0px') + ' + ' + Math.ceil(boxes.tc.height + 16) + 'px)';
+        a.style.pointerEvents = ''; place(); return;
+      }
+      /* Stay put (no jumping about) while the spot covers nothing; or only words and no spot is free; or scrolling buttons and every spot covers buttons. */
+      var bb = res[best];
+      if (!(c && c.hard === 0 && (free(c) || (c.soft === 0 ? !free(bb) : bb.hard + bb.soft > 0)))) cur = best;
       put(cur); a.style.pointerEvents = '';
     } catch (e) { put(cur || 'bl'); a.style.pointerEvents = ''; }
   }
