@@ -783,8 +783,10 @@ button{-webkit-appearance:none;appearance:none}
 .top h1{flex:1 1 auto;font-size:clamp(23px,2.9vw,29px)}
 .top .stamps{font:750 18px/1.4 var(--body);padding:5px 10px}
 .wrap,.wrap.big,.navrow,.daytabs{width:100%;max-width:1040px;margin:0 auto;padding-inline:clamp(12px,3vw,28px)}
-/* the English is twice the size it was (the owner, 2026-12-01: "英文都扩大100%"): sentences 50px and the word English 36px on an iPad, a little less on a phone */
-.wrap{--ens:clamp(30px,4.8vw,50px);--eng:clamp(24px,4.4vw,36px);padding-block:12px 24px}
+/* ONE set of sizes (the owner, 2026-12-01: "the same size on the left, the same on the right, all pinyin the same; big where it should be big"):
+   --ens the English sentences (questions and answers; the learn card's box is bigger), --eng the English over each word, --py every pinyin,
+   --zhr the Chinese of every answer (options, the Chinese under a Listen answer, Build tiles). The Chinese of a question is .sentline/.askline. */
+.wrap{--ens:clamp(22px,2.6vw,30px);--eng:clamp(18px,2vw,24px);--py:23px;--zhr:36px;padding-block:12px 24px}
 .navrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
 .navbtn,.daytab{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--blue-d);font:750 18px/1.25 var(--body);text-decoration:none}
 .navbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px}
@@ -820,19 +822,19 @@ button{-webkit-appearance:none;appearance:none}
 /* two halves only on a screen wider than tall (the owner, 2026-12-01: on an upright iPad the left box became a long strip); talk-engine.js WIDE matches this */
 @media(min-width:700px) and (min-aspect-ratio:1/1){
   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
-  .learnp .two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}
-  .qbox.wideans{grid-template-columns:minmax(0,.7fr) minmax(0,1.8fr)}   /* Listen: a narrow question half, wide answers (the owner, 2026-12-01) */
+  .learnp .two{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:center}   /* the sentence side wide enough for a whole sentence on one line */
 }
 .qbox .lcol>.say{align-self:stretch;margin:0;text-align:left;font:800 clamp(20px,2.4vw,25px)/1.3 var(--body);color:var(--blue-d)}
 .enq{max-width:100%;margin:0;color:var(--ink);font:750 var(--ens)/1.4 var(--body);overflow-wrap:anywhere}
 .enq[role="button"]{display:grid;place-items:center;min-height:44px;border-radius:8px}
 .bigemoji{font-size:clamp(43px,7.2vw,67px);margin:0}
 .learnp .lcol{padding:12px;border-radius:12px;background:var(--blue-s);gap:5px}
-.sentline,.askline,.hintslot{max-width:100%;font-size:clamp(32px,4.8vw,44px);line-height:1.18}
+.sentline,.askline,.hintslot{max-width:100%;font-size:clamp(32px,3.6vw,42px);line-height:1.18}
 .learnsent{font-size:clamp(46px,6.7vw,72px)}   /* 20% bigger (the owner, 2026-12-01) */
+.learnsent.long{font-size:clamp(40px,5.4vw,60px)}
 .sent{display:inline-block;max-width:100%;line-height:1.15;text-align:center}
 .wd{display:inline-flex;max-width:100%;flex-direction:column;align-items:center;margin:0 .1em;vertical-align:bottom}
-.wp,.cm .spy{display:block;font:750 18px/1.25 var(--body);color:var(--blue);letter-spacing:0}
+.wp,.cm .spy{display:block;font:750 var(--py)/1.25 var(--body);color:var(--blue);letter-spacing:0}
 .wh{display:block;line-height:1.2}
 .nbw{display:inline-block;max-width:100%;white-space:nowrap}
 .wend{display:inline-block;vertical-align:bottom;line-height:1.2}
@@ -865,7 +867,7 @@ button{-webkit-appearance:none;appearance:none}
 .hintbtn:disabled{opacity:.55}
 .qbox .opts{margin:0;gap:8px}
 .opts.col,.opts.expl{width:100%;flex-direction:column;align-items:stretch}
-.qbox .opt{min-width:44px;min-height:48px;width:auto;height:auto;padding:5px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:none;font-size:37px}
+.qbox .opt{min-width:44px;min-height:48px;width:auto;height:auto;padding:5px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:none;font-size:var(--zhr)}
 .qbox .opt.ok{border-color:var(--green);background:var(--green-s)}
 .qbox .opt.no{border-color:var(--red);background:var(--red-s)}
 .qbox .opt.cn,.qbox .opt.picopt{width:100%;max-width:none}
@@ -874,12 +876,12 @@ button{-webkit-appearance:none;appearance:none}
 .picopt .pe{font:700 34px/1 var(--body);flex:0 0 auto}
 .picopt .pbody{display:grid;gap:3px;min-width:0}
 .picopt .pt,.cm .cen{font:750 var(--ens)/1.15 var(--body);overflow-wrap:anywhere}
-.picopt .pcn{font-size:26px;text-align:left}
+.picopt .pcn{font-size:var(--zhr);text-align:left}
 .pcn.veil{visibility:hidden}
 .cm{display:flex;align-items:center;gap:8px;min-width:0}
 .cm .ce{font:700 28px/1 var(--body)}
 .cm .ct{display:grid}
-.qbox .tile{min-width:44px;min-height:44px;padding:3px 7px;border:1px solid var(--line);border-radius:9px;background:var(--blue-s);font-size:30px;box-shadow:none}
+.qbox .tile{min-width:44px;min-height:44px;padding:3px 7px;border:1px solid var(--line);border-radius:9px;background:var(--blue-s);font-size:var(--zhr);box-shadow:none}
 .tl{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
 .qbox .bline{width:100%;min-height:52px;margin:0;padding:4px 0;gap:5px;border-bottom-width:2px}
 .qbox .tiles{min-height:0;gap:6px;margin:0}
@@ -975,6 +977,7 @@ body{font-size:22px}
   .learnp.fill>.two{gap:34px}
   .learnp.fill .bigemoji{font-size:clamp(60px,9vw,92px)}
   .learnp.fill .learnsent{font-size:clamp(55px,9vw,89px)}
+  .learnp.fill .learnsent.long{font-size:clamp(46px,7.4vw,74px)}
 }
 /* the learn card side by side (the owner, 2026-12-01): the sentence is as tall as the picture box, its English level with the box's top and its
    characters with the box's bottom; "listen again" sits under the characters. Upright or narrow, the three just stack. */
@@ -998,6 +1001,8 @@ body{font-size:22px}
   .wrap .panel{padding:14px 20px}
   .wrap[data-step] .panel{border-top-width:6px}
 }
+.learnp .enq{font-size:clamp(28px,3.4vw,40px)}   /* the learn card's English, in its box: bigger than in the questions */
+@media(min-width:700px) and (min-aspect-ratio:1/1){ .qbox.wideans{grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr)} }   /* the question half wide enough for a whole sentence with its English */
 </style>
 <style>
 :root{
@@ -2035,7 +2040,7 @@ function learn(D, S, done) {   // five cards: the picture and the English on the
     lc.appendChild(enLine(it, 'enq'));
     // the sentence beside the picture box, its English level with the box's top and its characters with its bottom; "listen again" under the characters
     // (the owner, 2026-12-01). data-item tells a tapped character which sentence it is in: without it no writing box opens.
-    var sw = E('div', 'sentline learnsent'); sw.setAttribute('data-item', it.id); sw.appendChild(gloss(ruby(it, null, true), it)); rc.appendChild(sw);
+    var sw = E('div', 'sentline learnsent' + (it.w.join('').length >= 7 ? ' long' : '')); sw.setAttribute('data-item', it.id); sw.appendChild(gloss(ruby(it, null, true), it)); rc.appendChild(sw);   // seven characters or more: a little smaller, so it stays on one line
     var lb = E('button', 'listenbtn2', '<span class="lbi" aria-hidden="true">🔊</span><span class="lbt">Listen again</span>'); lb.setAttribute('aria-label', 'Listen again 再听一遍'); lb.type = 'button';   // the speaker only plays the sentence: it says so (the owner, 2026-11-22: "say it out loud" next to it was misleading)
     var la = E('div', 'lagain'); la.appendChild(lb); two.appendChild(la);
     var rec = recSupported() ? recorder() : null; curRec = rec;
