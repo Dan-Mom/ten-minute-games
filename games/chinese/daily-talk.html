@@ -785,8 +785,10 @@ button{-webkit-appearance:none;appearance:none}
 .wrap,.wrap.big,.navrow,.daytabs{width:100%;max-width:1040px;margin:0 auto;padding-inline:clamp(12px,3vw,28px)}
 /* ONE set of sizes (the owner, 2026-12-01: "the same size on the left, the same on the right, all pinyin the same; big where it should be big"):
    --ens the English sentences (questions and answers; the learn card's box is bigger), --eng the English over each word, --py every pinyin,
-   --zhr the Chinese of every answer (options, the Chinese under a Listen answer, Build tiles). The Chinese of a question is .sentline/.askline. */
-.wrap{--ens:clamp(22px,2.6vw,30px);--eng:clamp(18px,2vw,24px);--py:23px;--zhr:36px;padding-block:12px 24px}
+   --zhr the Chinese of every answer (options, the Chinese under a Listen answer, Build tiles). The Chinese of a question is .sentline/.askline.
+   --enr ALL the English on the right (the owner, 2026-12-01: "the English on the right 50% bigger"): the learn card's English over each word, the
+   Listen answers, the English over the Chinese answers once answered, the English of the Fill in characters. 36px on an iPad (24 x 1.5). */
+.wrap{--ens:clamp(22px,2.6vw,30px);--eng:clamp(18px,2vw,24px);--enr:clamp(24px,3.1vw,36px);--py:23px;--zhr:36px;padding-block:12px 24px}
 .navrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
 .navbtn,.daytab{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--blue-d);font:750 18px/1.25 var(--body);text-decoration:none}
 .navbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px}
@@ -831,7 +833,12 @@ button{-webkit-appearance:none;appearance:none}
 .learnp .lcol{padding:12px;border-radius:12px;background:var(--blue-s);gap:5px}
 .sentline,.askline,.hintslot{max-width:100%;font-size:clamp(32px,3.6vw,42px);line-height:1.18}
 .learnsent{font-size:clamp(46px,6.7vw,72px)}   /* 20% bigger (the owner, 2026-12-01) */
-.learnsent.long{font-size:clamp(40px,5.4vw,60px)}
+.learnsent .wg,.qbox .rcol .wg{font-size:var(--enr)}   /* the English on the right: one size */
+.learnsent .wg{white-space:nowrap;padding-bottom:8px}   /* each word's English on one line, so the characters stay level; never right on top of the pinyin */
+.learnsent.long{font-size:clamp(40px,5.4vw,60px)}   /* a sentence that would break: a little smaller (oneLine in talk-engine.js), then smaller again */
+.learnsent.longer{font-size:clamp(36px,4.6vw,52px)}
+.learnsent.longer .wg{font-size:calc(var(--enr) * .83)}
+.learnp .emoji.bigemoji{font-size:clamp(64px,9.4vw,110px)}   /* a bigger picture: the box is taller, so the sentence beside it spreads out (the owner, 2026-12-01) */
 .sent{display:inline-block;max-width:100%;line-height:1.15;text-align:center}
 .wd{display:inline-flex;max-width:100%;flex-direction:column;align-items:center;margin:0 .1em;vertical-align:bottom}
 .wp,.cm .spy{display:block;font:750 var(--py)/1.25 var(--body);color:var(--blue);letter-spacing:0}
@@ -875,7 +882,7 @@ button{-webkit-appearance:none;appearance:none}
 .qbox .opt.picopt,.opts.expl .opt{justify-content:flex-start;gap:10px;text-align:left}
 .picopt .pe{font:700 34px/1 var(--body);flex:0 0 auto}
 .picopt .pbody{display:grid;gap:3px;min-width:0}
-.picopt .pt,.cm .cen{font:750 var(--ens)/1.15 var(--body);overflow-wrap:anywhere}
+.picopt .pt,.cm .cen{font:750 var(--enr)/1.15 var(--body);overflow-wrap:anywhere}
 .picopt .pcn{font-size:var(--zhr);text-align:left}
 .pcn.veil{visibility:hidden}
 .cm{display:flex;align-items:center;gap:8px;min-width:0}
@@ -975,9 +982,10 @@ body{font-size:22px}
 @media(min-width:700px) and (min-height:560px) and (max-aspect-ratio:1/1){
   .learnp.fill .lcol{padding:24px}
   .learnp.fill>.two{gap:34px}
-  .learnp.fill .bigemoji{font-size:clamp(60px,9vw,92px)}
+  .learnp.fill .emoji.bigemoji{font-size:clamp(80px,12vw,120px)}
   .learnp.fill .learnsent{font-size:clamp(55px,9vw,89px)}
   .learnp.fill .learnsent.long{font-size:clamp(46px,7.4vw,74px)}
+  .learnp.fill .learnsent.longer{font-size:clamp(40px,6.4vw,64px)}
 }
 /* the learn card side by side (the owner, 2026-12-01): the sentence is as tall as the picture box, its English level with the box's top and its
    characters with the box's bottom; "listen again" sits under the characters. Upright or narrow, the three just stack. */
@@ -1002,7 +1010,11 @@ body{font-size:22px}
   .wrap[data-step] .panel{border-top-width:6px}
 }
 .learnp .enq{font-size:clamp(28px,3.4vw,40px)}   /* the learn card's English, in its box: bigger than in the questions */
-@media(min-width:700px) and (min-aspect-ratio:1/1){ .qbox.wideans{grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr)} }   /* the question half wide enough for a whole sentence with its English */
+@media(min-width:700px) and (min-aspect-ratio:1/1){ .qbox.wideans{grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr)} }
+@media(min-width:700px) and (min-aspect-ratio:1/1){ .qbox.wideopts{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)} }   /* Say it and Reply: wider answers, for their big English */
+.qbox .rcol .opt.tight .wg{font-size:calc(var(--enr) * .8)}
+.qbox .sentline.snug,.qbox .askline.snug,.qbox .hintslot.snug{font-size:clamp(28px,3vw,36px)}   /* a question that would break: a little smaller */
+.qbox .snug .wg{font-size:calc(var(--eng) * .9)}   /* an answer that would break onto two lines: its English a little smaller */   /* the question half wide enough for a whole sentence with its English */
 </style>
 <style>
 :root{
@@ -1603,6 +1615,7 @@ function glossAll(opts, list) { opts.querySelectorAll('.opt.cn').forEach(functio
 function qEn(D, it) {   // an English line: pick the Chinese sentence
   return { first: [it.en], texts: [sentOf(it), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
+    box.classList.add('wideopts');   // the answers' half is wider: their English over each word is big (the owner, 2026-12-01)
     L.appendChild(txt('p', 'say', 'How do you say it in Chinese?'));
     L.appendChild(enLine(it, 'enq'));
     var sk = speakBtn(it.en, true); sk.classList.add('enspk'); sk.setAttribute('aria-label', 'Hear the English again'); L.appendChild(sk);   // reads the English again (the owner, 2026-11-30)
@@ -1610,7 +1623,7 @@ function qEn(D, it) {   // an English line: pick the Chinese sentence
     list.forEach(function (x) {
       var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x));
       if (x === it) right = b;
-      b.onclick = function () { if (done) return; done = true; var ok = x === it; answerFx(b, ok, right); glossAll(opts, list); answer(ok, sentOf(it)); };
+      b.onclick = function () { if (done) return; done = true; var ok = x === it; answerFx(b, ok, right); glossAll(opts, list); fitOpts(opts); answer(ok, sentOf(it)); };
       opts.appendChild(b);
     });
     R.appendChild(opts);
@@ -1620,6 +1633,7 @@ function qAnswer(D, it, p) {   // someone says a sentence: pick the right thing 
   var a = byId(p.a), ban = {}; (p.x || []).forEach(function (id) { ban[id] = 1; });
   return { first: [it.en, sentOf(it)], texts: [sentOf(it), sentOf(a), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
+    box.classList.add('wideopts');
     L.appendChild(txt('p', 'say', 'Someone says this to you. What do you answer?'));
     var q = E('div', 'askline'), qs = ruby(it); q.appendChild(speakBtn(sentOf(it), false, it.en)); q.appendChild(qs); L.appendChild(q);
     L.appendChild(enLine(it, 'enq small'));
@@ -1629,7 +1643,7 @@ function qAnswer(D, it, p) {   // someone says a sentence: pick the right thing 
     list.forEach(function (x) {
       var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x));
       if (x === a) right = b;
-      b.onclick = function () { if (done) return; done = true; var ok = x === a; answerFx(b, ok, right); gloss(qs, it); glossAll(opts, list); answer(ok, sentOf(a)); };
+      b.onclick = function () { if (done) return; done = true; var ok = x === a; answerFx(b, ok, right); gloss(qs, it); glossAll(opts, list); fitOpts(opts); answer(ok, sentOf(a)); };
       opts.appendChild(b);
     });
     R.appendChild(opts);
@@ -2040,7 +2054,7 @@ function learn(D, S, done) {   // five cards: the picture and the English on the
     lc.appendChild(enLine(it, 'enq'));
     // the sentence beside the picture box, its English level with the box's top and its characters with its bottom; "listen again" under the characters
     // (the owner, 2026-12-01). data-item tells a tapped character which sentence it is in: without it no writing box opens.
-    var sw = E('div', 'sentline learnsent' + (it.w.join('').length >= 7 ? ' long' : '')); sw.setAttribute('data-item', it.id); sw.appendChild(gloss(ruby(it, null, true), it)); rc.appendChild(sw);   // seven characters or more: a little smaller, so it stays on one line
+    var sw = E('div', 'sentline learnsent'); sw.setAttribute('data-item', it.id); sw.appendChild(gloss(ruby(it, null, true), it)); rc.appendChild(sw);
     var lb = E('button', 'listenbtn2', '<span class="lbi" aria-hidden="true">🔊</span><span class="lbt">Listen again</span>'); lb.setAttribute('aria-label', 'Listen again 再听一遍'); lb.type = 'button';   // the speaker only plays the sentence: it says so (the owner, 2026-11-22: "say it out loud" next to it was misleading)
     var la = E('div', 'lagain'); la.appendChild(lb); two.appendChild(la);
     var rec = recSupported() ? recorder() : null; curRec = rec;
@@ -2052,7 +2066,7 @@ function learn(D, S, done) {   // five cards: the picture and the English on the
     nb.onclick = function () { afterVoice(function () { i++; if (i < n) card(); else done(); }, nb); };
     if (i > 0) { var bk = E('button', 'btn ghost', '◀ Back'); bk.type = 'button'; bk.onclick = function () { afterVoice(function () { i--; card(); }, bk); }; r.appendChild(bk); }
     if (rec) { r.appendChild(rec.recB); r.appendChild(rec.playB); }   // "My voice" is hidden: the take plays by itself after Stop, and the button only shows if the browser would not play it
-    r.appendChild(nb); dk.appendChild(r); p.appendChild(dk); app.appendChild(p); fillPanel(p);
+    r.appendChild(nb); dk.appendChild(r); p.appendChild(dk); app.appendChild(p); oneLine(sw); fillPanel(p);
     it.w.join('').split('').forEach(function (ch) { strokesOf(ch).catch(function () {}); });   // so the writing box opens at once, even on slow Wi-Fi
     warm(D.items.map(sentOf).concat(D.items.map(function (x) { return x.en; }), D.items.reduce(function (a, x) { return a.concat(x.w); }, [])));
     afterPaint(function () { sayThen(it.en, sentOf(it), function () { return p.isConnected; }); });   // the English, then the Chinese (the owner, 2026-11-30: "we say the English first"), so the child can listen without looking
@@ -2080,7 +2094,23 @@ function fillPanel(p) {
   }
   fitCard();
 }
-window.addEventListener('resize', function () { if (curFill && curFill.isConnected) fillPanel(curFill); });
+window.addEventListener('resize', function () { var s = document.querySelector('.learnsent'); if (s) oneLine(s); document.querySelectorAll('.qbox .opts').forEach(fitOpts); document.querySelectorAll('.qbox').forEach(snugAll); if (curFill && curFill.isConnected) fillPanel(curFill); });
+/* the learn sentence stays on ONE line (the owner, 2026-12-01: a sentence broken word by word is ugly): only when it would break is it made a
+   little smaller (.long), then smaller again with its English too (.longer); every other sentence keeps the full size */
+function breaks(el) {   // does this sentence run onto a second line?
+  var hs = el.querySelectorAll('.wh'); if (hs.length < 2) return false;
+  var r0 = hs[0].getBoundingClientRect(), half = r0.height / 2;
+  for (var i = 1; i < hs.length; i++) if (Math.abs(hs[i].getBoundingClientRect().top - r0.top) > half) return true;
+  return false;
+}
+function oneLine(sw) {
+  sw.classList.remove('long', 'longer');
+  if (breaks(sw)) { sw.classList.add('long'); if (breaks(sw)) { sw.classList.remove('long'); sw.classList.add('longer'); } }
+}
+/* a question on the left that would break onto two lines is a little smaller (.snug); every other one keeps the full size */
+function snugAll(box) { box.querySelectorAll('.lcol .sentline, .lcol .askline, .lcol .hintslot').forEach(function (el) { el.classList.remove('snug'); if (breaks(el)) el.classList.add('snug'); }); }
+/* the same for a Chinese answer once its English is shown over each word: only an answer that would break gets smaller English (.tight) */
+function fitOpts(opts) { opts.querySelectorAll('.opt.cn').forEach(function (b) { b.classList.remove('tight'); if (b.querySelector('.wg') && breaks(b)) b.classList.add('tight'); }); }
 /* nothing scrolls on an iPad (the owner, 2026-12-01: "I don't want to slide the screen up, down or sideways"): when a card's content is
    taller than the screen, it is shrunk (CSS zoom) just enough to fit, never below 60%. Phones still scroll. */
 var FITQ = window.matchMedia ? matchMedia('(min-width:700px) and (min-height:560px)') : null;
@@ -2109,6 +2139,7 @@ function runQs(D, S, st, qs, round, doneCb) {
     head(D, S, k, qs.length, round);
     var panel = E('div', 'panel'), box = E('div', 'qbox two'), fb = E('div', 'fb'), nav = E('div', 'row'), dock = E('div', 'dock qdock'); panel.appendChild(box);
     q.render(box, function (ok, sayText) {
+      snugAll(box);   // the question, now with its English over each word, stays on one line
       beepPrep();   // the sound system is woken inside the tap
       if (round === 1) st.of += 1;
       if (ok) st.pts += worth(round); else missed.push(q);
@@ -2121,7 +2152,7 @@ function runQs(D, S, st, qs, round, doneCb) {
     });
     dock.appendChild(fb);
     curDock = { d: dock, L: box.querySelector('.lcol'), p: panel };
-    app.appendChild(panel); placeDock(); fillPanel(panel);   // the dock (the answer and Next) stays at the bottom of the screen, even on a short one
+    app.appendChild(panel); placeDock(); snugAll(box); fillPanel(panel);   // the dock (the answer and Next) stays at the bottom of the screen, even on a short one
     if (q.sayFirst) afterPaint(function () { if (panel.isConnected) say(q.sayFirst); });
     if (q.first) afterPaint(function () { sayThen(q.first[0], q.first[1], function () { return panel.isConnected; }); });   // the English, then the Chinese (or just the English)
   }
