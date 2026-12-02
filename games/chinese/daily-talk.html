@@ -897,7 +897,7 @@ button{-webkit-appearance:none;appearance:none}
 .wlab2{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px;padding:0 36px;font:750 20px var(--body);color:var(--mute)}
 .starc{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 10px;color:var(--blue-d)}
 .starc .big1{font-size:36px}
-.wbox2 .wmsg{min-height:24px;margin:6px 0 0;font-size:19px;text-align:center}
+.wbox2 .wmsg{min-height:24px;margin:18px 0 0;font-size:19px;text-align:center}   /* clear of the buttons and their shadow above it (the owner, 2026-12-01) */
 .wbox2 .wmsg.won{color:var(--green);font-weight:800}
 .wbox2 .wbtns{margin-top:8px}
 .tzg,.tzg *{touch-action:none}
@@ -1012,9 +1012,30 @@ body{font-size:22px}
 .learnp .enq{font-size:clamp(28px,3.4vw,40px)}   /* the learn card's English, in its box: bigger than in the questions */
 @media(min-width:700px) and (min-aspect-ratio:1/1){ .qbox.wideans{grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr)} }
 @media(min-width:700px) and (min-aspect-ratio:1/1){ .qbox.wideopts{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)} }   /* Say it and Reply: wider answers, for their big English */
+.qbox .opt.wide{font-size:var(--zhr)}   /* the shared stylesheet's ".big .opt.wide" (31px from 600px wide) made the Say it and Reply answers smaller than every other answer */
 .qbox .rcol .opt.tight .wg{font-size:calc(var(--enr) * .8)}
 .qbox .sentline.snug,.qbox .askline.snug,.qbox .hintslot.snug{font-size:clamp(28px,3vw,36px)}   /* a question that would break: a little smaller */
 .qbox .snug .wg{font-size:calc(var(--eng) * .9)}   /* an answer that would break onto two lines: its English a little smaller */   /* the question half wide enough for a whole sentence with its English */
+/* an answer that still breaks with smaller English: smaller English again, and its Chinese a little smaller (fitOpts) */
+.qbox .rcol .opt.tighter .wg{font-size:calc(var(--enr) * .7)}
+.qbox .rcol .opt.tighter .sent{font-size:.88em}
+
+/* ---------- TRIAL: week 1, day 1 only (the owner, 2026-12-01: "change only W1 D1 now; once it is final, the others") ----------
+   talk-engine.js marks the trial days (TRIAL) with .trial on the page. To give every day these sizes, drop ".trial" from the rules below. */
+.wrap.trial{--zhr:clamp(36px,4.4vw,52px)}   /* the Chinese on the right (answers, Fill in, Build tiles): 52px on an iPad, not 36 ("too small") */
+.wrap.trial .qbox .bline .tile{font-size:clamp(32px,3.6vw,42px)}   /* a sentence being built is on the left: the left's Chinese size */
+.wrap.trial .qbox .lcol .wg{font-size:var(--ens)}   /* the English on the left: one size, that of the left's English sentences (30px) */
+.wrap.trial .qbox .snug .wg{font-size:calc(var(--ens) * .9)}
+.wrap.trial .qbox .opts:not(.col):not(.expl) .opt{min-width:84px;min-height:84px}   /* Fill in: bigger character buttons */
+@media(min-width:700px) and (min-aspect-ratio:1/1){
+  .wrap.trial .qbox.wideans,.wrap.trial .qbox.wideopts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}   /* half and half: room for the bigger sizes */
+  /* Listen: the left's top and bottom level with the answers' top and bottom (the owner, 2026-12-01) */
+  .wrap.trial .qbox.wideans{align-items:stretch}
+  .wrap.trial .qbox.wideans .lcol{justify-content:flex-start}
+  .wrap.trial .qbox.wideans .lcol>.say{margin-bottom:auto}
+  .wrap.trial .qbox.wideans .lcol>.ldock{margin-top:auto}
+  .wrap.trial .qbox.wideans .rcol{justify-content:flex-start}
+}
 </style>
 <style>
 :root{
@@ -1591,13 +1612,13 @@ function qListen(D, it) {   // the voice says a sentence: pick its picture
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
     box.classList.add('wideans');   // the answers' half is wider: the big English fits on fewer lines (the owner, 2026-12-01)
     L.appendChild(txt('p', 'say', 'Listen. Which one is it?'));
-    var slot = E('div', 'hintslot'); L.appendChild(slot);   // the Chinese is not shown until the child taps Hint (the owner, 2026-11-22); the room for it is kept, so nothing jumps
+    var slot = E('div', 'hintslot'); slot.setAttribute('data-item', it.id); L.appendChild(slot);   // the Chinese is not shown until the child taps Hint (the owner, 2026-11-22); the room for it is kept, so nothing jumps
     var hr = E('div', 'row'), hb = E('button', 'btn ghost hintbtn', '💡 Hint'); hb.type = 'button'; hb.setAttribute('aria-label', 'Hint: show the Chinese 提示');
     hb.onclick = function () { unlockSound(); slot.innerHTML = ''; slot.appendChild(ruby(it)); hb.disabled = true; };
     hr.appendChild(speakBtn(sentOf(it), true)); hr.appendChild(hb); L.appendChild(hr);
     var opts = E('div', 'opts col'), right = null, done = false;
     shuffle([it].concat(others(D, it, mateOf(D, it)))).forEach(function (x) {   // each answer: its picture and its English, one under the other (the owner, 2026-11-22: pictures alone are too hard to guess)
-      var b = E('button', 'opt wide picopt'), pb = E('span', 'pbody'); b.type = 'button'; b.appendChild(txt('span', 'pe', x.e)); pb.appendChild(txt('span', 'pt', x.en)); b.appendChild(pb); b._x = x;
+      var b = E('button', 'opt wide picopt'), pb = E('span', 'pbody'); b.type = 'button'; b.appendChild(txt('span', 'pe', x.e)); pb.appendChild(txt('span', 'pt', x.en)); b.appendChild(pb); b._x = x; b.setAttribute('data-item', x.id);
       var c = E('span', 'pcn veil'); c.setAttribute('aria-hidden', 'true'); c.appendChild(ruby(x)); pb.appendChild(c);   // its Chinese is there from the start but unseen, so the answers keep the same room before and after (the owner, 2026-12-01: "too crowded")
       if (x === it) right = b;
       b.onclick = function () {
@@ -1621,7 +1642,7 @@ function qEn(D, it) {   // an English line: pick the Chinese sentence
     var sk = speakBtn(it.en, true); sk.classList.add('enspk'); sk.setAttribute('aria-label', 'Hear the English again'); L.appendChild(sk);   // reads the English again (the owner, 2026-11-30)
     var opts = E('div', 'opts col'), right = null, done = false, list = shuffle([it].concat(others(D, it, mateOf(D, it))));
     list.forEach(function (x) {
-      var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x));
+      var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x)); b.setAttribute('data-item', x.id);
       if (x === it) right = b;
       b.onclick = function () { if (done) return; done = true; var ok = x === it; answerFx(b, ok, right); glossAll(opts, list); fitOpts(opts); answer(ok, sentOf(it)); };
       opts.appendChild(b);
@@ -1635,13 +1656,13 @@ function qAnswer(D, it, p) {   // someone says a sentence: pick the right thing 
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
     box.classList.add('wideopts');
     L.appendChild(txt('p', 'say', 'Someone says this to you. What do you answer?'));
-    var q = E('div', 'askline'), qs = ruby(it); q.appendChild(speakBtn(sentOf(it), false, it.en)); q.appendChild(qs); L.appendChild(q);
+    var q = E('div', 'askline'), qs = ruby(it); q.setAttribute('data-item', it.id); q.appendChild(speakBtn(sentOf(it), false, it.en)); q.appendChild(qs); L.appendChild(q);
     L.appendChild(enLine(it, 'enq small'));
     var pool = poolOf(D).filter(function (x) { return x !== it && x !== a && !ban[x.id] && x.day !== undefined; }), opts = E('div', 'opts col'), right = null, done = false;
     var wrong = pick2(pool, [it, a].concat(pool.filter(function (x) { return x.e === a.e || x.e === it.e; })));
     var list = shuffle([a].concat(wrong));
     list.forEach(function (x) {
-      var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x));
+      var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x)); b.setAttribute('data-item', x.id);
       if (x === a) right = b;
       b.onclick = function () { if (done) return; done = true; var ok = x === a; answerFx(b, ok, right); gloss(qs, it); glossAll(opts, list); fitOpts(opts); answer(ok, sentOf(a)); };
       opts.appendChild(b);
@@ -1654,7 +1675,7 @@ function qStar(D, it) {   // the sentence with its star character hidden: pick t
   return { first: [it.en], texts: [sentOf(it), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
     L.appendChild(E('p', 'say', 'Which character is missing?<span class="pyhelp"> The pinyin helps.</span>'));
-    var line = E('div', 'sentline'); var r = ruby(it, c); line.appendChild(r); L.appendChild(line);
+    var line = E('div', 'sentline'); line.setAttribute('data-item', it.id); var r = ruby(it, c); line.appendChild(r); L.appendChild(line);
     L.appendChild(enLine(it, 'enq small'));
     var opts = E('div', 'opts'), right = null, done = false;
     shuffle([c].concat(it.no)).forEach(function (x) {
@@ -1754,6 +1775,9 @@ function openDay(D) {
     [['↺ Start over 重新开始', function () { playDay(D, 0, 0, 0); }], clear]);
   playDay(D, 0, 0, 0);
 }
+/* new sizes are tried on these days first (the owner, 2026-12-01: "change only week 1, day 1; once it is final, the others"): talk-engine.css
+   styles them under .wrap.trial. To give every day the new sizes, drop ".trial" from those rules. */
+var TRIAL = ['d1'];
 function playDay(D, from, pts, of, sp, isNew) {
   var steps = stepsOf(D), st = { s: from, pts: 0, of: 0, sp: {}, base: null, prev: null };
   if (isNew || (isObj(sp) && Object.keys(sp).length)) st.sp = JSON.parse(JSON.stringify(sp || {}));
@@ -1763,6 +1787,7 @@ function playDay(D, from, pts, of, sp, isNew) {
   recalc();
   var W = weekOf(D); setUp(weekName(W).n + ' <span class="han nopoly">' + W.zh + '</span>', function () { weekPage(W); });   // the top-left button goes back to this day's week
   app.classList.add('big');
+  app.classList.toggle('trial', TRIAL.indexOf(D.id) >= 0);   // the day where new sizes are tried first (talk-engine.css: .wrap.trial)
   function recalc() { var p = 0, o = 0; Object.keys(st.sp).forEach(function (k) { p += st.sp[k].pts; o += st.sp[k].of; }); st.pts = Math.round(p * 100) / 100; st.of = o; }   // the total of the finished parts
   function refreshTotal() { document.getElementById('stamps').textContent = '💰 ' + fmt(total() - (save.days[D.id] ? save.days[D.id].pts : 0) + st.pts) + UNIT; }
   function allDone() { return steps.every(function (S) { return !!st.sp[S.key]; }); }
@@ -1843,7 +1868,7 @@ function writeBox(star) {   // star = { c: the character, py: its word's pinyin,
   var btns = E('div', 'row wbtns'), watchB = E('button', 'btn ghost', '▶ Watch <span class="han nopoly">看笔顺</span>'), hintB = E('button', 'btn ghost', '💡 Hint <span class="han nopoly">提示</span>'), againB = E('button', 'btn ghost', '↺ Again <span class="han nopoly">再写</span>');
   watchB.type = hintB.type = againB.type = 'button'; btns.appendChild(watchB); btns.appendChild(hintB); btns.appendChild(againB); wrap.appendChild(btns); wrap.appendChild(msg);
   function size() {
-    var wide = wrap.clientWidth || 300, room = window.innerHeight - 32 - (POLY[c] ? 250 : 190);   // a fixed allowance for the rest of the box: measuring the page made the size drift
+    var wide = wrap.clientWidth || 300, room = window.innerHeight - 32 - (POLY[c] ? 262 : 202);   // a fixed allowance for the rest of the box: measuring the page made the size drift
     return Math.max(150, Math.min(wide - 6, room, 360));
   }
   function dims(s) { return { width: s, height: s, padding: Math.round(s * 0.06) }; }
@@ -2110,7 +2135,7 @@ function oneLine(sw) {
 /* a question on the left that would break onto two lines is a little smaller (.snug); every other one keeps the full size */
 function snugAll(box) { box.querySelectorAll('.lcol .sentline, .lcol .askline, .lcol .hintslot').forEach(function (el) { el.classList.remove('snug'); if (breaks(el)) el.classList.add('snug'); }); }
 /* the same for a Chinese answer once its English is shown over each word: only an answer that would break gets smaller English (.tight) */
-function fitOpts(opts) { opts.querySelectorAll('.opt.cn').forEach(function (b) { b.classList.remove('tight'); if (b.querySelector('.wg') && breaks(b)) b.classList.add('tight'); }); }
+function fitOpts(opts) { opts.querySelectorAll('.opt.cn').forEach(function (b) { b.classList.remove('tight', 'tighter'); if (b.querySelector('.wg') && breaks(b)) { b.classList.add('tight'); if (breaks(b)) { b.classList.remove('tight'); b.classList.add('tighter'); } } }); }
 /* nothing scrolls on an iPad (the owner, 2026-12-01: "I don't want to slide the screen up, down or sideways"): when a card's content is
    taller than the screen, it is shrunk (CSS zoom) just enough to fit, never below 60%. Phones still scroll. */
 var FITQ = window.matchMedia ? matchMedia('(min-width:700px) and (min-height:560px)') : null;
@@ -2177,7 +2202,7 @@ function weekOf(D) { return WEEKS.filter(function (W) { return W.n === D.week; }
 function weekName(W) { var i = W.title.indexOf(': '), sub = i < 0 ? '' : W.title.slice(i + 2); return { n: i < 0 ? W.title : W.title.slice(0, i), sub: sub.charAt(0).toUpperCase() + sub.slice(1) }; }   // 'Week 2: everyday life' → Week 2 / Everyday life (a capital on its own line: the owner, 2026-12-01)
 function subZh(W) { return W.subzh ? ' <span class="han nopoly">' + W.subzh + '</span>' : ''; }   // the week's title in Chinese too (the owner, 2026-12-01)
 function daysOf(W) { return W.days.concat(W.review ? [W.review] : []); }
-function leave() { closePopups(); hideTabs(); app.classList.remove('big'); app.removeAttribute('data-step'); app.innerHTML = ''; curFill = null; showTotal(); window.scrollTo(0, 0); }
+function leave() { closePopups(); hideTabs(); app.classList.remove('big', 'trial'); app.removeAttribute('data-step'); app.innerHTML = ''; curFill = null; showTotal(); window.scrollTo(0, 0); }
 function menu() {
   leave(); setUp(null);
   var h = E('div', 'hero'); h.appendChild(E('h2', null, TALK.intro.title));
@@ -2276,6 +2301,13 @@ function polyWrap(root) {
     n.parentNode.replaceChild(f, n);
   });
 }
+/* a tap on a grey dotted character (the owner, 2026-12-01: "it opens, but I cannot write in it"): the same box as on the learn card, to write
+   it, with "All readings 多音字" for its readings; the readings alone only where its sentence is not known */
+function openChar(s) {
+  var ch = s.getAttribute('data-c'), holder = s.closest('[data-item]'), it = holder && byId(holder.getAttribute('data-item')), sent = s.closest('.sent'), wd = s.closest('.wd');
+  if (it && sent && wd) { var n = Array.prototype.indexOf.call(sent.querySelectorAll('.wd'), wd); if (n >= 0 && it.w[n] && it.w[n].indexOf(ch) >= 0) return writePopup(ch, it, n); }
+  polyOpen(ch);
+}
 function polyOpen(ch) {   // the box: every reading of the character, with words
   var d = POLY[ch]; if (!d || document.querySelector('.polybox')) return;
   if (pendBtn) pendBtn.classList.remove('waiting'); pending = pendBtn = null;
@@ -2303,21 +2335,22 @@ function polyOpen(ch) {   // the box: every reading of the character, with words
 (function () {
   var hold = 0, timer = 0, fired = false, xy = null;
   function at(e) { var t = e.target; if (t && t.nodeType === 3) t = t.parentNode; return t && t.closest ? t.closest('.poly') : null; }
+  function answered(s) { var o = s.closest('.opts'); return !!(o && o.querySelector('.opt.ok')); }   // an answer already chosen: its tap is free again
   document.addEventListener('click', function (e) {
     if (Date.now() < hold) { hold = 0; e.stopPropagation(); e.preventDefault(); return; }   // the release of a press and hold (the one click after it)
-    var s = at(e); if (!s || s.closest('button,.bubble')) return;   // inside a button its tap stays as it was (answer, speak): press and hold there
-    e.stopPropagation(); e.preventDefault(); polyOpen(s.getAttribute('data-c'));
+    var s = at(e); if (!s || (s.closest('button,.bubble') && !answered(s))) return;   // inside an answer not chosen yet, the tap answers: press and hold there
+    e.stopPropagation(); e.preventDefault(); openChar(s);
   }, true);
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var s = at(e);
     if (!s || s !== e.target || s.tabIndex < 0) return;
-    e.preventDefault(); polyOpen(s.dataset.c);
+    e.preventDefault(); openChar(s);
   });
   document.addEventListener('pointerdown', function (e) {
     var s = at(e); if (!s || !s.closest('button,.bubble')) return;
     fired = false; xy = [e.clientX, e.clientY]; clearTimeout(timer);
-    timer = setTimeout(function () { fired = true; polyOpen(s.getAttribute('data-c')); }, 650);
+    timer = setTimeout(function () { fired = true; openChar(s); }, 650);
   }, true);
   document.addEventListener('pointermove', function (e) { if (timer && xy && Math.abs(e.clientX - xy[0]) + Math.abs(e.clientY - xy[1]) > 14) { clearTimeout(timer); timer = 0; } }, true);
   ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function () { clearTimeout(timer); timer = 0; if (fired) { hold = Date.now() + 400; fired = false; } }, true); });
