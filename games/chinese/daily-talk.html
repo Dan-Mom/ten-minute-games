@@ -889,6 +889,7 @@ button{-webkit-appearance:none;appearance:none}
 .starc{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 10px;color:var(--blue-d)}
 .starc .big1{font-size:36px}
 .wbox2 .wmsg{min-height:24px;margin:6px 0 0;font-size:19px;text-align:center}
+.wbox2 .wmsg.won{color:var(--green);font-weight:800}
 .wbox2 .wbtns{margin-top:8px}
 .tzg,.tzg *{touch-action:none}
 .writepop{overscroll-behavior:contain}
@@ -1834,14 +1835,14 @@ function writeBox(star) {   // star = { c: the character, py: its word's pinyin,
       if (my !== demoTok || (res && res.canceled)) return; setTimeout(function () { if (tz.isConnected && my === demoTok) start(); }, 500); } }); } catch (e) {}
   }
   function start() {
-    if (!w || failed) return; nextStroke = 0; demoTok++;
+    if (!w || failed) return; nextStroke = 0; demoTok++; msg.classList.remove('won');
     msg.textContent = 'Write it stroke by stroke, inside the gray shape.';
     try {
       w.quiz({
         onCorrectStroke: function (d) { nextStroke = d.strokeNum + 1; total = d.strokeNum + 1 + d.strokesRemaining; if (d.strokesRemaining) msg.textContent = 'Stroke ' + nextStroke + ' of ' + total + ' ✓'; },
         onMistake: function (d) { msg.textContent = d.isBackwards ? 'Almost! Draw it the other way round.' : 'Not quite. Try stroke ' + (d.strokeNum + 1) + ' again.' + (d.mistakesOnStroke >= 2 ? ' Tap 💡 Hint.' : ''); },
         onComplete: function () {
-          nextStroke = total; msg.innerHTML = 'Well done! <span class="han nopoly">写得好！</span>';
+          nextStroke = total; msg.innerHTML = '👏 Well done! <span class="han nopoly">写得好！</span>'; msg.classList.add('won');   // green, with a clap (the owner, 2026-12-01)
           beepPrep(); afterPaint(function () { if (tz.isConnected) beep(true); });
           setTimeout(function () { if (tz.isConnected && !speaking()) say(star.hear || c); }, 450);
         }
