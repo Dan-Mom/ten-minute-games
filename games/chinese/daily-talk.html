@@ -1089,7 +1089,7 @@ var WEEKS = [{
         { w: ['谢谢'], p: ['xièxie'], g: ['thank you'], t: ['谢', '谢'], tp: ['xiè', 'xie'], end: '！', en: 'Thank you!', e: '🙏', star: { c: '谢', py: 'xiè', en: 'thank' }, no: ['门', '石'] },
         { w: ['不', '客气'], p: ['bú', 'kèqi'], g: ["don't", 'be polite'], end: '。', en: "You're welcome.", e: '🤗', star: { c: '不', py: 'bù (bú here)', en: 'not; no' }, no: ['花', '鱼'] },
         { w: ['对不起'], p: ['duìbuqǐ'], g: ['sorry'], t: ['对', '不', '起'], tp: ['duì', 'bu', 'qǐ'], end: '。', en: "I'm sorry.", e: '😔', star: { c: '对', py: 'duì', en: 'right; toward' }, no: ['鸟', '木'] },
-        { w: ['没', '关系'], p: ['méi', 'guānxi'], g: ['no', 'matter'], end: '。', en: "It's OK. (It doesn't matter.)", e: '🤝', star: { c: '没', py: 'méi', en: 'not have' }, no: ['云', '车'] }
+        { w: ['没', '关系'], p: ['méi', 'guānxi'], g: ['no', 'matter'], end: '。', en: "It's OK. (It doesn't matter.)", e: '🤝', star: { c: '没', py: 'méi', en: "not; don't have (没关系 = it's OK)" }, no: ['云', '车'] }
       ] },
     { id: 'd5', title: 'Day 5: Bedtime', zh: '睡觉', e: '🌙',
       pairs: [],
@@ -1159,10 +1159,10 @@ var WEEKS = [{
       pairs: [{ q: 'd11.4', a: 'd11.5', x: ['d11.1'] }],
       items: [
         { w: ['你好'], p: ['nǐ hǎo'], g: ['hello'], t: ['你', '好'], tp: ['nǐ', 'hǎo'], end: '！', en: 'Hello!', e: '😃', star: { c: '你', py: 'nǐ', en: 'you' }, no: ['星', '木'] },
-        { w: ['老师', '好'], p: ['lǎoshī', 'hǎo'], g: ['teacher', 'good'], end: '！', en: 'Hello, teacher!', e: '👩‍🏫', star: { c: '老', py: 'lǎo', en: 'old (老师 = teacher)' }, no: ['羊', '鱼'] },
+        { w: ['老师', '好'], p: ['lǎoshī', 'hǎo'], g: ['teacher', 'good'], end: '！', en: 'Hello! (to a teacher)', e: '👩‍🏫', star: { c: '老', py: 'lǎo', en: 'old (老师 = teacher)' }, no: ['羊', '鱼'] },
         { w: ['再见'], p: ['zàijiàn'], g: ['goodbye'], t: ['再', '见'], tp: ['zài', 'jiàn'], end: '！', en: 'Goodbye!', e: '👋', star: { c: '再', py: 'zài', en: 'again' }, no: ['大', '水'] },
         { w: ['很', '高兴', '见到', '你'], p: ['hěn', 'gāoxìng', 'jiàndào', 'nǐ'], g: ['very', 'happy', 'see', 'you'], end: '。', en: 'Nice to see you.', e: '🤝', star: { c: '高', py: 'gāo', en: 'tall; high (高兴 = happy)' }, no: ['雪', '门'] },
-        { w: ['我', '也', '很', '高兴'], p: ['wǒ', 'yě', 'hěn', 'gāoxìng'], g: ['I', 'too', 'very', 'happy'], end: '。', en: "Me too! (I'm happy too.)", e: '🙌', star: { c: '也', py: 'yě', en: 'also; too' }, no: ['山', '花'] }
+        { w: ['我', '也', '很', '高兴'], p: ['wǒ', 'yě', 'hěn', 'gāoxìng'], g: ['I', 'too', 'very', 'happy'], end: '。', en: 'Nice to see you too!', e: '🙌', star: { c: '也', py: 'yě', en: 'also; too' }, no: ['山', '花'] }
       ] },
     { id: 'd12', title: 'Day 12: Bath time', zh: '洗澡', e: '🛁',
       pairs: [{ q: 'd12.4', a: 'd12.5' }],
@@ -1226,7 +1226,7 @@ var WEEKS = [{
     { id: 'd18', title: 'Day 18: Grandma and Grandpa', zh: '爷爷奶奶', e: '👵',
       pairs: [{ q: 'd18.2', a: 'd18.3' }],
       items: [
-        { w: ['快', '进来'], p: ['kuài', 'jìnlai'], g: ['quick', 'come in'], end: '！', en: 'Come on in!', e: '🚪', star: { c: '进', py: 'jìn', en: 'go in; come in' }, no: ['云', '木'] },
+        { w: ['快', '进来'], p: ['kuài', 'jìnlai'], g: ['quickly', 'come in'], end: '！', en: 'Come on in!', e: '🚪', star: { c: '进', py: 'jìn', en: 'go in; come in' }, no: ['云', '木'] },
         { w: ['你', '想', '我', '吗'], p: ['nǐ', 'xiǎng', 'wǒ', 'ma'], g: ['you', 'miss', 'me', '?'], end: '？', en: 'Did you miss me?', e: '💭', star: { c: '吗', py: 'ma', en: 'question word (makes a yes-or-no question)' }, no: ['水', '山'] },
         { w: ['我', '好', '想', '你'], p: ['wǒ', 'hǎo', 'xiǎng', 'nǐ'], g: ['I', 'so', 'miss', 'you'], end: '！', en: 'I missed you so much!', e: '🤗', star: { c: '想', py: 'xiǎng', en: 'miss; want to' }, no: ['门', '车'] },
         { w: ['你', '又', '长高', '了'], p: ['nǐ', 'yòu', 'zhǎng gāo', 'le'], g: ['you', 'again', 'grow taller', '(now)'], end: '！', en: "You've grown taller again!", e: '📏', star: { c: '又', py: 'yòu', en: 'again' }, no: ['石', '月'] },
@@ -1288,7 +1288,7 @@ var WEEKS = [{
         { w: ['那', '是', '什么'], p: ['nà', 'shì', 'shénme'], g: ['that', 'is', 'what'], end: '？', en: "What's that?", e: '🔍', star: { c: '是', py: 'shì', en: 'is; be' }, no: ['云', '水'] },
         { w: ['是', '一只', '猫'], p: ['shì', 'yì zhī', 'māo'], g: ['is', 'a', 'cat'], end: '。', en: "It's a cat.", e: '🐱', star: { c: '猫', py: 'māo', en: 'cat' }, no: ['木', '日'] },
         { w: ['我', '可以', '摸', '它', '吗'], p: ['wǒ', 'kěyǐ', 'mō', 'tā', 'ma'], g: ['I', 'can', 'pet', 'it', '?'], end: '？', en: 'Can I pet it?', e: '🖐️', star: { c: '摸', py: 'mō', en: 'touch; pet' }, no: ['雪', '鱼'] },
-        { w: ['轻', '一点'], p: ['qīng', 'yìdiǎn'], g: ['gentle', 'a bit'], end: '！', en: 'Gently!', e: '💕', star: { c: '轻', py: 'qīng', en: 'light; gentle' }, no: ['门', '车'] },
+        { w: ['轻', '一点'], p: ['qīng', 'yìdiǎn'], g: ['gently', 'a bit'], end: '！', en: 'Gently!', e: '🪶', star: { c: '轻', py: 'qīng', en: 'light; gentle' }, no: ['门', '车'] },
         { w: ['小鸟', '飞走', '了'], p: ['xiǎoniǎo', 'fēi zǒu', 'le'], g: ['little bird', 'fly away', '(done)'], end: '。', en: 'The little bird flew away.', e: '🐦', star: { c: '飞', py: 'fēi', en: 'fly' }, no: ['大', '月'] }
       ] },
     { id: 'd25', title: 'Day 25: Going home', zh: '回家', e: '🌇',
@@ -1297,7 +1297,7 @@ var WEEKS = [{
         { w: ['回家', '了'], p: ['huíjiā', 'le'], g: ['go home', '(now)'], end: '！', en: 'Time to go home!', e: '🏡', star: { c: '回', py: 'huí', en: 'go back (回家 = go home)' }, no: ['花', '羊'] },
         { w: ['我', '还', '想', '玩'], p: ['wǒ', 'hái', 'xiǎng', 'wán'], g: ['I', 'still', 'want to', 'play'], end: '！', en: 'I still want to play!', e: '🎠', star: { c: '还', py: 'hái', en: 'still; more' }, no: ['雪', '水'] },
         { w: ['天', '黑', '了'], p: ['tiān', 'hēi', 'le'], g: ['sky', 'dark', '(now)'], end: '。', en: "It's dark now.", e: '🌆', star: { c: '黑', py: 'hēi', en: 'black; dark' }, no: ['云', '虫'] },
-        { w: ['抱', '我'], p: ['bào', 'wǒ'], g: ['carry', 'me'], end: '！', en: 'Carry me!', e: '🙌', star: { c: '抱', py: 'bào', en: 'hold in your arms; hug' }, no: ['木', '山'] },
+        { w: ['抱', '我'], p: ['bào', 'wǒ'], g: ['pick up', 'me'], end: '！', en: 'Pick me up!', e: '🫂', star: { c: '抱', py: 'bào', en: 'hold in your arms; hug' }, no: ['木', '山'] },
         { w: ['拉着', '我的', '手'], p: ['lāzhe', 'wǒ de', 'shǒu'], g: ['hold', 'my', 'hand'], end: '。', en: 'Hold my hand.', e: '🤝', star: { c: '拉', py: 'lā', en: 'pull; hold (a hand)' }, no: ['星', '鸟'] }
       ] }
   ]
@@ -1609,7 +1609,9 @@ function sayThen(a, b, alive) {   // say a, and when it is over b (the Chinese a
   w.then(function () { if (my === sayTok && (!alive || alive())) say(b); });
 }
 function enLine(it, cls) {   // the English of a sentence: tap it to hear it again (the English is read out too: the owner, 2026-11-22)
-  var e = txt('div', cls, cls.indexOf('small') >= 0 ? '“' + it.en + '”' : it.en); e.onclick = function () { unlockSound(); say(it.en); }; e.style.cursor = 'pointer'; e.setAttribute('role', 'button'); e.setAttribute('tabindex', '0'); e.setAttribute('aria-label', 'Hear it again: ' + it.en); return e;
+  var e = txt('div', cls, cls.indexOf('small') >= 0 ? '“' + it.en + '”' : it.en); e.onclick = function () { unlockSound(); say(it.en); }; e.style.cursor = 'pointer'; e.setAttribute('role', 'button'); e.setAttribute('tabindex', '0'); e.setAttribute('aria-label', 'Hear it again: ' + it.en);
+  e.onkeydown = function (k) { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); e.onclick(); } };   // a button for the keyboard too (Codex review, 2026-12-02)
+  return e;
 }
 function txt(tag, cls, t) { var e = E(tag, cls); e.textContent = t; return e; }   // plain text from the data, never read as HTML
 
@@ -1725,7 +1727,7 @@ function qListen(D, it) {   // the voice says a sentence: pick its picture
     hr.appendChild(speakBtn(sentOf(it))); hr.appendChild(hb); L.appendChild(hr);
     var opts = E('div', 'opts col'), right = null, done = false;
     shuffle([it].concat(others(D, it, mateOf(D, it)))).forEach(function (x) {   // each answer: its picture and its English, one under the other (the owner, 2026-11-22: pictures alone are too hard to guess)
-      var b = E('button', 'opt wide picopt'), pb = E('span', 'pbody'); b.type = 'button'; b.appendChild(txt('span', 'pe', x.e)); pb.appendChild(txt('span', 'pt', x.en)); b.appendChild(pb); b._x = x; b.setAttribute('data-item', x.id);
+      var b = E('button', 'opt wide picopt'), pb = E('span', 'pbody'); b.type = 'button'; b.appendChild(txt('span', 'pe', x.e)); pb.appendChild(txt('span', 'pt', x.en)); b.appendChild(pb); b.setAttribute('data-item', x.id);
       var c = E('span', 'pcn veil'); c.setAttribute('aria-hidden', 'true'); c.appendChild(ruby(x)); pb.appendChild(c);   // its Chinese is there from the start but unseen, so the answers keep the same room before and after (the owner, 2026-12-01: "too crowded")
       if (x === it) right = b;
       b.onclick = function () {
@@ -2103,7 +2105,7 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
   }
   function detachRecorder() {
     if (!mr) return;
-    mr.onstop = mr.ondataavailable = mr.onerror = null;
+    mr.onstart = mr.onstop = mr.ondataavailable = mr.onerror = null;
     try { if (mr.state !== 'inactive') mr.stop(); } catch (e) {}
     mr = null;
   }
@@ -2128,7 +2130,7 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
     if (state === 'ask' || state === 'stopping') return;   // a second tap while Safari is asking must not open a second microphone
     unlockSound();
     if (state === 'rec') { prime(); return stopRec(); }
-    cutSound(); stopMine(); prime(); tTap = performance.now();
+    tTap = performance.now(); cutSound(); stopMine();   // no silent priming here: Stop's tap primes the player, and the microphone opens sooner (Codex review, 2026-12-02)
     var request = ++requestId;
     state = 'ask'; RECORDING = true; recOwner = me; show();
     msg.textContent = 'Getting the microphone ready… wait for the red button. (Tap Allow if Safari asks.)';
@@ -2141,9 +2143,8 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
       if (gone || request !== requestId || state !== 'ask') { s.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} }); return; }   // an answer that came after the request was given up, or the card was left
       clearTimeout(askTimer);
       var took = performance.now() - tTap; dbg('microphone ready after ' + ms(tTap));
-      if (gone || !recB.isConnected) { s.getTracks().forEach(function (k) { k.stop(); }); state = 'idle'; release(); return; }
-      if (stream && stream !== s) stream.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} });
-      stream = s; chunks = []; finished = false; takeType = '';
+      if (!recB.isConnected) { s.getTracks().forEach(function (k) { k.stop(); }); state = 'idle'; release(); return; }
+      stream = s;   // every take and every failure let go of the last stream (release), so there is none to stop here chunks = []; finished = false; takeType = '';
       s.getAudioTracks().forEach(function (k) { k.onended = function () { stopRec(); }; });   // another app took the microphone
       var type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].filter(function (m) { return window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0];
       try {
@@ -2151,6 +2152,7 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
         mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
         takeType = type || ''; mr.onstop = finishTake;
         mr.onerror = function () { fail('Could not record. Tap Record me to try again.'); };
+        mr.onstart = function () { dbg('recorder started after ' + ms(tTap)); };
         mr.start();
       } catch (e) { return fail('This browser cannot record.'); }
       state = 'rec'; msg.textContent = 'Say it now! Tap ⏹ when you are done.' + (took > 900 ? ' (the microphone needed ' + (Math.round(took / 100) / 10) + ' s to start)' : ''); show(); dbg('recording ' + sessionInfo());
@@ -2177,7 +2179,7 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
     dbg('my voice played from the file, asked after ' + ms(t0));
   };
   show();
-  return { recB: recB, playB: playB, msg: msg, suspend: function () { stopMine(); if (state === 'ask') fail('Tap Record me when you are ready.'); else if (state === 'rec') stopRec(); }, stopMine: stopMine,
+  return { recB: recB, playB: playB, msg: msg, suspend: function () { stopMine(); if (state !== 'idle') fail('Tap Record me when you are ready.'); },   // the page hidden: the microphone is let go at once, the take dropped (Codex review, 2026-12-02) stopMine: stopMine,
     dispose: function () { gone = true; requestId++; detachRecorder(); finished = true; release(); stopMine(); chunks = []; if (audio) { audio.onended = audio.onpause = null; audio.removeAttribute('src'); try { audio.load(); } catch (e) {} } if (url) URL.revokeObjectURL(url); url = null; } };
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden && curRec) curRec.suspend(); });
@@ -2218,7 +2220,7 @@ var WIDE = window.matchMedia ? matchMedia('(min-width:700px) and (min-aspect-rat
 function placeDock() {
   if (!curDock || !curDock.p.isConnected) return;
   var c = curDock, wide = WIDE && WIDE.matches && c.L;
-  c.d.classList.toggle('ldock', !!wide); (wide ? c.L : c.p).appendChild(c.d);
+  var to = wide ? c.L : c.p; c.d.classList.toggle('ldock', !!wide); if (c.d.parentNode !== to) to.appendChild(c.d);   // moved only when its place changes (Codex review, 2026-12-02)
 }
 if (WIDE) { if (WIDE.addEventListener) WIDE.addEventListener('change', placeDock); else if (WIDE.addListener) WIDE.addListener(placeDock); }
 /* the card reaches the bottom of the screen and its rows spread out (the owner, 2026-12-01: "half the iPad is empty"). The stylesheet does the
@@ -2235,7 +2237,7 @@ function fillPanel(p) {
 /* everything fitted again: the iPad turned, or the pinyin switched on or off (a pinyin line more or less on every sentence). The dock goes to its place
    first: the resize comes before the media query's change event. */
 function refit() { placeDock(); if (curFill && curFill.isConnected) fillPanel(curFill); var s = document.querySelector('.learnsent'); if (s) oneLine(s); document.querySelectorAll('.qbox').forEach(fitQ); fitCard(); }
-window.addEventListener('resize', refit);
+var refitAt = 0; window.addEventListener('resize', function () { cancelAnimationFrame(refitAt); refitAt = requestAnimationFrame(refit); });   // once a frame, however many resize events come
 function breaks(el) {   // does this sentence run onto a second line?
   var hs = el.querySelectorAll('.wh'); if (hs.length < 2) return false;
   var r0 = hs[0].getBoundingClientRect(), half = r0.height / 2;
