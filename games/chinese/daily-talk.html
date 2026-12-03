@@ -784,11 +784,12 @@ button{-webkit-appearance:none;appearance:none}
 .top .stamps{font:750 18px/1.4 var(--body);padding:5px 10px}
 .wrap,.wrap.big,.navrow,.daytabs{width:100%;max-width:1040px;margin:0 auto;padding-inline:clamp(12px,3vw,28px)}
 /* ONE set of sizes (the owner, 2026-12-01: "the same size on the left, the same on the right, all pinyin the same; big where it should be big"):
-   --ens the English sentences (questions and answers; the learn card's box is bigger), --eng the English over each word, --py every pinyin,
-   --zhr the Chinese of every answer (options, the Chinese under a Listen answer, Build tiles). The Chinese of a question is .sentline/.askline.
+   --ens the English on the left (sentences, and the English over each word; the learn card's box is bigger), --py every pinyin,
+   --zhm the main Chinese of every part, left and right alike: 70px on an iPad (the owner, 2026-12-01: "all the Chinese 70px, the left the same as the right");
+   --zhr the Chinese of every answer (options, Build tiles; = --zhm). The question's Chinese (.sentline/.askline/.hintslot) and the learn sentence take --zhm too.
    --enr ALL the English on the right (the owner, 2026-12-01: "the English on the right 50% bigger"): the learn card's English over each word, the
    Listen answers, the English over the Chinese answers once answered, the English of the Fill in characters. 36px on an iPad (24 x 1.5). */
-.wrap{--ens:clamp(22px,2.6vw,30px);--eng:clamp(18px,2vw,24px);--enr:clamp(24px,3.1vw,36px);--py:23px;--zhr:36px;padding-block:12px 24px}
+.wrap{--ens:clamp(22px,2.6vw,30px);--enr:clamp(24px,3.1vw,36px);--py:23px;--zhm:clamp(48px,6.5vw,70px);--zhr:var(--zhm);padding-block:12px 24px}
 .navrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
 .navbtn,.daytab{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--blue-d);font:750 18px/1.25 var(--body);text-decoration:none}
 .navbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px}
@@ -798,7 +799,6 @@ button{-webkit-appearance:none;appearance:none}
 .daytabs{display:none;gap:6px;padding-top:8px}
 .daytabs.on{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .daytab{padding:4px;overflow-wrap:anywhere}
-.daytab.cur{background:var(--blue);border-color:var(--blue);color:#fff}
 .daytab.done::after{content:" ✓"}
 @media(max-width:999px){
   .daytabs.on{grid-template-columns:repeat(3,minmax(0,1fr))}   /* the bigger tab text fits three a row on an upright iPad */
@@ -807,11 +807,12 @@ button{-webkit-appearance:none;appearance:none}
   .navbtn.pybtn{margin-left:0}
 }
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html{scrollbar-gutter:stable}
+body{min-height:100vh;min-height:100dvh}   /* the shared 100vh is taller than the visible screen on an iPad with its toolbar: never a reason to shrink */   /* a computer's scroll bar never takes width from a fitted card (an iPad's scroll bar takes none) */
 
 .hero{text-align:left;padding:12px 0 4px}
-.hero .big{display:none}
 .hero p{max-width:62ch;margin:8px 0 0}
-.hero p:not(.wksub){max-width:none;font-size:15px;line-height:1.45}   /* the full width of the page, wrapping with it (the owner, 2026-12-01) */   /* the how-to-play note is small (the owner, 2026-12-01: "half the size"; 15px is the team's smallest text) */
+.hero p:not(.wksub){max-width:none;font-size:15px;line-height:1.45}   /* the how-to-play note: small and the page's full width (the owner, 2026-12-01; 15px is the team's smallest text) */
 .lv{min-width:0;border:1px solid var(--line);border-radius:14px;box-shadow:none}
 .lv .n{width:44px;height:44px;border-radius:10px;font-size:24px}
 .lv h3{font-size:22px}
@@ -824,15 +825,14 @@ button{-webkit-appearance:none;appearance:none}
 /* two halves only on a screen wider than tall (the owner, 2026-12-01: on an upright iPad the left box became a long strip); talk-engine.js WIDE matches this */
 @media(min-width:700px) and (min-aspect-ratio:1/1){
   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
-  .learnp .two{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:center}   /* the sentence side wide enough for a whole sentence on one line */
+  .learnp .two{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}   /* the sentence side wide enough for a whole sentence on one line */
 }
-.qbox .lcol>.say{align-self:stretch;margin:0;text-align:left;font:800 clamp(20px,2.4vw,25px)/1.3 var(--body);color:var(--blue-d)}
+.qbox .lcol>.say{align-self:stretch;margin:0;text-align:left;font:800 clamp(20px,2.4vw,25px)/1.3 var(--body)}
 .enq{max-width:100%;margin:0;color:var(--ink);font:750 var(--ens)/1.4 var(--body);overflow-wrap:anywhere}
 .enq[role="button"]{display:grid;place-items:center;min-height:44px;border-radius:8px}
-.bigemoji{font-size:clamp(43px,7.2vw,67px);margin:0}
-.learnp .lcol{padding:12px;border-radius:12px;background:var(--blue-s);gap:5px}
-.sentline,.askline,.hintslot{max-width:100%;font-size:clamp(32px,3.6vw,42px);line-height:1.18}
-.learnsent{font-size:clamp(46px,6.7vw,72px)}   /* 20% bigger (the owner, 2026-12-01) */
+.bigemoji{margin:0}
+.learnp .lcol{padding:12px;gap:5px}
+.sentline,.askline,.hintslot{max-width:100%;font-size:var(--zhm);line-height:1.18}
 .learnsent .wg,.qbox .rcol .wg{font-size:var(--enr)}   /* the English on the right: one size */
 .learnsent .wg{white-space:nowrap;padding-bottom:8px}   /* each word's English on one line, so the characters stay level; never right on top of the pinyin */
 .learnsent.long{font-size:clamp(40px,5.4vw,60px)}   /* a sentence that would break: a little smaller (oneLine in talk-engine.js), then smaller again */
@@ -847,7 +847,7 @@ button{-webkit-appearance:none;appearance:none}
 .wend{display:inline-block;vertical-align:bottom;line-height:1.2}
 .wendg{display:inline-flex;flex-direction:column;align-items:flex-start}
 .wendg .wg,.wendg .wp{visibility:hidden}
-.wg{display:block;font:750 var(--eng)/1.2 var(--body);color:var(--accent);margin-bottom:2px;white-space:normal}
+.wg{display:block;font:750 var(--ens)/1.2 var(--body);color:var(--accent);margin-bottom:2px;white-space:normal}
 .nopy .wp,.nopy .spy,.nopy .pyhelp{display:none}
 .sent.right .wh,.opt.ok .wh,.opt.ok .wp{color:var(--green)}
 .opt.no .wh,.opt.no .wp{color:var(--red)}
@@ -858,13 +858,13 @@ button{-webkit-appearance:none;appearance:none}
 .wch:active{background:var(--blue-s)}
 .listenbtn2{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:5px 11px;border:1px solid var(--line);border-radius:10px;background:var(--blue-s);color:var(--blue-d);font:800 18px/1.2 var(--body)}
 .listenbtn2 .lbi{font-size:23px}
-.wrap .btn{min-height:44px;padding:6px 14px;border-radius:10px;box-shadow:none;font:800 19px/1.25 var(--body)}
+.wrap .btn{min-height:44px;padding:6px 14px;font:800 19px/1.25 var(--body)}
 .wrap .btn.ghost{border:1px solid var(--line);background:var(--card)}
 .recmsg{margin:0 0 7px;font:700 18px/1.35 var(--body);color:var(--mute);text-align:center}
 .recplay[hidden]{display:none}
 .dock{position:sticky;bottom:0;z-index:4;margin-top:12px;padding:8px 0 4px;background:var(--card);border-top:1px solid var(--line)}
 .dock .row,.qbox .row{gap:8px;margin-top:4px}
-.dock:empty,.qdock:not(:has(button)){display:none}
+.qdock:not(:has(button)){display:none}
 .learnnav .btn{flex:1 1 115px;max-width:235px}
 .learndock{position:static}
 .big .fb,.dock .fb{min-height:0;margin:0;font:800 19px/1.35 var(--body)}
@@ -878,12 +878,11 @@ button{-webkit-appearance:none;appearance:none}
 .qbox .opt.ok{border-color:var(--green);background:var(--green-s)}
 .qbox .opt.no{border-color:var(--red);background:var(--red-s)}
 .qbox .opt.cn,.qbox .opt.picopt{width:100%;max-width:none}
-.opt.cn::before{display:none}
 .qbox .opt.picopt,.opts.expl .opt{justify-content:flex-start;gap:10px;text-align:left}
 .picopt .pe{font:700 34px/1 var(--body);flex:0 0 auto}
 .picopt .pbody{display:grid;gap:3px;min-width:0}
 .picopt .pt,.cm .cen{font:750 var(--enr)/1.15 var(--body);overflow-wrap:anywhere}
-.picopt .pcn{font-size:var(--zhr);text-align:left}
+.picopt .pcn{text-align:left}
 .pcn.veil{visibility:hidden}
 .cm{display:flex;align-items:center;gap:8px;min-width:0}
 .cm .ce{font:700 28px/1 var(--body)}
@@ -902,9 +901,10 @@ button{-webkit-appearance:none;appearance:none}
 .wbox2 .wbtns{margin-top:8px}
 .tzg,.tzg *{touch-action:none}
 .writepop{overscroll-behavior:contain}
-.writepop .ask-box.wbig{width:100%;max-width:520px;padding:16px}
-.polybox .ppy small{font-size:18px}
+.writepop .ask-box.wpop{width:100%;max-width:520px;padding:16px}
+.polybox .pwd small{font-size:18px}
 @media(prefers-reduced-motion:reduce){
+  .wrap .btn.recbtn.recording{animation:none}
   .qbox .opt.no,.qbox .bline.no{animation:none}
   .bar i{transition:none}
 }
@@ -957,13 +957,14 @@ body{font-size:22px}
 .wksub{display:block;font:700 18px/1.3 var(--body);color:var(--mute)}
 .hero .wksub{margin:2px 0 0;color:var(--accent)}
 .wkp{flex:0 0 auto;padding:4px 10px;border-radius:99px;background:var(--k-s);color:var(--k);font:800 18px/1.2 var(--body)}
-.wkdays{display:grid;gap:4px;margin:0;padding:10px 12px;list-style:none;border-radius:14px;background:var(--k-s)}
-.wkdays li{overflow-wrap:anywhere}
-.wkdays li.ok{color:var(--green)}
+.wkdays{display:grid;gap:4px;margin:0;padding:10px 12px;border-radius:14px;background:var(--k-s)}
+.wkd{display:block;overflow-wrap:anywhere}
+.wkd.ok{color:var(--green)}
 .wkgo{align-self:flex-end;font:800 18px/1.2 var(--body);color:var(--k)}
 .navbtn[hidden]{display:none}
 .levels[class*="wk"] .lv{border-color:var(--k-s);box-shadow:0 5px 0 var(--k-s)}
 .levels[class*="wk"] .lv .n{background:var(--k)}
+.levels[class*="wk"] .lv.done .n{background:var(--green)}
 .levels[class*="wk"] .lv .go{color:var(--k)}
 
 /* the card fills the screen down to the bottom and its rows spread out (the owner, 2026-12-01); talk-engine.js sets --ptop, where the card starts */
@@ -983,12 +984,11 @@ body{font-size:22px}
   .learnp.fill .lcol{padding:24px}
   .learnp.fill>.two{gap:34px}
   .learnp.fill .emoji.bigemoji{font-size:clamp(80px,12vw,120px)}
-  .learnp.fill .learnsent{font-size:clamp(55px,9vw,89px)}
   .learnp.fill .learnsent.long{font-size:clamp(46px,7.4vw,74px)}
   .learnp.fill .learnsent.longer{font-size:clamp(40px,6.4vw,64px)}
 }
 /* the learn card side by side (the owner, 2026-12-01): the sentence is as tall as the picture box, its English level with the box's top and its
-   characters with the box's bottom; "listen again" sits under the characters. Upright or narrow, the three just stack. */
+   characters halfway down; "listen again" sits under the characters. Upright or narrow, the three just stack. */
 .lagain{display:flex;justify-content:center}
 @media(min-width:700px) and (min-aspect-ratio:1/1){
   .learnp .two{grid-template-rows:auto auto;align-items:stretch;row-gap:14px}
@@ -1010,31 +1010,25 @@ body{font-size:22px}
   .wrap[data-step] .panel{border-top-width:6px}
 }
 .learnp .enq{font-size:clamp(28px,3.4vw,40px)}   /* the learn card's English, in its box: bigger than in the questions */
-@media(min-width:700px) and (min-aspect-ratio:1/1){ .qbox.wideans{grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr)} }
-@media(min-width:700px) and (min-aspect-ratio:1/1){ .qbox.wideopts{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)} }   /* Say it and Reply: wider answers, for their big English */
 .qbox .opt.wide{font-size:var(--zhr)}   /* the shared stylesheet's ".big .opt.wide" (31px from 600px wide) made the Say it and Reply answers smaller than every other answer */
-.qbox .rcol .opt.tight .wg{font-size:calc(var(--enr) * .8)}
-.qbox .sentline.snug,.qbox .askline.snug,.qbox .hintslot.snug{font-size:clamp(28px,3vw,36px)}   /* a question that would break: a little smaller */
-.qbox .snug .wg{font-size:calc(var(--eng) * .9)}   /* an answer that would break onto two lines: its English a little smaller */   /* the question half wide enough for a whole sentence with its English */
-/* an answer that still breaks with smaller English: smaller English again, and its Chinese a little smaller (fitOpts) */
-.qbox .rcol .opt.tighter .wg{font-size:calc(var(--enr) * .7)}
-.qbox .rcol .opt.tighter .sent{font-size:.88em}
 
-/* ---------- TRIAL: week 1, day 1 only (the owner, 2026-12-01: "change only W1 D1 now; once it is final, the others") ----------
-   talk-engine.js marks the trial days (TRIAL) with .trial on the page. To give every day these sizes, drop ".trial" from the rules below. */
-.wrap.trial{--zhr:clamp(36px,4.4vw,52px)}   /* the Chinese on the right (answers, Fill in, Build tiles): 52px on an iPad, not 36 ("too small") */
-.wrap.trial .qbox .bline .tile{font-size:clamp(32px,3.6vw,42px)}   /* a sentence being built is on the left: the left's Chinese size */
-.wrap.trial .qbox .lcol .wg{font-size:var(--ens)}   /* the English on the left: one size, that of the left's English sentences (30px) */
-.wrap.trial .qbox .snug .wg{font-size:calc(var(--ens) * .9)}
-.wrap.trial .qbox .opts:not(.col):not(.expl) .opt{min-width:84px;min-height:84px}   /* Fill in: bigger character buttons */
+/* ---------- the sizes the owner chose on week 1, day 1 (2026-12-01), now on every day ---------- */
+@media(max-aspect-ratio:1/1) and (min-width:700px){ .wrap{--zhm:clamp(48px,8.5vw,70px)} }   /* upright, the parts stack in one column: the full width, so 70px too */
+.qbox .lcol .wg{font-size:var(--ens)}   /* the English on the left: one size, that of the left's English sentences (30px) */
+.qbox.wideans .lcol .wg{font-size:var(--enr)}   /* Listen: the left the same as the right, Chinese and English; fitQ keeps the two sides at one size */
+.qbox.wideans .hintslot,.picopt .pcn{font-size:clamp(40px,4.75vw,56px)}   /* Listen: 56px, not 70: three answers, each with its English and its Chinese, at 70px were taller than the screen, and shrinking the whole card made its buttons too small to tap */
+.qbox .opts:not(.col):not(.expl) .opt{min-width:104px;min-height:104px}   /* Fill in: bigger character buttons */
 @media(min-width:700px) and (min-aspect-ratio:1/1){
-  .wrap.trial .qbox.wideans,.wrap.trial .qbox.wideopts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}   /* half and half: room for the bigger sizes */
-  /* Listen: the left's top and bottom level with the answers' top and bottom (the owner, 2026-12-01) */
-  .wrap.trial .qbox.wideans{align-items:stretch}
-  .wrap.trial .qbox.wideans .lcol{justify-content:flex-start}
-  .wrap.trial .qbox.wideans .lcol>.say{margin-bottom:auto}
-  .wrap.trial .qbox.wideans .lcol>.ldock{margin-top:auto}
-  .wrap.trial .qbox.wideans .rcol{justify-content:flex-start}
+  .qbox.wideans,.qbox.wideopts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}   /* Listen and Reply: half and half */
+  .qbox.buildq{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}   /* Build: the sentence being built needs the room; the tiles may take two rows */
+  .qbox.sayq{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}   /* Say it: the question is one English line, the answers need the room */
+  .qbox.fillq{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}   /* Fill in: the sentence needs the room, the answers are three characters */
+  /* Listen: the left's top and bottom level with the answers' top and bottom */
+  .panel.fill .qbox.wideans{align-items:stretch}
+  .qbox.wideans .lcol{justify-content:flex-start}
+  .qbox.wideans .lcol>.say{margin-bottom:auto}
+  .qbox.wideans .lcol>.ldock{margin-top:auto}
+  .panel.fill .qbox.wideans .rcol{justify-content:flex-start}
 }
 </style>
 <style>
@@ -1053,7 +1047,7 @@ body{font-size:22px}
 <div class="wrap" id="app"></div>
 <script>
 /* ---------- content: every sentence is our own ---------- */
-var TALK = { id: 'daily-talk', voice: 'daily-voice', intro: { emoji: '💬', title: 'Daily Talk 日常对话' } };
+var TALK = { id: 'daily-talk', voice: 'daily-voice', intro: { title: 'Daily Talk 日常对话' } };
 /* a sentence: w = its words, p = the pinyin of each word, g = the English of each word (shown small under it; one per word, the same length as w), end = the punctuation, en = English, e = a picture (one emoji, different for each sentence of a day),
    star = the one character to learn, no = two characters that do not fit in its place (for "find the star character"),
    t and tp = the pieces for building, only when the sentence is a single word. pairs = a question and its answer (x = sentences that would also answer it). */
@@ -1062,49 +1056,49 @@ var WEEKS = [{
   review: { id: 'r1', title: 'Week 1 review', zh: '第一周复习', e: '🏆' },
   days: [
     { id: 'd1', title: 'Day 1: Waking up', zh: '起床', e: '🌅',
-      pairs: [{ q: 'd1.3', a: 'd1.4' }],
+      pairs: [{ q: 'd1.3', a: 'd1.4', x: ['d5.1'] }],
       items: [
-        { w: ['早上', '好'], p: ['zǎoshang', 'hǎo'], g: ['morning', 'good'], end: '！', en: 'Good morning!', e: '🌅', star: { c: '好', py: 'hǎo', en: 'good' }, no: ['大', '月'] },
-        { w: ['我', '起床', '了'], p: ['wǒ', 'qǐchuáng', 'le'], g: ['I', 'get up', '(now)'], end: '。', en: "I'm up! (I got out of bed.)", e: '⏰', star: { c: '我', py: 'wǒ', en: 'I, me' }, no: ['石', '门'] },
-        { w: ['你', '睡', '得', '好', '吗'], p: ['nǐ', 'shuì', 'de', 'hǎo', 'ma'], g: ['you', 'sleep', '(how)', 'well', '?'], end: '？', en: 'Did you sleep well?', e: '🛌', star: { c: '你', py: 'nǐ', en: 'you' }, no: ['车', '石'] },
-        { w: ['我', '睡', '得', '很', '好'], p: ['wǒ', 'shuì', 'de', 'hěn', 'hǎo'], g: ['I', 'sleep', '(how)', 'very', 'well'], end: '。', en: 'I slept very well.', e: '😊', star: { c: '很', py: 'hěn', en: 'very' }, no: ['月', '门'] },
-        { w: ['我', '要', '刷牙'], p: ['wǒ', 'yào', 'shuāyá'], g: ['I', 'am going to', 'brush teeth'], end: '。', en: "I'm going to brush my teeth.", e: '🦷', star: { c: '要', py: 'yào', en: 'want; going to' }, no: ['月', '鸟'] }
+        { w: ['早上', '好'], p: ['zǎoshang', 'hǎo'], g: ['morning', 'good'], end: '！', en: 'Good morning!', e: '🌅', star: { c: '好', py: 'hǎo', en: 'good' }, no: ['花', '虫'] },
+        { w: ['我', '起床', '了'], p: ['wǒ', 'qǐchuáng', 'le'], g: ['I', 'get up', '(now)'], end: '。', en: "I'm up! (I got out of bed.)", e: '⏰', star: { c: '我', py: 'wǒ', en: 'I, me' }, no: ['门', '石'] },
+        { w: ['你', '睡', '得', '好', '吗'], p: ['nǐ', 'shuì', 'de', 'hǎo', 'ma'], g: ['you', 'sleep', '(how)', 'well', '?'], end: '？', en: 'Did you sleep well?', e: '🛌', star: { c: '你', py: 'nǐ', en: 'you' }, no: ['雪', '车'] },
+        { w: ['我', '睡', '得', '很', '好'], p: ['wǒ', 'shuì', 'de', 'hěn', 'hǎo'], g: ['I', 'sleep', '(how)', 'very', 'well'], end: '。', en: 'I slept very well.', e: '😊', star: { c: '很', py: 'hěn', en: 'very' }, no: ['木', '鸟'] },
+        { w: ['我', '要', '刷牙'], p: ['wǒ', 'yào', 'shuāyá'], g: ['I', 'am going to', 'brush teeth'], end: '。', en: "I'm going to brush my teeth.", e: '🦷', star: { c: '要', py: 'yào', en: 'want; going to' }, no: ['鱼', '水'] }
       ] },
     { id: 'd2', title: 'Day 2: Getting ready', zh: '穿衣服', e: '👕',
       pairs: [{ q: 'd2.4', a: 'd2.5' }],
       items: [
-        { w: ['我', '要', '洗脸'], p: ['wǒ', 'yào', 'xǐliǎn'], g: ['I', 'am going to', 'wash face'], end: '。', en: "I'm going to wash my face.", e: '🧼', star: { c: '洗', py: 'xǐ', en: 'wash' }, no: ['石', '车'] },
-        { w: ['我', '要', '穿', '衣服'], p: ['wǒ', 'yào', 'chuān', 'yīfu'], g: ['I', 'am going to', 'put on', 'clothes'], end: '。', en: "I'm going to put on my clothes.", e: '👕', star: { c: '衣', py: 'yī', en: 'clothes' }, no: ['山', '水'] },
-        { w: ['我', '自己', '穿', '鞋'], p: ['wǒ', 'zìjǐ', 'chuān', 'xié'], g: ['I', 'myself', 'put on', 'shoes'], end: '。', en: 'I put on my shoes myself.', e: '👟', star: { c: '自', py: 'zì', en: 'self' }, no: ['月', '鸟'] },
-        { w: ['我的', '书包', '在', '哪儿'], p: ['wǒ de', 'shūbāo', 'zài', 'nǎr'], g: ['my', 'schoolbag', 'is', 'where'], end: '？', en: 'Where is my schoolbag?', e: '🤷', star: { c: '书', py: 'shū', en: 'book' }, no: ['日', '木'] },
-        { w: ['书包', '在', '这儿'], p: ['shūbāo', 'zài', 'zhèr'], g: ['schoolbag', 'is', 'here'], end: '。', en: 'The schoolbag is here.', e: '🎒', star: { c: '在', py: 'zài', en: 'be at; in' }, no: ['大', '石'] }
+        { w: ['我', '要', '洗脸'], p: ['wǒ', 'yào', 'xǐliǎn'], g: ['I', 'am going to', 'wash face'], end: '。', en: "I'm going to wash my face.", e: '🧼', star: { c: '洗', py: 'xǐ', en: 'wash' }, no: ['云', '月'] },
+        { w: ['我', '要', '穿', '衣服'], p: ['wǒ', 'yào', 'chuān', 'yīfu'], g: ['I', 'am going to', 'put on', 'clothes'], end: '。', en: "I'm going to get dressed.", e: '👕', star: { c: '衣', py: 'yī', en: 'clothes' }, no: ['羊', '木'] },
+        { w: ['我', '自己', '穿', '鞋'], p: ['wǒ', 'zìjǐ', 'chuān', 'xié'], g: ['I', 'myself', 'put on', 'shoes'], end: '。', en: "I'll put on my shoes by myself.", e: '👟', star: { c: '自', py: 'zì', en: 'self' }, no: ['花', '水'] },
+        { w: ['我的', '书包', '在', '哪儿'], p: ['wǒ de', 'shūbāo', 'zài', 'nǎr'], g: ['my', 'schoolbag', 'is', 'where'], end: '？', en: 'Where is my schoolbag?', e: '🤷', star: { c: '书', py: 'shū', en: 'book' }, no: ['日', '门'] },
+        { w: ['书包', '在', '这儿'], p: ['shūbāo', 'zài', 'zhèr'], g: ['schoolbag', 'is', 'here'], end: '。', en: 'Your schoolbag is here.', e: '🎒', star: { c: '在', py: 'zài', en: 'be at; in' }, no: ['鱼', '鸟'] }
       ] },
     { id: 'd3', title: 'Day 3: Eating', zh: '吃饭', e: '🍚',
-      pairs: [{ q: 'd3.3', a: 'd3.4', x: ['d3.1', 'd3.5'] }],
+      pairs: [{ q: 'd3.3', a: 'd3.4', x: ['d3.1', 'd3.5', 'd4.1'] }],
       items: [
-        { w: ['我', '饿', '了'], p: ['wǒ', 'è', 'le'], g: ['I', 'hungry', '(now)'], end: '。', en: "I'm hungry.", e: '🤤', star: { c: '饿', py: 'è', en: 'hungry' }, no: ['石', '车'] },
-        { w: ['开饭', '了'], p: ['kāifàn', 'le'], g: ['start the meal', '(now)'], end: '！', en: "Time to eat! (Dinner's ready!)", e: '🍚', star: { c: '饭', py: 'fàn', en: 'rice; meal' }, no: ['月', '日'] },
-        { w: ['你', '想', '吃', '什么'], p: ['nǐ', 'xiǎng', 'chī', 'shénme'], g: ['you', 'would like to', 'eat', 'what'], end: '？', en: 'What would you like to eat?', e: '🍴', star: { c: '吃', py: 'chī', en: 'eat' }, no: ['车', '月'] },
-        { w: ['我', '想', '吃', '面条'], p: ['wǒ', 'xiǎng', 'chī', 'miàntiáo'], g: ['I', 'would like to', 'eat', 'noodles'], end: '。', en: "I'd like noodles.", e: '🍜', star: { c: '面', py: 'miàn', en: 'noodles; face' }, no: ['鸟', '云'] },
-        { w: ['我', '吃饱', '了'], p: ['wǒ', 'chībǎo', 'le'], g: ['I', 'eat till full', '(now)'], end: '。', en: "I'm full.", e: '😌', star: { c: '饱', py: 'bǎo', en: 'full (of food)' }, no: ['车', '门'] }
+        { w: ['我', '饿', '了'], p: ['wǒ', 'è', 'le'], g: ['I', 'hungry', '(now)'], end: '。', en: "I'm hungry.", e: '🤤', star: { c: '饿', py: 'è', en: 'hungry' }, no: ['虫', '月'] },
+        { w: ['开饭', '了'], p: ['kāifàn', 'le'], g: ['start the meal', '(now)'], end: '！', en: "Time to eat! (The food's ready!)", e: '🍚', star: { c: '饭', py: 'fàn', en: 'rice; meal' }, no: ['羊', '日'] },
+        { w: ['你', '想', '吃', '什么'], p: ['nǐ', 'xiǎng', 'chī', 'shénme'], g: ['you', 'would like to', 'eat', 'what'], end: '？', en: 'What would you like to eat?', e: '🍴', star: { c: '吃', py: 'chī', en: 'eat' }, no: ['鱼', '大'] },
+        { w: ['我', '想', '吃', '面条'], p: ['wǒ', 'xiǎng', 'chī', 'miàntiáo'], g: ['I', 'would like to', 'eat', 'noodles'], end: '。', en: "I'd like noodles.", e: '🍜', star: { c: '面', py: 'miàn', en: 'noodles; face' }, no: ['山', '日'] },
+        { w: ['我', '吃饱', '了'], p: ['wǒ', 'chībǎo', 'le'], g: ['I', 'eat till full', '(now)'], end: '。', en: "I'm full.", e: '😌', star: { c: '饱', py: 'bǎo', en: 'full (of food)' }, no: ['星', '门'] }
       ] },
     { id: 'd4', title: 'Day 4: Please and thank you', zh: '请和谢谢', e: '🙏',
       pairs: [{ q: 'd4.2', a: 'd4.3', x: ['d4.5'] }, { q: 'd4.4', a: 'd4.5' }],
       items: [
-        { w: ['请', '给', '我', '一杯', '水'], p: ['qǐng', 'gěi', 'wǒ', 'yì bēi', 'shuǐ'], g: ['please', 'give', 'me', 'a glass of', 'water'], end: '。', en: 'Please give me a glass of water.', e: '💧', star: { c: '水', py: 'shuǐ', en: 'water' }, no: ['石', '月'] },
-        { w: ['谢谢'], p: ['xièxie'], g: ['thank you'], t: ['谢', '谢'], tp: ['xiè', 'xie'], end: '！', en: 'Thank you!', e: '🙏', star: { c: '谢', py: 'xiè', en: 'thank' }, no: ['石', '车'] },
-        { w: ['不', '客气'], p: ['bú', 'kèqi'], g: ["don't", 'be polite'], end: '。', en: "You're welcome.", e: '🤗', star: { c: '不', py: 'bù (bú here)', en: 'not; no' }, no: ['月', '石'] },
-        { w: ['对不起'], p: ['duìbuqǐ'], g: ['sorry'], t: ['对', '不', '起'], tp: ['duì', 'bu', 'qǐ'], end: '。', en: "I'm sorry.", e: '😔', star: { c: '对', py: 'duì', en: 'right; toward' }, no: ['月', '鸟'] },
-        { w: ['没', '关系'], p: ['méi', 'guānxi'], g: ['no', 'matter'], end: '。', en: "It's OK. (It doesn't matter.)", e: '🤝', star: { c: '没', py: 'méi', en: 'not have' }, no: ['月', '石'] }
+        { w: ['请', '给', '我', '一杯', '水'], p: ['qǐng', 'gěi', 'wǒ', 'yì bēi', 'shuǐ'], g: ['please', 'give', 'me', 'a glass of', 'water'], end: '。', en: 'Please give me a glass of water.', e: '💧', star: { c: '水', py: 'shuǐ', en: 'water' }, no: ['羊', '日'] },
+        { w: ['谢谢'], p: ['xièxie'], g: ['thank you'], t: ['谢', '谢'], tp: ['xiè', 'xie'], end: '！', en: 'Thank you!', e: '🙏', star: { c: '谢', py: 'xiè', en: 'thank' }, no: ['门', '石'] },
+        { w: ['不', '客气'], p: ['bú', 'kèqi'], g: ["don't", 'be polite'], end: '。', en: "You're welcome.", e: '🤗', star: { c: '不', py: 'bù (bú here)', en: 'not; no' }, no: ['花', '鱼'] },
+        { w: ['对不起'], p: ['duìbuqǐ'], g: ['sorry'], t: ['对', '不', '起'], tp: ['duì', 'bu', 'qǐ'], end: '。', en: "I'm sorry.", e: '😔', star: { c: '对', py: 'duì', en: 'right; toward' }, no: ['鸟', '木'] },
+        { w: ['没', '关系'], p: ['méi', 'guānxi'], g: ['no', 'matter'], end: '。', en: "It's OK. (It doesn't matter.)", e: '🤝', star: { c: '没', py: 'méi', en: 'not have' }, no: ['云', '车'] }
       ] },
     { id: 'd5', title: 'Day 5: Bedtime', zh: '睡觉', e: '🌙',
       pairs: [],
       items: [
-        { w: ['我', '累', '了'], p: ['wǒ', 'lèi', 'le'], g: ['I', 'tired', '(now)'], end: '。', en: "I'm tired.", e: '😩', star: { c: '累', py: 'lèi', en: 'tired' }, no: ['石', '车'] },
-        { w: ['我', '想', '睡觉'], p: ['wǒ', 'xiǎng', 'shuìjiào'], g: ['I', 'want to', 'go to sleep'], end: '。', en: 'I want to go to sleep.', e: '😴', star: { c: '睡', py: 'shuì', en: 'sleep' }, no: ['石', '鸟'] },
-        { w: ['请', '关灯'], p: ['qǐng', 'guāndēng'], g: ['please', 'turn off the light'], end: '。', en: 'Please turn off the light.', e: '💡', star: { c: '灯', py: 'dēng', en: 'light; lamp' }, no: ['月', '石'] },
-        { w: ['晚安'], p: ["wǎn'ān"], g: ['good night'], t: ['晚', '安'], tp: ['wǎn', 'ān'], end: '！', en: 'Good night!', e: '🌙', star: { c: '安', py: 'ān', en: 'peaceful; safe' }, no: ['门', '石'] },
-        { w: ['明天', '见'], p: ['míngtiān', 'jiàn'], g: ['tomorrow', 'see you'], end: '！', en: 'See you tomorrow!', e: '👋', star: { c: '见', py: 'jiàn', en: 'see; meet' }, no: ['石', '月'] }
+        { w: ['我', '累', '了'], p: ['wǒ', 'lèi', 'le'], g: ['I', 'tired', '(now)'], end: '。', en: "I'm tired.", e: '😩', star: { c: '累', py: 'lèi', en: 'tired' }, no: ['山', '雪'] },
+        { w: ['我', '想', '睡觉'], p: ['wǒ', 'xiǎng', 'shuìjiào'], g: ['I', 'want to', 'go to sleep'], end: '。', en: 'I want to go to sleep.', e: '😴', star: { c: '睡', py: 'shuì', en: 'sleep' }, no: ['花', '车'] },
+        { w: ['请', '关灯'], p: ['qǐng', 'guāndēng'], g: ['please', 'turn off the light'], end: '。', en: 'Please turn off the light.', e: '💡', star: { c: '灯', py: 'dēng', en: 'light; lamp' }, no: ['日', '月'] },
+        { w: ['晚安'], p: ["wǎn'ān"], g: ['good night'], t: ['晚', '安'], tp: ['wǎn', 'ān'], end: '！', en: 'Good night!', e: '🌙', star: { c: '安', py: 'ān', en: 'peaceful; safe' }, no: ['水', '大'] },
+        { w: ['明天', '见'], p: ['míngtiān', 'jiàn'], g: ['tomorrow', 'see you'], end: '！', en: 'See you tomorrow!', e: '👋', star: { c: '见', py: 'jiàn', en: 'see; meet' }, no: ['鸟', '虫'] }
       ] }
   ]
 }, {
@@ -1114,47 +1108,47 @@ var WEEKS = [{
     { id: 'd6', title: 'Day 6: Toilet time', zh: '上厕所', e: '🚽',
       pairs: [{ q: 'd6.2', a: 'd6.3' }, { q: 'd6.4', a: 'd6.5' }],
       items: [
-        { w: ['我', '要', '上厕所'], p: ['wǒ', 'yào', 'shàng cèsuǒ'], g: ['I', 'need to', 'go to the toilet'], end: '。', en: 'I need to go to the toilet.', e: '🚽', star: { c: '上', py: 'shàng', en: 'up; go to' }, no: ['月', '石'] },
-        { w: ['厕所', '在', '哪儿'], p: ['cèsuǒ', 'zài', 'nǎr'], g: ['toilet', 'is', 'where'], end: '？', en: 'Where is the toilet?', e: '🤷', star: { c: '哪', py: 'nǎ', en: 'which; where' }, no: ['石', '山'] },
-        { w: ['厕所', '在', '那儿'], p: ['cèsuǒ', 'zài', 'nàr'], g: ['toilet', 'is', 'there'], end: '。', en: 'The toilet is over there.', e: '👉', star: { c: '那', py: 'nà', en: 'that; there' }, no: ['车', '木'] },
+        { w: ['我', '要', '上厕所'], p: ['wǒ', 'yào', 'shàng cèsuǒ'], g: ['I', 'need to', 'go to the toilet'], end: '。', en: 'I need to go to the toilet.', e: '🚽', star: { c: '上', py: 'shàng', en: 'up; go to' }, no: ['花', '山'] },
+        { w: ['厕所', '在', '哪儿'], p: ['cèsuǒ', 'zài', 'nǎr'], g: ['toilet', 'is', 'where'], end: '？', en: 'Where is the toilet?', e: '🤷', star: { c: '哪', py: 'nǎ', en: 'which; where' }, no: ['日', '木'] },
+        { w: ['厕所', '在', '那儿'], p: ['cèsuǒ', 'zài', 'nàr'], g: ['toilet', 'is', 'there'], end: '。', en: 'The toilet is over there.', e: '👉', star: { c: '那', py: 'nà', en: 'that; there' }, no: ['日', '石'] },
         { w: ['你', '洗手', '了', '吗'], p: ['nǐ', 'xǐshǒu', 'le', 'ma'], g: ['you', 'wash hands', '(done)', '?'], end: '？', en: 'Did you wash your hands?', e: '🧼', star: { c: '手', py: 'shǒu', en: 'hand' }, no: ['月', '云'] },
-        { w: ['我', '洗好', '手', '了'], p: ['wǒ', 'xǐ hǎo', 'shǒu', 'le'], g: ['I', 'finish washing', 'hands', '(done)'], end: '。', en: "I've washed my hands.", e: '🙌', star: { c: '洗', py: 'xǐ', en: 'wash' }, no: ['月', '鸟'] }
+        { w: ['我', '洗好', '手', '了'], p: ['wǒ', 'xǐ hǎo', 'shǒu', 'le'], g: ['I', 'finish washing', 'hands', '(done)'], end: '。', en: "I've washed my hands.", e: '🙌', star: { c: '洗', py: 'xǐ', en: 'wash' }, no: ['羊', '鱼'] }
       ] },
     { id: 'd7', title: 'Day 7: Not feeling well', zh: '不舒服', e: '🤒',
-      pairs: [{ q: 'd7.1', a: 'd7.2', x: ['d7.3', 'd6.1'] }],
+      pairs: [{ q: 'd7.1', a: 'd7.2', x: ['d7.3', 'd6.1', 'd10.2'] }],
       items: [
-        { w: ['你', '怎么', '了'], p: ['nǐ', 'zěnme', 'le'], g: ['you', 'what', '(now)'], end: '？', en: "What's wrong?", e: '😟', star: { c: '怎', py: 'zěn', en: 'how' }, no: ['月', '石'] },
-        { w: ['我', '头', '疼'], p: ['wǒ', 'tóu', 'téng'], g: ['my', 'head', 'hurts'], end: '。', en: 'My head hurts.', e: '🤕', star: { c: '头', py: 'tóu', en: 'head' }, no: ['月', '车'] },
-        { w: ['我', '肚子', '疼'], p: ['wǒ', 'dùzi', 'téng'], g: ['my', 'tummy', 'hurts'], end: '。', en: 'My tummy hurts.', e: '🤢', star: { c: '疼', py: 'téng', en: 'hurt; ache' }, no: ['月', '门'] },
-        { w: ['你', '要', '多', '喝', '水'], p: ['nǐ', 'yào', 'duō', 'hē', 'shuǐ'], g: ['you', 'should', 'more', 'drink', 'water'], end: '。', en: 'You should drink more water.', e: '🚰', star: { c: '多', py: 'duō', en: 'many; more' }, no: ['月', '石'] },
-        { w: ['我', '好', '多', '了'], p: ['wǒ', 'hǎo', 'duō', 'le'], g: ['I', 'better', 'much', '(now)'], end: '。', en: 'I feel much better.', e: '😊', star: { c: '好', py: 'hǎo', en: 'good; well' }, no: ['云', '鸟'] }
+        { w: ['你', '怎么', '了'], p: ['nǐ', 'zěnme', 'le'], g: ['you', 'what', '(now)'], end: '？', en: "What's wrong?", e: '😟', star: { c: '怎', py: 'zěn', en: 'how' }, no: ['水', '大'] },
+        { w: ['我', '头', '疼'], p: ['wǒ', 'tóu', 'téng'], g: ['my', 'head', 'hurts'], end: '。', en: 'My head hurts.', e: '🤕', star: { c: '头', py: 'tóu', en: 'head' }, no: ['山', '花'] },
+        { w: ['我', '肚子', '疼'], p: ['wǒ', 'dùzi', 'téng'], g: ['my', 'tummy', 'hurts'], end: '。', en: 'My tummy hurts.', e: '🤢', star: { c: '疼', py: 'téng', en: 'hurt; ache' }, no: ['云', '鸟'] },
+        { w: ['你', '要', '多', '喝', '水'], p: ['nǐ', 'yào', 'duō', 'hē', 'shuǐ'], g: ['you', 'should', 'more', 'drink', 'water'], end: '。', en: 'You should drink more water.', e: '🚰', star: { c: '多', py: 'duō', en: 'many; more' }, no: ['门', '车'] },
+        { w: ['我', '好', '多', '了'], p: ['wǒ', 'hǎo', 'duō', 'le'], g: ['I', 'better', 'much', '(now)'], end: '。', en: 'I feel much better.', e: '😊', star: { c: '好', py: 'hǎo', en: 'good; well' }, no: ['月', '雪'] }
       ] },
     { id: 'd8', title: 'Day 8: My family', zh: '家人', e: '🏠',
       pairs: [{ q: 'd8.3', a: 'd8.4', x: ['d8.2'] }],
       items: [
-        { w: ['这', '是', '我', '妈妈'], p: ['zhè', 'shì', 'wǒ', 'māma'], g: ['this', 'is', 'my', 'mom'], end: '。', en: 'This is my mom.', e: '👩', star: { c: '妈', py: 'mā', en: 'mom' }, no: ['石', '门'] },
-        { w: ['这', '是', '我', '爸爸'], p: ['zhè', 'shì', 'wǒ', 'bàba'], g: ['this', 'is', 'my', 'dad'], end: '。', en: 'This is my dad.', e: '👨', star: { c: '爸', py: 'bà', en: 'dad' }, no: ['门', '石'] },
-        { w: ['他', '是', '谁'], p: ['tā', 'shì', 'shéi'], g: ['he', 'is', 'who'], end: '？', en: 'Who is he?', e: '🤔', star: { c: '谁', py: 'shéi', en: 'who' }, no: ['月', '石'] },
-        { w: ['他', '是', '我', '哥哥'], p: ['tā', 'shì', 'wǒ', 'gēge'], g: ['he', 'is', 'my', 'big brother'], end: '。', en: "He's my big brother.", e: '👦', star: { c: '哥', py: 'gē', en: 'big brother' }, no: ['石', '门'] },
-        { w: ['我', '爱', '你'], p: ['wǒ', 'ài', 'nǐ'], g: ['I', 'love', 'you'], end: '。', en: 'I love you.', e: '❤️', star: { c: '爱', py: 'ài', en: 'love' }, no: ['车', '门'] }
+        { w: ['这', '是', '我', '妈妈'], p: ['zhè', 'shì', 'wǒ', 'māma'], g: ['this', 'is', 'my', 'mom'], end: '。', en: 'This is my mom.', e: '👩', star: { c: '妈', py: 'mā', en: 'mom' }, no: ['门', '石'] },
+        { w: ['这', '是', '我', '爸爸'], p: ['zhè', 'shì', 'wǒ', 'bàba'], g: ['this', 'is', 'my', 'dad'], end: '。', en: 'This is my dad.', e: '👨', star: { c: '爸', py: 'bà', en: 'dad' }, no: ['石', '山'] },
+        { w: ['他', '是', '谁'], p: ['tā', 'shì', 'shéi'], g: ['he', 'is', 'who'], end: '？', en: 'Who is he?', e: '🤔', star: { c: '谁', py: 'shéi', en: 'who' }, no: ['月', '雪'] },
+        { w: ['他', '是', '我', '哥哥'], p: ['tā', 'shì', 'wǒ', 'gēge'], g: ['he', 'is', 'my', 'big brother'], end: '。', en: "He's my big brother.", e: '👦', star: { c: '哥', py: 'gē', en: 'big brother' }, no: ['门', '石'] },
+        { w: ['我', '爱', '你'], p: ['wǒ', 'ài', 'nǐ'], g: ['I', 'love', 'you'], end: '。', en: 'I love you.', e: '❤️', star: { c: '爱', py: 'ài', en: 'love' }, no: ['虫', '鱼'] }
       ] },
     { id: 'd9', title: 'Day 9: Playing together', zh: '一起玩', e: '🧸',
-      pairs: [{ q: 'd9.2', a: 'd9.3', x: ['d9.1', 'd9.4'] }],
+      pairs: [{ q: 'd9.2', a: 'd9.3', x: ['d9.1', 'd9.4', 'd10.1'] }],
       items: [
-        { w: ['我们', '一起', '玩', '吧'], p: ['wǒmen', 'yìqǐ', 'wán', 'ba'], g: ['we', 'together', 'play', "(let's)"], end: '！', en: "Let's play together!", e: '🧸', star: { c: '玩', py: 'wán', en: 'play' }, no: ['山', '月'] },
-        { w: ['我', '可以', '玩', '吗'], p: ['wǒ', 'kěyǐ', 'wán', 'ma'], g: ['I', 'can', 'play', '?'], end: '？', en: 'Can I play?', e: '🙋', star: { c: '可', py: 'kě', en: 'can' }, no: ['月', '车'] },
-        { w: ['可以'], p: ['kěyǐ'], g: ['can'], t: ['可', '以'], tp: ['kě', 'yǐ'], end: '！', en: 'Yes, you can!', e: '👍', star: { c: '以', py: 'yǐ', en: 'can (in 可以)' }, no: ['月', '石'] },
-        { w: ['轮到', '你', '了'], p: ['lúndào', 'nǐ', 'le'], g: ['turn comes to', 'you', '(now)'], end: '。', en: "It's your turn.", e: '🎲', star: { c: '到', py: 'dào', en: 'arrive; to' }, no: ['月', '山'] },
-        { w: ['别', '抢'], p: ['bié', 'qiǎng'], g: ["don't", 'grab'], end: '！', en: "Don't grab!", e: '🙅', star: { c: '别', py: 'bié', en: "don't" }, no: ['月', '木'] }
+        { w: ['我们', '一起', '玩', '吧'], p: ['wǒmen', 'yìqǐ', 'wán', 'ba'], g: ['we', 'together', 'play', "(let's)"], end: '！', en: "Let's play together!", e: '🧸', star: { c: '玩', py: 'wán', en: 'play' }, no: ['月', '星'] },
+        { w: ['我', '可以', '玩', '吗'], p: ['wǒ', 'kěyǐ', 'wán', 'ma'], g: ['I', 'can', 'play', '?'], end: '？', en: 'Can I play?', e: '🙋', star: { c: '可', py: 'kě', en: 'can' }, no: ['石', '花'] },
+        { w: ['可以'], p: ['kěyǐ'], g: ['can'], t: ['可', '以'], tp: ['kě', 'yǐ'], end: '！', en: 'Yes, you can!', e: '👍', star: { c: '以', py: 'yǐ', en: 'by; with (可以 = can)' }, no: ['羊', '鸟'] },
+        { w: ['轮到', '你', '了'], p: ['lúndào', 'nǐ', 'le'], g: ['turn comes to', 'you', '(now)'], end: '。', en: "It's your turn.", e: '🎲', star: { c: '到', py: 'dào', en: 'arrive; to' }, no: ['水', '雪'] },
+        { w: ['别', '抢'], p: ['bié', 'qiǎng'], g: ["don't", 'grab'], end: '！', en: "Don't grab!", e: '🙅', star: { c: '别', py: 'bié', en: "don't" }, no: ['云', '车'] }
       ] },
     { id: 'd10', title: 'Day 10: Going out', zh: '出门', e: '🚪',
-      pairs: [{ q: 'd10.4', a: 'd10.5' }],
+      pairs: [{ q: 'd10.4', a: 'd10.5', x: ['d10.1'] }],
       items: [
-        { w: ['我们', '出去', '玩', '吧'], p: ['wǒmen', 'chūqu', 'wán', 'ba'], g: ['we', 'go out', 'play', "(let's)"], end: '！', en: "Let's go out and play!", e: '🏃', star: { c: '出', py: 'chū', en: 'out' }, no: ['月', '石'] },
-        { w: ['外面', '下雨', '了'], p: ['wàimian', 'xià yǔ', 'le'], g: ['outside', 'rain', '(now)'], end: '。', en: "It's raining outside.", e: '🌧️', star: { c: '雨', py: 'yǔ', en: 'rain' }, no: ['鸟', '门'] },
-        { w: ['带上', '雨伞'], p: ['dàishang', 'yǔsǎn'], g: ['take', 'umbrella'], end: '。', en: 'Take an umbrella.', e: '☂️', star: { c: '伞', py: 'sǎn', en: 'umbrella' }, no: ['石', '门'] },
-        { w: ['我们', '去', '哪儿'], p: ['wǒmen', 'qù', 'nǎr'], g: ['we', 'go', 'where'], end: '？', en: 'Where are we going?', e: '🗺️', star: { c: '去', py: 'qù', en: 'go' }, no: ['月', '石'] },
-        { w: ['我们', '去', '奶奶', '家'], p: ['wǒmen', 'qù', 'nǎinai', 'jiā'], g: ['we', 'go to', "grandma's", 'home'], end: '。', en: "We're going to Grandma's.", e: '🏡', star: { c: '家', py: 'jiā', en: 'home; family' }, no: ['月', '云'] }
+        { w: ['我们', '出去', '玩', '吧'], p: ['wǒmen', 'chūqu', 'wán', 'ba'], g: ['we', 'go out', 'play', "(let's)"], end: '！', en: "Let's go out and play!", e: '🏃', star: { c: '出', py: 'chū', en: 'out' }, no: ['月', '水'] },
+        { w: ['外面', '下雨', '了'], p: ['wàimian', 'xià yǔ', 'le'], g: ['outside', 'rain', '(now)'], end: '。', en: "It's raining outside.", e: '🌧️', star: { c: '雨', py: 'yǔ', en: 'rain' }, no: ['虫', '日'] },
+        { w: ['带上', '雨伞'], p: ['dàishang', 'yǔsǎn'], g: ['take', 'umbrella'], end: '。', en: 'Take an umbrella.', e: '☂️', star: { c: '伞', py: 'sǎn', en: 'umbrella' }, no: ['鱼', '车'] },
+        { w: ['我们', '去', '哪儿'], p: ['wǒmen', 'qù', 'nǎr'], g: ['we', 'go', 'where'], end: '？', en: 'Where are we going?', e: '🗺️', star: { c: '去', py: 'qù', en: 'go' }, no: ['雪', '羊'] },
+        { w: ['我们', '去', '奶奶', '家'], p: ['wǒmen', 'qù', 'nǎinai', 'jiā'], g: ['we', 'go to', "grandma's", 'home'], end: '。', en: "We're going to Grandma's.", e: '🏡', star: { c: '家', py: 'jiā', en: 'home; family' }, no: ['鸟', '大'] }
       ] }
   ]
 }, {
@@ -1162,63 +1156,175 @@ var WEEKS = [{
   review: { id: 'r3', title: 'Week 3 review', zh: '第三周复习', e: '🏆' },
   days: [
     { id: 'd11', title: 'Day 11: Saying hello', zh: '打招呼', e: '👋',
-      pairs: [{ q: 'd11.4', a: 'd11.5' }],
+      pairs: [{ q: 'd11.4', a: 'd11.5', x: ['d11.1'] }],
       items: [
-        { w: ['你好'], p: ['nǐ hǎo'], g: ['hello'], t: ['你', '好'], tp: ['nǐ', 'hǎo'], end: '！', en: 'Hello!', e: '😃', star: { c: '你', py: 'nǐ', en: 'you' }, no: ['月', '石'] },
-        { w: ['老师', '好'], p: ['lǎoshī', 'hǎo'], g: ['teacher', 'good'], end: '！', en: 'Hello, teacher!', e: '👩‍🏫', star: { c: '老', py: 'lǎo', en: 'old (老师 = teacher)' }, no: ['月', '石'] },
-        { w: ['再见'], p: ['zàijiàn'], g: ['goodbye'], t: ['再', '见'], tp: ['zài', 'jiàn'], end: '！', en: 'Goodbye!', e: '👋', star: { c: '再', py: 'zài', en: 'again' }, no: ['月', '石'] },
-        { w: ['很', '高兴', '见到', '你'], p: ['hěn', 'gāoxìng', 'jiàndào', 'nǐ'], g: ['very', 'happy', 'see', 'you'], end: '。', en: 'Nice to see you.', e: '🤝', star: { c: '高', py: 'gāo', en: 'tall; high (高兴 = happy)' }, no: ['月', '石'] },
-        { w: ['我', '也', '很', '高兴'], p: ['wǒ', 'yě', 'hěn', 'gāoxìng'], g: ['I', 'too', 'very', 'happy'], end: '。', en: "Me too! (I'm happy too.)", e: '🙌', star: { c: '也', py: 'yě', en: 'also; too' }, no: ['月', '门'] }
+        { w: ['你好'], p: ['nǐ hǎo'], g: ['hello'], t: ['你', '好'], tp: ['nǐ', 'hǎo'], end: '！', en: 'Hello!', e: '😃', star: { c: '你', py: 'nǐ', en: 'you' }, no: ['星', '木'] },
+        { w: ['老师', '好'], p: ['lǎoshī', 'hǎo'], g: ['teacher', 'good'], end: '！', en: 'Hello, teacher!', e: '👩‍🏫', star: { c: '老', py: 'lǎo', en: 'old (老师 = teacher)' }, no: ['羊', '鱼'] },
+        { w: ['再见'], p: ['zàijiàn'], g: ['goodbye'], t: ['再', '见'], tp: ['zài', 'jiàn'], end: '！', en: 'Goodbye!', e: '👋', star: { c: '再', py: 'zài', en: 'again' }, no: ['大', '水'] },
+        { w: ['很', '高兴', '见到', '你'], p: ['hěn', 'gāoxìng', 'jiàndào', 'nǐ'], g: ['very', 'happy', 'see', 'you'], end: '。', en: 'Nice to see you.', e: '🤝', star: { c: '高', py: 'gāo', en: 'tall; high (高兴 = happy)' }, no: ['雪', '门'] },
+        { w: ['我', '也', '很', '高兴'], p: ['wǒ', 'yě', 'hěn', 'gāoxìng'], g: ['I', 'too', 'very', 'happy'], end: '。', en: "Me too! (I'm happy too.)", e: '🙌', star: { c: '也', py: 'yě', en: 'also; too' }, no: ['山', '花'] }
       ] },
     { id: 'd12', title: 'Day 12: Bath time', zh: '洗澡', e: '🛁',
       pairs: [{ q: 'd12.4', a: 'd12.5' }],
       items: [
-        { w: ['该', '洗澡', '了'], p: ['gāi', 'xǐzǎo', 'le'], g: ['time to', 'take a bath', '(now)'], end: '。', en: "It's bath time.", e: '🛁', star: { c: '该', py: 'gāi', en: 'should; time to' }, no: ['月', '石'] },
-        { w: ['水', '太', '热', '了'], p: ['shuǐ', 'tài', 'rè', 'le'], g: ['water', 'too', 'hot', '(!)'], end: '！', en: 'The water is too hot!', e: '🥵', star: { c: '热', py: 'rè', en: 'hot' }, no: ['月', '石'] },
-        { w: ['我', '不', '要', '洗头'], p: ['wǒ', 'bú', 'yào', 'xǐtóu'], g: ['I', 'not', 'want to', 'wash hair'], end: '。', en: "I don't want to wash my hair.", e: '😫', star: { c: '不', py: 'bù (bú here)', en: 'not; no' }, no: ['月', '石'] },
-        { w: ['毛巾', '在', '哪儿'], p: ['máojīn', 'zài', 'nǎr'], g: ['towel', 'is', 'where'], end: '？', en: 'Where is the towel?', e: '🤷', star: { c: '毛', py: 'máo', en: 'hair; fur (毛巾 = towel)' }, no: ['月', '石'] },
-        { w: ['毛巾', '在', '这儿'], p: ['máojīn', 'zài', 'zhèr'], g: ['towel', 'is', 'here'], end: '。', en: 'The towel is here.', e: '👇', star: { c: '这', py: 'zhè', en: 'this; here' }, no: ['石', '木'] }
+        { w: ['该', '洗澡', '了'], p: ['gāi', 'xǐzǎo', 'le'], g: ['time to', 'take a bath', '(now)'], end: '。', en: "It's bath time.", e: '🛁', star: { c: '该', py: 'gāi', en: 'should; time to' }, no: ['门', '月'] },
+        { w: ['水', '太', '热', '了'], p: ['shuǐ', 'tài', 'rè', 'le'], g: ['water', 'too', 'hot', '(!)'], end: '！', en: 'The water is too hot!', e: '🥵', star: { c: '热', py: 'rè', en: 'hot' }, no: ['虫', '雪'] },
+        { w: ['我', '不', '要', '洗头'], p: ['wǒ', 'bú', 'yào', 'xǐtóu'], g: ['I', "don't", 'want to', 'wash hair'], end: '。', en: "I don't want to wash my hair.", e: '😫', star: { c: '不', py: 'bù (bú here)', en: 'not; no' }, no: ['花', '星'] },
+        { w: ['毛巾', '在', '哪儿'], p: ['máojīn', 'zài', 'nǎr'], g: ['towel', 'is', 'where'], end: '？', en: 'Where is the towel?', e: '🤷', star: { c: '毛', py: 'máo', en: 'hair; fur (毛巾 = towel)' }, no: ['车', '水'] },
+        { w: ['毛巾', '在', '这儿'], p: ['máojīn', 'zài', 'zhèr'], g: ['towel', 'is', 'here'], end: '。', en: "Here's the towel.", e: '👇', star: { c: '这', py: 'zhè', en: 'this; here' }, no: ['日', '木'] }
       ] },
     { id: 'd13', title: 'Day 13: Food I like', zh: '喜欢吃', e: '🍎',
       pairs: [{ q: 'd13.3', a: 'd13.4', x: ['d13.1'] }],
       items: [
-        { w: ['我', '喜欢', '吃', '苹果'], p: ['wǒ', 'xǐhuan', 'chī', 'píngguǒ'], g: ['I', 'like', 'eat', 'apples'], end: '。', en: 'I like apples.', e: '🍎', star: { c: '果', py: 'guǒ', en: 'fruit' }, no: ['月', '石'] },
-        { w: ['我', '不', '喜欢', '吃', '青菜'], p: ['wǒ', 'bù', 'xǐhuan', 'chī', 'qīngcài'], g: ['I', 'not', 'like', 'eat', 'greens'], end: '。', en: "I don't like greens.", e: '🥦', star: { c: '菜', py: 'cài', en: 'vegetable; dish' }, no: ['月', '门'] },
-        { w: ['你', '喜欢', '吃', '什么'], p: ['nǐ', 'xǐhuan', 'chī', 'shénme'], g: ['you', 'like', 'eat', 'what'], end: '？', en: 'What do you like to eat?', e: '🍽️', star: { c: '喜', py: 'xǐ', en: 'happy; like' }, no: ['月', '石'] },
-        { w: ['我', '喜欢', '吃', '鱼'], p: ['wǒ', 'xǐhuan', 'chī', 'yú'], g: ['I', 'like', 'eat', 'fish'], end: '。', en: 'I like fish.', e: '🐟', star: { c: '鱼', py: 'yú', en: 'fish' }, no: ['石', '门'] },
-        { w: ['真', '好吃'], p: ['zhēn', 'hǎochī'], g: ['really', 'tasty'], end: '！', en: 'So yummy!', e: '😋', star: { c: '真', py: 'zhēn', en: 'really; true' }, no: ['月', '石'] }
+        { w: ['我', '喜欢', '吃', '苹果'], p: ['wǒ', 'xǐhuan', 'chī', 'píngguǒ'], g: ['I', 'like to', 'eat', 'apples'], end: '。', en: 'I like apples.', e: '🍎', star: { c: '果', py: 'guǒ', en: 'fruit' }, no: ['雪', '水'] },
+        { w: ['我', '不', '喜欢', '吃', '青菜'], p: ['wǒ', 'bù', 'xǐhuan', 'chī', 'qīngcài'], g: ['I', "don't", 'like to', 'eat', 'greens'], end: '。', en: "I don't like greens.", e: '🥦', star: { c: '菜', py: 'cài', en: 'vegetable; dish' }, no: ['日', '大'] },
+        { w: ['你', '喜欢', '吃', '什么'], p: ['nǐ', 'xǐhuan', 'chī', 'shénme'], g: ['you', 'like to', 'eat', 'what'], end: '？', en: 'What do you like to eat?', e: '🍽️', star: { c: '喜', py: 'xǐ', en: 'happy; like' }, no: ['羊', '月'] },
+        { w: ['我', '喜欢', '吃', '鱼'], p: ['wǒ', 'xǐhuan', 'chī', 'yú'], g: ['I', 'like to', 'eat', 'fish'], end: '。', en: 'I like fish.', e: '🐟', star: { c: '鱼', py: 'yú', en: 'fish' }, no: ['山', '星'] },
+        { w: ['真', '好吃'], p: ['zhēn', 'hǎochī'], g: ['really', 'tasty'], end: '！', en: 'So yummy!', e: '😋', star: { c: '真', py: 'zhēn', en: 'really; true' }, no: ['车', '木'] }
       ] },
     { id: 'd14', title: 'Day 14: Helping out', zh: '帮忙', e: '🤝',
       pairs: [{ q: 'd14.1', a: 'd14.2' }],
       items: [
-        { w: ['可以', '帮', '我', '吗'], p: ['kěyǐ', 'bāng', 'wǒ', 'ma'], g: ['can', 'help', 'me', '?'], end: '？', en: 'Can you help me?', e: '🤲', star: { c: '帮', py: 'bāng', en: 'help' }, no: ['月', '石'] },
-        { w: ['没', '问题'], p: ['méi', 'wèntí'], g: ['no', 'problem'], end: '！', en: 'No problem!', e: '👌', star: { c: '问', py: 'wèn', en: 'ask (问题 = problem)' }, no: ['月', '石'] },
-        { w: ['我', '自己', '来'], p: ['wǒ', 'zìjǐ', 'lái'], g: ['I', 'myself', 'do it'], end: '。', en: "I'll do it myself.", e: '💪', star: { c: '来', py: 'lái', en: 'come; do (我来 = let me)' }, no: ['月', '石'] },
-        { w: ['我', '做好', '了'], p: ['wǒ', 'zuò hǎo', 'le'], g: ['I', 'finish', '(done)'], end: '！', en: "I'm done!", e: '🏁', star: { c: '做', py: 'zuò', en: 'do; make' }, no: ['月', '鸟'] },
-        { w: ['你', '真', '棒'], p: ['nǐ', 'zhēn', 'bàng'], g: ['you', 'really', 'great'], end: '！', en: "You're great! (Well done!)", e: '🌟', star: { c: '棒', py: 'bàng', en: 'great; stick' }, no: ['月', '石'] }
+        { w: ['可以', '帮', '我', '吗'], p: ['kěyǐ', 'bāng', 'wǒ', 'ma'], g: ['can', 'help', 'me', '?'], end: '？', en: 'Can you help me?', e: '🤲', star: { c: '帮', py: 'bāng', en: 'help' }, no: ['山', '雪'] },
+        { w: ['没', '问题'], p: ['méi', 'wèntí'], g: ['no', 'problem'], end: '！', en: 'No problem!', e: '👌', star: { c: '问', py: 'wèn', en: 'ask (问题 = problem)' }, no: ['羊', '星'] },
+        { w: ['我', '自己', '来'], p: ['wǒ', 'zìjǐ', 'lái'], g: ['I', 'myself', 'do it'], end: '。', en: "I'll do it myself.", e: '💪', star: { c: '来', py: 'lái', en: 'come; do (我来 = let me)' }, no: ['虫', '木'] },
+        { w: ['我', '做好', '了'], p: ['wǒ', 'zuò hǎo', 'le'], g: ['I', 'finish', '(done)'], end: '！', en: "I'm done!", e: '🏁', star: { c: '做', py: 'zuò', en: 'do; make' }, no: ['水', '石'] },
+        { w: ['你', '真', '棒'], p: ['nǐ', 'zhēn', 'bàng'], g: ['you', 'really', 'great'], end: '！', en: "You're great! (Well done!)", e: '🌟', star: { c: '棒', py: 'bàng', en: 'great; stick' }, no: ['云', '鱼'] }
       ] },
     { id: 'd15', title: 'Day 15: Cold outside', zh: '穿暖和', e: '🧥',
       pairs: [{ q: 'd15.1', a: 'd15.2', x: ['d15.3'] }],
       items: [
-        { w: ['外面', '冷', '吗'], p: ['wàimian', 'lěng', 'ma'], g: ['outside', 'cold', '?'], end: '？', en: 'Is it cold outside?', e: '🌬️', star: { c: '冷', py: 'lěng', en: 'cold' }, no: ['月', '石'] },
+        { w: ['外面', '冷', '吗'], p: ['wàimian', 'lěng', 'ma'], g: ['outside', 'cold', '?'], end: '？', en: 'Is it cold outside?', e: '🌬️', star: { c: '冷', py: 'lěng', en: 'cold' }, no: ['日', '水'] },
         { w: ['外面', '很', '冷'], p: ['wàimian', 'hěn', 'lěng'], g: ['outside', 'very', 'cold'], end: '。', en: "It's very cold outside.", e: '🥶', star: { c: '外', py: 'wài', en: 'outside' }, no: ['车', '鸟'] },
-        { w: ['穿上', '外套'], p: ['chuānshang', 'wàitào'], g: ['put on', 'coat'], end: '。', en: 'Put on your coat.', e: '🧥', star: { c: '穿', py: 'chuān', en: 'wear; put on' }, no: ['石', '鱼'] },
-        { w: ['我们', '走', '吧'], p: ['wǒmen', 'zǒu', 'ba'], g: ['we', 'go', "(let's)"], end: '！', en: "Let's go!", e: '🚶', star: { c: '走', py: 'zǒu', en: 'walk; go' }, no: ['月', '石'] },
-        { w: ['等等', '我'], p: ['děngdeng', 'wǒ'], g: ['wait for', 'me'], end: '！', en: 'Wait for me!', e: '✋', star: { c: '等', py: 'děng', en: 'wait' }, no: ['石', '门'] }
+        { w: ['穿上', '外套'], p: ['chuānshang', 'wàitào'], g: ['put on', 'coat'], end: '。', en: 'Put on your coat.', e: '🧥', star: { c: '穿', py: 'chuān', en: 'wear; put on' }, no: ['羊', '大'] },
+        { w: ['我们', '走', '吧'], p: ['wǒmen', 'zǒu', 'ba'], g: ['we', 'go', "(let's)"], end: '！', en: "Let's go!", e: '🚶', star: { c: '走', py: 'zǒu', en: 'walk; go' }, no: ['虫', '鱼'] },
+        { w: ['等等', '我'], p: ['děngdeng', 'wǒ'], g: ['wait for', 'me'], end: '！', en: 'Wait for me!', e: '✋', star: { c: '等', py: 'děng', en: 'wait' }, no: ['门', '石'] }
       ] }
   ]
+}, {
+  n: 4, title: 'Week 4: at home', zh: '第四周', subzh: '在家里',
+  review: { id: 'r4', title: 'Week 4 review', zh: '第四周复习', e: '🏆' },
+  days: [
+    { id: 'd16', title: 'Day 16: Snack time', zh: '吃点心', e: '🍪',
+      pairs: [{ q: 'd16.1', a: 'd16.2', x: ['d16.4'] }],
+      items: [
+        { w: ['你', '要', '吃', '点心', '吗'], p: ['nǐ', 'yào', 'chī', 'diǎnxin', 'ma'], g: ['you', 'want to', 'eat', 'snack', '?'], end: '？', en: 'Do you want a snack?', e: '🍪', star: { c: '点', py: 'diǎn', en: 'dot; a little (点心 = snack)' }, no: ['大', '山'] },
+        { w: ['我', '要', '两块'], p: ['wǒ', 'yào', 'liǎng kuài'], g: ['I', 'want', 'two pieces'], end: '！', en: 'I want two!', e: '✌️', star: { c: '两', py: 'liǎng', en: 'two (of something)' }, no: ['花', '虫'] },
+        { w: ['只', '能', '吃', '一块'], p: ['zhǐ', 'néng', 'chī', 'yí kuài'], g: ['only', 'can', 'eat', 'one piece'], end: '。', en: 'You can only have one.', e: '1️⃣', star: { c: '能', py: 'néng', en: 'can; be able to' }, no: ['星', '车'] },
+        { w: ['我', '想', '喝', '牛奶'], p: ['wǒ', 'xiǎng', 'hē', 'niúnǎi'], g: ['I', 'would like to', 'drink', 'milk'], end: '。', en: "I'd like some milk.", e: '🥛', star: { c: '牛', py: 'niú', en: 'cow (牛奶 = milk)' }, no: ['鸟', '月'] },
+        { w: ['还', '有', '吗'], p: ['hái', 'yǒu', 'ma'], g: ['still', 'there is', '?'], end: '？', en: 'Is there any more?', e: '🍽️', star: { c: '有', py: 'yǒu', en: 'have; there is' }, no: ['云', '木'] }
+      ] },
+    { id: 'd17', title: 'Day 17: Tidy up', zh: '收拾玩具', e: '🧺',
+      pairs: [{ q: 'd17.4', a: 'd17.5' }],
+      items: [
+        { w: ['太', '乱', '了'], p: ['tài', 'luàn', 'le'], g: ['too', 'messy', '(!)'], end: '！', en: "It's too messy!", e: '🌪️', star: { c: '乱', py: 'luàn', en: 'messy' }, no: ['鱼', '月'] },
+        { w: ['该', '收拾', '玩具', '了'], p: ['gāi', 'shōushi', 'wánjù', 'le'], g: ['time to', 'tidy up', 'toys', '(now)'], end: '。', en: 'Time to tidy up the toys.', e: '🧸', star: { c: '收', py: 'shōu', en: 'put away (收拾 = tidy up)' }, no: ['大', '花'] },
+        { w: ['一起', '收拾', '吧'], p: ['yìqǐ', 'shōushi', 'ba'], g: ['together', 'tidy up', "(let's)"], end: '。', en: "Let's tidy up together.", e: '🤝', star: { c: '起', py: 'qǐ', en: 'rise; up (一起 = together)' }, no: ['虫', '鸟'] },
+        { w: ['这个', '放', '哪儿'], p: ['zhège', 'fàng', 'nǎr'], g: ['this', 'put', 'where'], end: '？', en: 'Where does this go?', e: '🤷', star: { c: '放', py: 'fàng', en: 'put' }, no: ['石', '星'] },
+        { w: ['放进', '盒子', '里'], p: ['fàng jìn', 'hézi', 'li'], g: ['put into', 'box', 'inside'], end: '。', en: 'Put it in the box.', e: '📦', star: { c: '盒', py: 'hé', en: 'box (盒子 = box)' }, no: ['大', '羊'] }
+      ] },
+    { id: 'd18', title: 'Day 18: Grandma and Grandpa', zh: '爷爷奶奶', e: '👵',
+      pairs: [{ q: 'd18.2', a: 'd18.3' }],
+      items: [
+        { w: ['快', '进来'], p: ['kuài', 'jìnlai'], g: ['quick', 'come in'], end: '！', en: 'Come on in!', e: '🚪', star: { c: '进', py: 'jìn', en: 'go in; come in' }, no: ['云', '木'] },
+        { w: ['你', '想', '我', '吗'], p: ['nǐ', 'xiǎng', 'wǒ', 'ma'], g: ['you', 'miss', 'me', '?'], end: '？', en: 'Did you miss me?', e: '💭', star: { c: '吗', py: 'ma', en: 'question word (makes a yes-or-no question)' }, no: ['水', '山'] },
+        { w: ['我', '好', '想', '你'], p: ['wǒ', 'hǎo', 'xiǎng', 'nǐ'], g: ['I', 'so', 'miss', 'you'], end: '！', en: 'I missed you so much!', e: '🤗', star: { c: '想', py: 'xiǎng', en: 'miss; want to' }, no: ['门', '车'] },
+        { w: ['你', '又', '长高', '了'], p: ['nǐ', 'yòu', 'zhǎng gāo', 'le'], g: ['you', 'again', 'grow taller', '(now)'], end: '！', en: "You've grown taller again!", e: '📏', star: { c: '又', py: 'yòu', en: 'again' }, no: ['石', '月'] },
+        { w: ['请', '喝', '茶'], p: ['qǐng', 'hē', 'chá'], g: ['please', 'drink', 'tea'], end: '。', en: 'Please have some tea.', e: '🍵', star: { c: '茶', py: 'chá', en: 'tea' }, no: ['鸟', '星'] }
+      ] },
+    { id: 'd19', title: 'Day 19: Sharing', zh: '分享', e: '🤲',
+      pairs: [{ q: 'd19.1', a: 'd19.2', x: ['d19.3', 'd19.4'] }],
+      items: [
+        { w: ['我', '可以', '吃', '一口', '吗'], p: ['wǒ', 'kěyǐ', 'chī', 'yì kǒu', 'ma'], g: ['I', 'can', 'eat', 'a bite', '?'], end: '？', en: 'Can I have a bite?', e: '😋', star: { c: '口', py: 'kǒu', en: 'mouth (一口 = a bite)' }, no: ['石', '山'] },
+        { w: ['分', '你', '一半'], p: ['fēn', 'nǐ', 'yíbàn'], g: ['share with', 'you', 'half'], end: '。', en: "I'll share half with you.", e: '🍰', star: { c: '半', py: 'bàn', en: 'half' }, no: ['木', '云'] },
+        { w: ['给', '你'], p: ['gěi', 'nǐ'], g: ['give', 'you'], end: '！', en: 'Here you are!', e: '🎁', star: { c: '给', py: 'gěi', en: 'give' }, no: ['水', '月'] },
+        { w: ['一人', '一个'], p: ['yì rén', 'yí gè'], g: ['each person', 'one'], end: '。', en: 'One each.', e: '👫', star: { c: '人', py: 'rén', en: 'person' }, no: ['虫', '石'] },
+        { w: ['你', '先', '玩'], p: ['nǐ', 'xiān', 'wán'], g: ['you', 'first', 'play'], end: '。', en: 'You go first.', e: '🥇', star: { c: '先', py: 'xiān', en: 'first' }, no: ['星', '雪'] }
+      ] },
+    { id: 'd20', title: 'Day 20: Story time', zh: '讲故事', e: '📚',
+      pairs: [{ q: 'd20.2', a: 'd20.3', x: ['d19.3'] }],
+      items: [
+        { w: ['我', '想', '听', '故事'], p: ['wǒ', 'xiǎng', 'tīng', 'gùshi'], g: ['I', 'want to', 'listen to', 'a story'], end: '。', en: 'I want to hear a story.', e: '👂', star: { c: '听', py: 'tīng', en: 'listen; hear' }, no: ['车', '虫'] },
+        { w: ['我们', '读', '哪本'], p: ['wǒmen', 'dú', 'nǎ běn'], g: ['we', 'read', 'which book'], end: '？', en: 'Which book shall we read?', e: '📚', star: { c: '读', py: 'dú', en: 'read' }, no: ['羊', '大'] },
+        { w: ['这本', '书'], p: ['zhè běn', 'shū'], g: ['this', 'book'], end: '！', en: 'This book!', e: '👇', star: { c: '本', py: 'běn', en: 'for counting books (这本书 = this book)' }, no: ['星', '云'] },
+        { w: ['后来', '呢'], p: ['hòulái', 'ne'], g: ['after that', '(what about?)'], end: '？', en: 'And then what happened?', e: '❓', star: { c: '后', py: 'hòu', en: 'after; behind (后来 = after that)' }, no: ['门', '木'] },
+        { w: ['再', '讲', '一个'], p: ['zài', 'jiǎng', 'yí gè'], g: ['again', 'tell', 'one'], end: '！', en: 'Tell me another one!', e: '🔁', star: { c: '讲', py: 'jiǎng', en: 'tell; speak' }, no: ['石', '鱼'] }
+      ] }
+  ]
+}, {
+  n: 5, title: 'Week 5: out and about', zh: '第五周', subzh: '出去玩',
+  review: { id: 'r5', title: 'Week 5 review', zh: '第五周复习', e: '🏆' },
+  days: [
+    { id: 'd21', title: 'Day 21: In the car', zh: '坐车', e: '🚗',
+      pairs: [{ q: 'd21.2', a: 'd21.3' }],
+      items: [
+        { w: ['系好', '安全带'], p: ['jì hǎo', 'ānquándài'], g: ['fasten', 'seat belt'], end: '。', en: 'Fasten your seat belt.', e: '💺', star: { c: '带', py: 'dài', en: 'belt; bring (安全带 = seat belt)' }, no: ['花', '虫'] },
+        { w: ['什么', '时候', '到'], p: ['shénme', 'shíhou', 'dào'], g: ['what', 'time', 'arrive'], end: '？', en: 'When will we get there?', e: '⏱️', star: { c: '时', py: 'shí', en: 'time (什么时候 = when)' }, no: ['日', '大'] },
+        { w: ['快', '到', '了'], p: ['kuài', 'dào', 'le'], g: ['soon', 'arrive', '(now)'], end: '。', en: "We're almost there.", e: '📍', star: { c: '快', py: 'kuài', en: 'fast; soon' }, no: ['星', '木'] },
+        { w: ['听', '歌', '吧'], p: ['tīng', 'gē', 'ba'], g: ['listen to', 'songs', "(let's)"], end: '！', en: "Let's listen to some songs!", e: '🎵', star: { c: '歌', py: 'gē', en: 'song' }, no: ['日', '门'] },
+        { w: ['可以', '开', '窗', '吗'], p: ['kěyǐ', 'kāi', 'chuāng', 'ma'], g: ['can', 'open', 'window', '?'], end: '？', en: 'Can I open the window?', e: '🌬️', star: { c: '开', py: 'kāi', en: 'open' }, no: ['鸟', '山'] }
+      ] },
+    { id: 'd22', title: 'Day 22: At the park', zh: '在公园', e: '🌳',
+      pairs: [{ q: 'd22.3', a: 'd22.4', x: ['d22.5', 'd25.5', 'd22.1'] }],
+      items: [
+        { w: ['你', '看', '我'], p: ['nǐ', 'kàn', 'wǒ'], g: ['you', 'look at', 'me'], end: '！', en: 'Look at me!', e: '🤸', star: { c: '看', py: 'kàn', en: 'look; see' }, no: ['星', '鱼'] },
+        { w: ['小心'], p: ['xiǎoxīn'], g: ['careful'], t: ['小', '心'], tp: ['xiǎo', 'xīn'], end: '！', en: 'Careful!', e: '⚠️', star: { c: '小', py: 'xiǎo', en: 'small (小心 = careful)' }, no: ['虫', '羊'] },
+        { w: ['我', '不', '敢'], p: ['wǒ', 'bù', 'gǎn'], g: ['I', "don't", 'dare'], end: '！', en: "I'm too scared!", e: '😰', star: { c: '敢', py: 'gǎn', en: 'dare' }, no: ['车', '云'] },
+        { w: ['别', '怕'], p: ['bié', 'pà'], g: ["don't", 'be scared'], end: '。', en: "Don't be scared.", e: '🤗', star: { c: '怕', py: 'pà', en: 'be afraid' }, no: ['雪', '石'] },
+        { w: ['加油'], p: ['jiāyóu'], g: ['go for it'], t: ['加', '油'], tp: ['jiā', 'yóu'], end: '！', en: 'You can do it!', e: '💪', star: { c: '加', py: 'jiā', en: 'add (加油 = go for it)' }, no: ['鸟', '山'] }
+      ] },
+    { id: 'd23', title: 'Day 23: A hot day', zh: '好热', e: '☀️',
+      pairs: [{ q: 'd23.3', a: 'd23.4' }],
+      items: [
+        { w: ['今天', '好', '热'], p: ['jīntiān', 'hǎo', 'rè'], g: ['today', 'so', 'hot'], end: '！', en: "It's so hot today!", e: '🥵', star: { c: '天', py: 'tiān', en: 'day; sky (今天 = today)' }, no: ['雪', '门'] },
+        { w: ['我', '渴', '了'], p: ['wǒ', 'kě', 'le'], g: ['I', 'thirsty', '(now)'], end: '。', en: "I'm thirsty.", e: '🥤', star: { c: '渴', py: 'kě', en: 'thirsty' }, no: ['星', '山'] },
+        { w: ['西瓜', '甜', '吗'], p: ['xīguā', 'tián', 'ma'], g: ['watermelon', 'sweet', '?'], end: '？', en: 'Is the watermelon sweet?', e: '🍉', star: { c: '瓜', py: 'guā', en: 'melon (西瓜 = watermelon)' }, no: ['鸟', '云'] },
+        { w: ['很', '甜'], p: ['hěn', 'tián'], g: ['very', 'sweet'], end: '！', en: "It's very sweet!", e: '😋', star: { c: '甜', py: 'tián', en: 'sweet' }, no: ['车', '鱼'] },
+        { w: ['冰淇淋', '化', '了'], p: ['bīngqílín', 'huà', 'le'], g: ['ice cream', 'melt', '(now)'], end: '！', en: 'The ice cream is melting!', e: '🍦', star: { c: '冰', py: 'bīng', en: 'ice (冰淇淋 = ice cream)' }, no: ['大', '花'] }
+      ] },
+    { id: 'd24', title: 'Day 24: Animals', zh: '小动物', e: '🐾',
+      pairs: [{ q: 'd24.1', a: 'd24.2' }, { q: 'd24.3', a: 'd24.4', x: ['d22.2', 'd22.4', 'd22.5', 'd24.5'] }],
+      items: [
+        { w: ['那', '是', '什么'], p: ['nà', 'shì', 'shénme'], g: ['that', 'is', 'what'], end: '？', en: "What's that?", e: '🔍', star: { c: '是', py: 'shì', en: 'is; be' }, no: ['云', '水'] },
+        { w: ['是', '一只', '猫'], p: ['shì', 'yì zhī', 'māo'], g: ['is', 'a', 'cat'], end: '。', en: "It's a cat.", e: '🐱', star: { c: '猫', py: 'māo', en: 'cat' }, no: ['木', '日'] },
+        { w: ['我', '可以', '摸', '它', '吗'], p: ['wǒ', 'kěyǐ', 'mō', 'tā', 'ma'], g: ['I', 'can', 'pet', 'it', '?'], end: '？', en: 'Can I pet it?', e: '🖐️', star: { c: '摸', py: 'mō', en: 'touch; pet' }, no: ['雪', '鱼'] },
+        { w: ['轻', '一点'], p: ['qīng', 'yìdiǎn'], g: ['gentle', 'a bit'], end: '！', en: 'Gently!', e: '💕', star: { c: '轻', py: 'qīng', en: 'light; gentle' }, no: ['门', '车'] },
+        { w: ['小鸟', '飞走', '了'], p: ['xiǎoniǎo', 'fēi zǒu', 'le'], g: ['little bird', 'fly away', '(done)'], end: '。', en: 'The little bird flew away.', e: '🐦', star: { c: '飞', py: 'fēi', en: 'fly' }, no: ['大', '月'] }
+      ] },
+    { id: 'd25', title: 'Day 25: Going home', zh: '回家', e: '🌇',
+      pairs: [{ q: 'd25.1', a: 'd25.2', x: ['d25.3', 'd25.4', 'd25.5'] }],
+      items: [
+        { w: ['回家', '了'], p: ['huíjiā', 'le'], g: ['go home', '(now)'], end: '！', en: 'Time to go home!', e: '🏡', star: { c: '回', py: 'huí', en: 'go back (回家 = go home)' }, no: ['花', '羊'] },
+        { w: ['我', '还', '想', '玩'], p: ['wǒ', 'hái', 'xiǎng', 'wán'], g: ['I', 'still', 'want to', 'play'], end: '！', en: 'I still want to play!', e: '🎠', star: { c: '还', py: 'hái', en: 'still; more' }, no: ['雪', '水'] },
+        { w: ['天', '黑', '了'], p: ['tiān', 'hēi', 'le'], g: ['sky', 'dark', '(now)'], end: '。', en: "It's dark now.", e: '🌆', star: { c: '黑', py: 'hēi', en: 'black; dark' }, no: ['云', '虫'] },
+        { w: ['抱', '我'], p: ['bào', 'wǒ'], g: ['carry', 'me'], end: '！', en: 'Carry me!', e: '🙌', star: { c: '抱', py: 'bào', en: 'hold in your arms; hug' }, no: ['木', '山'] },
+        { w: ['拉着', '我的', '手'], p: ['lāzhe', 'wǒ de', 'shǒu'], g: ['hold', 'my', 'hand'], end: '。', en: 'Hold my hand.', e: '🤝', star: { c: '拉', py: 'lā', en: 'pull; hold (a hand)' }, no: ['星', '鸟'] }
+      ] }
+  ]
+
 }];
 /* a character's pinyin, English and picture, shown in "Fill in" once it is answered (the owner, 2026-11-30): every wrong choice (no) needs one here;
    a star character uses its own py and en from the sentence and takes only its picture from here (abstract words have none) */
 var CHARS = {
+  '花': ['huā', 'flower', '🌸'], '羊': ['yáng', 'sheep', '🐑'], '星': ['xīng', 'star', '⭐'], '虫': ['chóng', 'bug', '🐛'], '雪': ['xuě', 'snow', '❄️'],   // wrong characters added 2026-12-02 so 月 and 石 are not in most questions
   '大': ['dà', 'big', '🐘'], '月': ['yuè', 'moon', '🌕'], '石': ['shí', 'stone', '🪨'], '鱼': ['yú', 'fish', '🐟'], '车': ['chē', 'car', '🚗'], '门': ['mén', 'door', '🚪'],
   '鸟': ['niǎo', 'bird', '🐦'], '山': ['shān', 'mountain', '⛰️'], '水': ['shuǐ', 'water', '💧'], '日': ['rì', 'sun; day', '☀️'], '木': ['mù', 'wood; tree', '🌳'], '云': ['yún', 'cloud', '☁️'],
   '好': [, , '👍'], '我': [, , '🙋'], '你': [, , '👉'], '洗': [, , '🧼'], '衣': [, , '👕'], '书': [, , '📖'], '在': [, , '📍'], '饿': [, , '🤤'], '饭': [, , '🍚'],
   '上': [, , '⬆️'], '手': [, , '✋'], '头': [, , '👤'], '疼': [, , '😖'], '多': [, , '➕'], '妈': [, , '👩'], '爸': [, , '👨'], '哥': [, , '👦'], '爱': [, , '❤️'],
-  '玩': [, , '🧸'], '别': [, , '🙅'], '出': [, , '🚪'], '雨': [, , '🌧️'], '伞': [, , '☂️'], '去': [, , '➡️'], '家': [, , '🏠'],
+  '玩': [, , '🧸'], '别': [, , '🙅'], '出': [, , '📤'], '雨': [, , '🌧️'], '伞': [, , '☂️'], '去': [, , '➡️'], '家': [, , '🏠'],
   '老': [, , '👴'], '再': [, , '🔁'], '高': [, , '🦒'], '热': [, , '🔥'], '毛': [, , '🧶'], '果': [, , '🍎'], '菜': [, , '🥬'], '喜': [, , '😄'], '帮': [, , '🤝'],
   '问': [, , '❓'], '做': [, , '🛠️'], '棒': [, , '👍'], '冷': [, , '🥶'], '穿': [, , '🧦'], '走': [, , '🚶'], '等': [, , '⏳'],
-  '吃': [, , '😋'], '面': [, , '🍜'], '饱': [, , '😌'], '谢': [, , '🙏'], '不': [, , '🚫'], '对': [, , '✅'], '累': [, , '😩'], '睡': [, , '😴'], '灯': [, , '💡'], '见': [, , '👀']
+  '点': [, , '🔵'], '两': [, , '✌️'], '能': [, , '💪'], '牛': [, , '🐄'], '有': [, , '🤲'],
+  '乱': [, , '🌪️'], '收': [, , '🧺'], '起': [, , '🌅'], '盒': [, , '📦'],
+  '想': [, , '💭'], '茶': [, , '🍵'],
+  '口': [, , '👄'], '半': [, , '➗'], '给': [, , '🎁'], '人': [, , '🧑'], '先': [, , '🥇'],
+  '听': [, , '👂'], '讲': [, , '🗣️'],
+  '带': [, , '🎀'], '时': [, , '🕒'], '快': [, , '⚡'], '歌': [, , '🎵'], '开': [, , '🔓'],
+  '看': [, , '👀'], '小': [, , '🐜'], '敢': [, , '🦁'], '怕': [, , '😨'], '加': [, , '⛽'],
+  '天': [, , '📅'], '渴': [, , '🥤'], '瓜': [, , '🍉'], '甜': [, , '🍬'], '冰': [, , '🧊'],
+  '猫': [, , '🐱'], '轻': [, , '🎈'], '飞': [, , '✈️'],
+  '回': [, , '↩️'], '黑': [, , '🌃'], '抱': [, , '🤗'], '拉': [, , '🧑‍🤝‍🧑'],
+  '吃': [, , '😋'], '面': [, , '🍜'], '饱': [, , '😌'], '谢': [, , '🙏'], '不': [, , '🚫'], '对': [, , '✅'], '累': [, , '😩'], '睡': [, , '😴'], '灯': [, , '💡'], '见': [, , '👋']
 };
 </script>
 <script>
@@ -1486,12 +1592,13 @@ function worth(round) { return LADDER[round - 1] || 0; }
 function fmt(x) { return String(Math.round(x * 100) / 100); }
 function total() { var t = 0; Object.keys(save.days).forEach(function (k) { t += save.days[k].pts; }); return t; }
 function showTotal() { document.getElementById('stamps').textContent = '💰 ' + fmt(total()) + UNIT; }
+function liveTotal(D, st) { document.getElementById('stamps').textContent = '💰 ' + fmt(total() - (save.days[D.id] ? save.days[D.id].pts : 0) + st.pts) + UNIT; }   // during a day: its saved score is replaced by the one being earned
+function sumParts(sp) { var p = 0, o = 0; Object.keys(sp).forEach(function (k) { p += sp[k].pts; o += sp[k].of; }); return { pts: Math.round(p * 100) / 100, of: o }; }   // the cents and questions of a day's finished parts
 showTotal();
 /* pinyin on or off (the owner, 2026-11-22): one switch in the header hides every pinyin line of the game (over the sentences, on the tiles, by the star
    character); the readings box of a grey character is a dictionary and keeps its pinyin. The choice is saved with the progress. */
-function setPinyin(on, keep) { save.nopy = !on; if (!keep) store(); document.body.classList.toggle('nopy', !on); var b = document.getElementById('pybtn'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = 'Pinyin <span class="han nopoly">拼音</span>: ' + (on ? 'on' : 'off'); } }
-document.body.classList.toggle('nopy', !!save.nopy);
-(function () { var b = document.getElementById('pybtn'); if (b) { b.onclick = function () { setPinyin(!!save.nopy); }; setPinyin(!save.nopy, true); } })();   // at load nothing is written: the account script must not see a change that is not one
+function setPinyin(on, keep) { save.nopy = !on; if (!keep) store(); document.body.classList.toggle('nopy', !on); if (!keep) refit(); var b = document.getElementById('pybtn'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = 'Pinyin <span class="han nopoly">拼音</span>: ' + (on ? 'on' : 'off'); } }
+(function () { var b = document.getElementById('pybtn'); if (b) b.onclick = function () { setPinyin(!!save.nopy); }; setPinyin(!save.nopy, true); })();   // at load nothing is written: the account script must not see a change that is not one
 function cutSound() { sayTok++; if (voiceDone) voiceDone(); stopSound(); if (pendBtn) pendBtn.classList.remove('waiting'); pending = pendBtn = null; }   // stops what is said now, and what waits to be said
 function sayThen(a, b, alive) {   // say a, and when it is over b (the Chinese after the English, 2026-11-30), unless the child moved on or tapped something else
   if (RECORDING || (alive && !alive())) return;
@@ -1499,7 +1606,7 @@ function sayThen(a, b, alive) {   // say a, and when it is over b (the Chinese a
   if (!b) return;
   var my = sayTok, w = voiceDone && voiceWait;
   if (!w) return say(b);
-  if (w) w.then(function () { if (my === sayTok && (!alive || alive())) say(b); });
+  w.then(function () { if (my === sayTok && (!alive || alive())) say(b); });
 }
 function enLine(it, cls) {   // the English of a sentence: tap it to hear it again (the English is read out too: the owner, 2026-11-22)
   var e = txt('div', cls, cls.indexOf('small') >= 0 ? '“' + it.en + '”' : it.en); e.onclick = function () { unlockSound(); say(it.en); }; e.style.cursor = 'pointer'; e.setAttribute('role', 'button'); e.setAttribute('tabindex', '0'); e.setAttribute('aria-label', 'Hear it again: ' + it.en); return e;
@@ -1588,7 +1695,7 @@ function gloss(s, it) {   // s = a sentence made by ruby(it)
   var m = s.querySelector('.wend'); if (m) { var t = m.textContent; m.textContent = ''; m.classList.add('wendg'); m.appendChild(txt('span', 'wg', ' ')); m.appendChild(txt('span', 'wp', ' ')); m.appendChild(txt('span', 'wem', t)); }   // the mark stays level with the characters (an empty English and pinyin line over it, like a word)
   return s;
 }
-function speakBtn(t, big, en) { var b = E('button', 'speak' + (big ? ' bigspeak' : ''), '🔊'); b.type = 'button'; b.setAttribute('aria-label', 'Listen'); b.onclick = function () { unlockSound(); if (en) sayThen(en, t, function () { return b.isConnected; }); else say(t); }; return b; }   // a tap is always a valid moment to wake the sound (iPad)
+function speakBtn(t, en) { var b = E('button', 'speak', '🔊'); b.type = 'button'; b.setAttribute('aria-label', 'Listen'); b.onclick = function () { unlockSound(); if (en) sayThen(en, t, function () { return b.isConnected; }); else say(t); }; return b; }   // a tap is always a valid moment to wake the sound (iPad)
 function pick2(from, exclude) {   // two other sentences, never the one asked about, its partner in a question and answer, or one with the same picture
   var out = [], ban = {}; exclude.forEach(function (x) { ban[x.id] = 1; if (x.e) ban['e' + x.e] = 1; });
   shuffle(from).forEach(function (x) { if (out.length < 2 && !ban[x.id] && !ban['e' + x.e]) out.push(x); });
@@ -1610,12 +1717,12 @@ function answerFx(btn, ok, correctBtn) {
 function qListen(D, it) {   // the voice says a sentence: pick its picture
   return { sayFirst: sentOf(it), texts: [sentOf(it)], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
-    box.classList.add('wideans');   // the answers' half is wider: the big English fits on fewer lines (the owner, 2026-12-01)
+    box.classList.add('wideans');   // Listen: half and half, the left's top and bottom level with the answers' (the owner, 2026-12-01)
     L.appendChild(txt('p', 'say', 'Listen. Which one is it?'));
-    var slot = E('div', 'hintslot'); slot.setAttribute('data-item', it.id); L.appendChild(slot);   // the Chinese is not shown until the child taps Hint (the owner, 2026-11-22); the room for it is kept, so nothing jumps
+    var slot = E('div', 'hintslot'); slot.setAttribute('data-item', it.id); L.appendChild(slot);   // the Chinese is not shown until the child taps Hint or answers (the owner, 2026-11-22)
     var hr = E('div', 'row'), hb = E('button', 'btn ghost hintbtn', '💡 Hint'); hb.type = 'button'; hb.setAttribute('aria-label', 'Hint: show the Chinese 提示');
-    hb.onclick = function () { unlockSound(); slot.innerHTML = ''; slot.appendChild(ruby(it)); hb.disabled = true; };
-    hr.appendChild(speakBtn(sentOf(it), true)); hr.appendChild(hb); L.appendChild(hr);
+    hb.onclick = function () { unlockSound(); slot.innerHTML = ''; slot.appendChild(ruby(it)); fitQ(box); hb.disabled = true; };
+    hr.appendChild(speakBtn(sentOf(it))); hr.appendChild(hb); L.appendChild(hr);
     var opts = E('div', 'opts col'), right = null, done = false;
     shuffle([it].concat(others(D, it, mateOf(D, it)))).forEach(function (x) {   // each answer: its picture and its English, one under the other (the owner, 2026-11-22: pictures alone are too hard to guess)
       var b = E('button', 'opt wide picopt'), pb = E('span', 'pbody'); b.type = 'button'; b.appendChild(txt('span', 'pe', x.e)); pb.appendChild(txt('span', 'pt', x.en)); b.appendChild(pb); b._x = x; b.setAttribute('data-item', x.id);
@@ -1636,15 +1743,15 @@ function glossAll(opts, list) { opts.querySelectorAll('.opt.cn').forEach(functio
 function qEn(D, it) {   // an English line: pick the Chinese sentence
   return { first: [it.en], texts: [sentOf(it), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
-    box.classList.add('wideopts');   // the answers' half is wider: their English over each word is big (the owner, 2026-12-01)
+    box.classList.add('wideopts', 'sayq');   // the answers' half is wider: their English over each word is big (the owner, 2026-12-01)
     L.appendChild(txt('p', 'say', 'How do you say it in Chinese?'));
     L.appendChild(enLine(it, 'enq'));
-    var sk = speakBtn(it.en, true); sk.classList.add('enspk'); sk.setAttribute('aria-label', 'Hear the English again'); L.appendChild(sk);   // reads the English again (the owner, 2026-11-30)
+    var sk = speakBtn(it.en); sk.setAttribute('aria-label', 'Hear the English again'); L.appendChild(sk);   // reads the English again (the owner, 2026-11-30)
     var opts = E('div', 'opts col'), right = null, done = false, list = shuffle([it].concat(others(D, it, mateOf(D, it))));
     list.forEach(function (x) {
       var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x)); b.setAttribute('data-item', x.id);
       if (x === it) right = b;
-      b.onclick = function () { if (done) return; done = true; var ok = x === it; answerFx(b, ok, right); glossAll(opts, list); fitOpts(opts); answer(ok, sentOf(it)); };
+      b.onclick = function () { if (done) return; done = true; var ok = x === it; answerFx(b, ok, right); glossAll(opts, list); answer(ok, sentOf(it)); };
       opts.appendChild(b);
     });
     R.appendChild(opts);
@@ -1656,15 +1763,15 @@ function qAnswer(D, it, p) {   // someone says a sentence: pick the right thing 
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
     box.classList.add('wideopts');
     L.appendChild(txt('p', 'say', 'Someone says this to you. What do you answer?'));
-    var q = E('div', 'askline'), qs = ruby(it); q.setAttribute('data-item', it.id); q.appendChild(speakBtn(sentOf(it), false, it.en)); q.appendChild(qs); L.appendChild(q);
+    var q = E('div', 'askline'), qs = ruby(it); q.setAttribute('data-item', it.id); q.appendChild(speakBtn(sentOf(it), it.en)); q.appendChild(qs); L.appendChild(q);
     L.appendChild(enLine(it, 'enq small'));
-    var pool = poolOf(D).filter(function (x) { return x !== it && x !== a && !ban[x.id] && x.day !== undefined; }), opts = E('div', 'opts col'), right = null, done = false;
+    var pool = poolOf(D).filter(function (x) { return x !== it && x !== a && !ban[x.id]; }), opts = E('div', 'opts col'), right = null, done = false;
     var wrong = pick2(pool, [it, a].concat(pool.filter(function (x) { return x.e === a.e || x.e === it.e; })));
     var list = shuffle([a].concat(wrong));
     list.forEach(function (x) {
       var b = E('button', 'opt wide cn'); b.type = 'button'; b.appendChild(ruby(x)); b.setAttribute('data-item', x.id);
       if (x === a) right = b;
-      b.onclick = function () { if (done) return; done = true; var ok = x === a; answerFx(b, ok, right); gloss(qs, it); glossAll(opts, list); fitOpts(opts); answer(ok, sentOf(a)); };
+      b.onclick = function () { if (done) return; done = true; var ok = x === a; answerFx(b, ok, right); gloss(qs, it); glossAll(opts, list); answer(ok, sentOf(a)); };
       opts.appendChild(b);
     });
     R.appendChild(opts);
@@ -1674,6 +1781,7 @@ function qStar(D, it) {   // the sentence with its star character hidden: pick t
   var c = it.star.c;
   return { first: [it.en], texts: [sentOf(it), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
+    box.classList.add('fillq');
     L.appendChild(E('p', 'say', 'Which character is missing?<span class="pyhelp"> The pinyin helps.</span>'));
     var line = E('div', 'sentline'); line.setAttribute('data-item', it.id); var r = ruby(it, c); line.appendChild(r); L.appendChild(line);
     L.appendChild(enLine(it, 'enq small'));
@@ -1701,9 +1809,9 @@ function qBuild(D, it) {   // tap the pieces in order
   var units = it.t || it.w, up = it.tp || it.p;
   return { first: [it.en], texts: [sentOf(it), it.en], render: function (box, answer) {
     var L = E('div', 'lcol'), R = E('div', 'rcol'); box.appendChild(L); box.appendChild(R);   // two halves on a wide screen: the question left, the answers right
+    box.classList.add('buildq');
     L.appendChild(txt('p', 'say', 'Build the sentence. Tap the pieces in order.'));
     L.appendChild(enLine(it, 'enq'));
-    if (units.length >= 5) box.classList.add('many');   // five or more pieces: smaller tiles, so the card still fits
     var line = E('div', 'bline'), tiles = E('div', 'tiles'), put = [], done = false, btns = [];
     function tileHtml(i) { var h = E('span', 'han tl'); h.appendChild(txt('span', 'wp', up[i])); h.appendChild(txt('span', 'wh', units[i])); return h; }
     function redraw() {
@@ -1711,7 +1819,7 @@ function qBuild(D, it) {   // tap the pieces in order
       put.forEach(function (i) { var b = E('button', 'tile'); b.type = 'button'; b.appendChild(tileHtml(i)); b.onclick = function () { if (done) return; put.splice(put.indexOf(i), 1); redraw(); }; line.appendChild(b); });
       if (it.end) line.appendChild(txt('span', 'endmark han', it.end));
       btns.forEach(function (b, i) { b.style.visibility = put.indexOf(i) >= 0 ? 'hidden' : 'visible'; });
-      if (put.length === units.length && !done) {
+      if (put.length === units.length && !done && !measuring) {   // never while fitQ is only measuring the whole line
         done = true; var ok = put.every(function (i, n) { return units[i] === units[n]; });   // the right order is the order in the data
         line.classList.add(ok ? 'ok' : 'no'); if (!ok) { put = units.map(function (u, n) { return n; }); redraw(); }
         if (it.g) {   // built: the English under each word (a one-word sentence built from its characters: the English of the whole word, under the line)
@@ -1728,6 +1836,12 @@ function qBuild(D, it) {   // tap the pieces in order
       tiles.appendChild(b);
     });
     L.appendChild(line); R.appendChild(tiles); redraw();
+    var measuring = false, kept = null;
+    box.wholeLine = function (on) {   // fitQ sizes the line with the whole sentence in it, so the tiles never shrink under the child's finger as it grows
+      if (done) return; measuring = on;
+      if (on) { kept = put; put = units.map(function (u, n) { return n; }); } else { put = kept || []; kept = null; }
+      redraw();
+    };
   } };
 }
 
@@ -1744,7 +1858,7 @@ var STEPS = [
   { key: 'build', title: 'Build the sentence', zh: '拼句子' }
 ];
 function stepsOf(D) {
-  if (D.review) return [{ key: 'listen', title: 'Hear it, find the answer', zh: '听一听', n: 5 }, { key: 'en', title: 'Say it in Chinese', zh: '怎么说', n: 5 }, { key: 'star', title: 'Find the missing character', zh: '找缺的字', n: 5 }, { key: 'build', title: 'Build the sentence', zh: '拼句子', n: 4 }];
+  if (D.review) return STEPS.filter(function (s) { return s.key !== 'learn' && s.key !== 'answer'; }).map(function (s) { return Object.assign({ n: s.key === 'build' ? 4 : 5 }, s); });   // a review: 5 questions a part (4 sentences to build), no learn cards, no replies
   return STEPS.filter(function (s) { return s.key !== 'answer' || (D.pairs && D.pairs.length); });
 }
 function questionsOf(D, S) {
@@ -1775,9 +1889,6 @@ function openDay(D) {
     [['↺ Start over 重新开始', function () { playDay(D, 0, 0, 0); }], clear]);
   playDay(D, 0, 0, 0);
 }
-/* new sizes are tried on these days first (the owner, 2026-12-01: "change only week 1, day 1; once it is final, the others"): talk-engine.css
-   styles them under .wrap.trial. To give every day the new sizes, drop ".trial" from those rules. */
-var TRIAL = ['d1'];
 function playDay(D, from, pts, of, sp, isNew) {
   var steps = stepsOf(D), st = { s: from, pts: 0, of: 0, sp: {}, base: null, prev: null };
   if (isNew || (isObj(sp) && Object.keys(sp).length)) st.sp = JSON.parse(JSON.stringify(sp || {}));
@@ -1787,18 +1898,16 @@ function playDay(D, from, pts, of, sp, isNew) {
   recalc();
   var W = weekOf(D); setUp(weekName(W).n + ' <span class="han nopoly">' + W.zh + '</span>', function () { weekPage(W); });   // the top-left button goes back to this day's week
   app.classList.add('big');
-  app.classList.toggle('trial', TRIAL.indexOf(D.id) >= 0);   // the day where new sizes are tried first (talk-engine.css: .wrap.trial)
-  function recalc() { var p = 0, o = 0; Object.keys(st.sp).forEach(function (k) { p += st.sp[k].pts; o += st.sp[k].of; }); st.pts = Math.round(p * 100) / 100; st.of = o; }   // the total of the finished parts
-  function refreshTotal() { document.getElementById('stamps').textContent = '💰 ' + fmt(total() - (save.days[D.id] ? save.days[D.id].pts : 0) + st.pts) + UNIT; }
+  function recalc() { var t = sumParts(st.sp); st.pts = t.pts; st.of = t.of; }   // the total of the finished parts
   function allDone() { return steps.every(function (S) { return !!st.sp[S.key]; }); }
   function persist() {   // a part being played again keeps its old result in the save until the new one is finished
     var q = JSON.parse(JSON.stringify(st.sp)); if (st.prev) q[steps[st.s].key] = st.prev;
-    var p = 0, o = 0; Object.keys(q).forEach(function (k) { p += q[k].pts; o += q[k].of; });
-    save.at[D.id] = { s: st.s, pts: Math.round(p * 100) / 100, of: o, sp: q, v: 2 }; store();
+    var t = sumParts(q);
+    save.at[D.id] = { s: st.s, pts: t.pts, of: t.of, sp: q, v: 2 }; store();
   }
   function abandon() {   // leaving a part that was not finished: its cents so far are dropped, and an earlier result of it comes back
     if (st.base && st.prev) st.sp[steps[st.s].key] = st.prev;
-    st.base = null; st.prev = null; recalc(); refreshTotal();
+    st.base = null; st.prev = null; recalc(); liveTotal(D, st);
   }
   function tabs() {
     if (!tabsEl) return; tabsEl.innerHTML = ''; tabsEl.classList.add('on');
@@ -1817,7 +1926,7 @@ function playDay(D, from, pts, of, sp, isNew) {
     st.prev = st.sp[S.key] || null;   // playing a finished part again: its new result replaces the old one
     if (st.prev) delete st.sp[S.key];
     recalc(); st.base = { pts: st.pts, of: st.of };
-    persist(); tabs(); refreshTotal();
+    persist(); tabs(); liveTotal(D, st);
     if (S.key === 'learn') learn(D, S, finishStep);
     else runQs(D, S, st, questionsOf(D, S), 1, finishStep);
   }
@@ -1832,7 +1941,7 @@ function playDay(D, from, pts, of, sp, isNew) {
   }
   function finishDay() {
     hideTabs();
-    var p0 = 0, o0 = 0; Object.keys(st.sp).forEach(function (k) { p0 += st.sp[k].pts; o0 += st.sp[k].of; }); st.pts = p0; st.of = o0;
+    recalc();
     delete save.at[D.id]; save.days[D.id] = { pts: st.pts, of: st.of }; store(); showTotal();
     app.innerHTML = ''; var p = E('div', 'panel');
     p.appendChild(E('div', 'emoji', '🎉')); p.appendChild(E('h2', null, D.title + ' done!'));
@@ -1910,22 +2019,28 @@ function writeBox(star) {   // star = { c: the character, py: its word's pinyin,
   return { el: wrap, init: init, resize: resize };
 }
 /* tap a character of a sentence: a box opens with its 田字格, to watch the strokes and write it with a finger (the owner, 2026-11-22) */
+/* a box over the page (the writing box, the readings box): its ✕, a tap beside it or Esc closes it, and o.dismiss() from the code; escOk can hold Esc back */
+function popBox(cls, label, onShut, escOk) {
+  var o = E('div', 'ask-over ' + cls), box = E('div', 'ask-box'), x = E('button', 'ask-x', '✕');
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', label);
+  x.type = 'button'; x.setAttribute('aria-label', 'Close');
+  var shut = function () { navAt = Date.now(); o.remove(); document.removeEventListener('keydown', esc, true); if (onShut) onShut(); };   // navAt: a double tap must not also tap what is under the cross
+  var esc = function (e) { if (!o.isConnected) { document.removeEventListener('keydown', esc, true); return; } if (e.key === 'Escape' && (!escOk || escOk())) shut(); };
+  o.dismiss = shut; x.onclick = shut; o.onclick = function (e) { if (e.target === o) shut(); }; document.addEventListener('keydown', esc, true);
+  if (pendBtn) pendBtn.classList.remove('waiting'); pending = pendBtn = null;   // a Next that was waiting for the voice must not go on behind the box
+  box.appendChild(x); o.appendChild(box);
+  return { o: o, box: box, x: x };
+}
 function writePopup(ch, it, n) {
   if (document.querySelector('.writepop')) return;
-  var word = it.w[n], o = E('div', 'ask-over writepop'), box = E('div', 'ask-box wbig');
-  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Write ' + ch);
-  var x = E('button', 'ask-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
+  var word = it.w[n];
   var hearIt = word.length === 1 && '了得的着吗么呢吧地不'.indexOf(ch) >= 0 ? sentOf(it) : word;   // a bare 了, 得, 不 … is read in another way than in its sentence
   var wb = writeBox({ c: ch, py: it.p[n], en: word.length > 1 ? 'in ' + word : '', hear: hearIt });
-  var shut = function () { navAt = Date.now(); o.remove(); if (curWrite === wb) curWrite = null; document.removeEventListener('keydown', esc, true); };
-  var esc = function (e) { if (!o.isConnected) { document.removeEventListener('keydown', esc, true); return; } if (e.key === 'Escape' && !document.querySelector('.polybox')) shut(); };   // the readings box above it closes first
-  o.dismiss = shut;
-  x.onclick = shut; o.onclick = function (e) { if (e.target === o) shut(); }; document.addEventListener('keydown', esc, true);
-  box.appendChild(x); box.appendChild(wb.el);
-  if (POLY[ch]) { var pr = E('div', 'row'), pb = E('button', 'btn ghost small', 'All readings <span class="han nopoly">多音字</span>'); pb.type = 'button'; pb.onclick = function () { polyOpen(ch); }; pr.appendChild(pb); box.appendChild(pr); }
-  o.appendChild(box); document.body.appendChild(o);
-  if (pendBtn) pendBtn.classList.remove('waiting'); pending = pendBtn = null;   // a Next that was waiting for the voice must not go on behind the box
-  curWrite = wb; wb.init(); unlockSound(); say(hearIt); setTimeout(function () { x.focus(); }, 0);
+  var pop = popBox('writepop', 'Write ' + ch, function () { if (curWrite === wb) curWrite = null; }, function () { return !document.querySelector('.polybox'); });   // Esc: the readings box above it closes first
+  pop.box.classList.add('wpop'); pop.box.appendChild(wb.el);   // not "wbig": the shared stylesheet gives .wbig a 52px size and a tight line height
+  if (POLY[ch]) { var pr = E('div', 'row'), pb = E('button', 'btn ghost', 'All readings <span class="han nopoly">多音字</span>'); pb.type = 'button'; pb.onclick = function () { polyOpen(ch); }; pr.appendChild(pb); pop.box.appendChild(pr); }
+  document.body.appendChild(pop.o);
+  curWrite = wb; wb.init(); unlockSound(); say(hearIt); setTimeout(function () { pop.x.focus(); }, 0);
 }
 document.addEventListener('click', function (e) {   // before the grey-character box (registered first), so a tap on a character writes it
   var t = e.target; if (t && t.nodeType === 3) t = t.parentNode;
@@ -2016,7 +2131,6 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
     cutSound(); stopMine(); prime(); tTap = performance.now();
     var request = ++requestId;
     state = 'ask'; RECORDING = true; recOwner = me; show();
-    if (!recSupported()) return fail('This browser cannot record.');
     msg.textContent = 'Getting the microphone ready… wait for the red button. (Tap Allow if Safari asks.)';
     try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}   // as in the version that recorded on the iPad
     // asked for inside the tap itself, with no extra settings: iPad Safari only opens the microphone for a request made straight from a tap, and an
@@ -2077,7 +2191,7 @@ function learn(D, S, done) {   // five cards: the picture and the English on the
     var p = E('div', 'panel learnp'), two = E('div', 'two'), lc = E('div', 'lcol'), rc = E('div', 'rcol'); two.appendChild(lc); two.appendChild(rc); p.appendChild(two);
     lc.appendChild(E('div', 'emoji bigemoji', it.e));
     lc.appendChild(enLine(it, 'enq'));
-    // the sentence beside the picture box, its English level with the box's top and its characters with its bottom; "listen again" under the characters
+    // the sentence beside the picture box, its English level with the box's top and its characters halfway down; "listen again" under the characters
     // (the owner, 2026-12-01). data-item tells a tapped character which sentence it is in: without it no writing box opens.
     var sw = E('div', 'sentline learnsent'); sw.setAttribute('data-item', it.id); sw.appendChild(gloss(ruby(it, null, true), it)); rc.appendChild(sw);
     var lb = E('button', 'listenbtn2', '<span class="lbi" aria-hidden="true">🔊</span><span class="lbt">Listen again</span>'); lb.setAttribute('aria-label', 'Listen again 再听一遍'); lb.type = 'button';   // the speaker only plays the sentence: it says so (the owner, 2026-11-22: "say it out loud" next to it was misleading)
@@ -2091,7 +2205,7 @@ function learn(D, S, done) {   // five cards: the picture and the English on the
     nb.onclick = function () { afterVoice(function () { i++; if (i < n) card(); else done(); }, nb); };
     if (i > 0) { var bk = E('button', 'btn ghost', '◀ Back'); bk.type = 'button'; bk.onclick = function () { afterVoice(function () { i--; card(); }, bk); }; r.appendChild(bk); }
     if (rec) { r.appendChild(rec.recB); r.appendChild(rec.playB); }   // "My voice" is hidden: the take plays by itself after Stop, and the button only shows if the browser would not play it
-    r.appendChild(nb); dk.appendChild(r); p.appendChild(dk); app.appendChild(p); oneLine(sw); fillPanel(p);
+    r.appendChild(nb); dk.appendChild(r); p.appendChild(dk); app.appendChild(p); fillPanel(p); oneLine(sw); fitCard();
     it.w.join('').split('').forEach(function (ch) { strokesOf(ch).catch(function () {}); });   // so the writing box opens at once, even on slow Wi-Fi
     warm(D.items.map(sentOf).concat(D.items.map(function (x) { return x.en; }), D.items.reduce(function (a, x) { return a.concat(x.w); }, [])));
     afterPaint(function () { sayThen(it.en, sentOf(it), function () { return p.isConnected; }); });   // the English, then the Chinese (the owner, 2026-11-30: "we say the English first"), so the child can listen without looking
@@ -2117,25 +2231,52 @@ function fillPanel(p) {
     fitObs = new MutationObserver(function () { cancelAnimationFrame(fitAt); fitAt = requestAnimationFrame(fitCard); });   // the zoom itself is a style change, which is not watched
     fitObs.observe(p, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   }
-  fitCard();
 }
-window.addEventListener('resize', function () { var s = document.querySelector('.learnsent'); if (s) oneLine(s); document.querySelectorAll('.qbox .opts').forEach(fitOpts); document.querySelectorAll('.qbox').forEach(snugAll); if (curFill && curFill.isConnected) fillPanel(curFill); });
-/* the learn sentence stays on ONE line (the owner, 2026-12-01: a sentence broken word by word is ugly): only when it would break is it made a
-   little smaller (.long), then smaller again with its English too (.longer); every other sentence keeps the full size */
+/* everything fitted again: the iPad turned, or the pinyin switched on or off (a pinyin line more or less on every sentence). The dock goes to its place
+   first: the resize comes before the media query's change event. */
+function refit() { placeDock(); if (curFill && curFill.isConnected) fillPanel(curFill); var s = document.querySelector('.learnsent'); if (s) oneLine(s); document.querySelectorAll('.qbox').forEach(fitQ); fitCard(); }
+window.addEventListener('resize', refit);
 function breaks(el) {   // does this sentence run onto a second line?
   var hs = el.querySelectorAll('.wh'); if (hs.length < 2) return false;
   var r0 = hs[0].getBoundingClientRect(), half = r0.height / 2;
   for (var i = 1; i < hs.length; i++) if (Math.abs(hs[i].getBoundingClientRect().top - r0.top) > half) return true;
   return false;
 }
+/* the learn sentence stays on ONE line (the owner, 2026-12-01: a sentence broken word by word is ugly): only when it would break is it made a
+   little smaller (.long), then smaller again with its English too (.longer); every other sentence keeps the full size */
 function oneLine(sw) {
+  var t = sw.closest('.two'); if (t) t.style.zoom = '';   // measured at full size: a card shrunk earlier would make a long sentence look short
+  polyWrap(app);
   sw.classList.remove('long', 'longer');
   if (breaks(sw)) { sw.classList.add('long'); if (breaks(sw)) { sw.classList.remove('long'); sw.classList.add('longer'); } }
 }
-/* a question on the left that would break onto two lines is a little smaller (.snug); every other one keeps the full size */
-function snugAll(box) { box.querySelectorAll('.lcol .sentline, .lcol .askline, .lcol .hintslot').forEach(function (el) { el.classList.remove('snug'); if (breaks(el)) el.classList.add('snug'); }); }
-/* the same for a Chinese answer once its English is shown over each word: only an answer that would break gets smaller English (.tight) */
-function fitOpts(opts) { opts.querySelectorAll('.opt.cn').forEach(function (b) { b.classList.remove('tight', 'tighter'); if (b.querySelector('.wg') && breaks(b)) { b.classList.add('tight'); if (breaks(b)) { b.classList.remove('tight'); b.classList.add('tighter'); } } }); }
+/* ONE size for a whole question, ONE line for every sentence (the owner, 2026-12-01: "the Chinese on the left and on the right the same size, all
+   70px"; a sentence broken word by word is ugly). When a sentence would break, the question's Chinese on the left and the answers on the right
+   are shrunk together (CSS zoom: Chinese, pinyin and English alike), never below about 55%, so the two sides always stay the same size.
+   measure: what must stay on one line; also: what only takes the same size (Fill in's characters, Build's tiles); tall: the card must also fit
+   the screen's height (an iPad: the text shrinks, not the whole card with its buttons). */
+function fitGroup(measure, also, tall) {
+  var ok = function (el) { return el && el.isConnected; };
+  measure = Array.prototype.filter.call(measure || [], ok); also = Array.prototype.filter.call(also || [], ok);
+  var all = measure.concat(also); if (!all.length) return;
+  polyWrap(app);   // the grey dotted characters first: their boxes make a sentence a little wider
+  var fits = function () { return !measure.some(breaks) && (!tall || document.documentElement.scrollHeight - window.innerHeight <= 1); };
+  all.forEach(function (el) { el.style.zoom = ''; });
+  if (fits()) return;
+  var lo = 0.55, hi = 1;
+  for (var k = 0; k < 7; k++) { var mid = (lo + hi) / 2; all.forEach(function (el) { el.style.zoom = mid; }); if (fits()) lo = mid; else hi = mid; }
+  var z = Math.floor((lo - 0.004) * 1000) / 1000;   // rounded DOWN, with a hair to spare (rounding up broke a sentence that had just fitted)
+  all.forEach(function (el) { el.style.zoom = z; });
+}
+function fitQ(box) {
+  if (!box || !box.isConnected) return;
+  var q = function (sel) { return Array.prototype.slice.call(box.querySelectorAll(sel)); }, tall = !!(FITQ && FITQ.matches);
+  box.style.zoom = '';   // the text is fitted first; the whole card shrinks only if it still does not fit (fitCard)
+  var whole = box.wholeLine && !box.querySelector('.bline.ok, .bline.no');   // Build, not built yet: measured with every tile in the line
+  if (whole) box.wholeLine(true);
+  fitGroup(q('.lcol .sentline .sent, .lcol .askline .sent, .lcol .hintslot .sent, .lcol .bline, .rcol .opt.cn .sent, .rcol .picopt .pbody'), q('.rcol .opts:not(.col) .opt, .rcol .tiles'), tall);
+  if (whole) box.wholeLine(false);
+}
 /* nothing scrolls on an iPad (the owner, 2026-12-01: "I don't want to slide the screen up, down or sideways"): when a card's content is
    taller than the screen, it is shrunk (CSS zoom) just enough to fit, never below 60%. Phones still scroll. */
 var FITQ = window.matchMedia ? matchMedia('(min-width:700px) and (min-height:560px)') : null;
@@ -2164,24 +2305,23 @@ function runQs(D, S, st, qs, round, doneCb) {
     head(D, S, k, qs.length, round);
     var panel = E('div', 'panel'), box = E('div', 'qbox two'), fb = E('div', 'fb'), nav = E('div', 'row'), dock = E('div', 'dock qdock'); panel.appendChild(box);
     q.render(box, function (ok, sayText) {
-      snugAll(box);   // the question, now with its English over each word, stays on one line
       beepPrep();   // the sound system is woken inside the tap
       if (round === 1) st.of += 1;
       if (ok) st.pts += worth(round); else missed.push(q);
-      showTotalLive();
+      liveTotal(D, st);
       fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = ok ? '✓ Yes! ' + (worth(round) ? '+' + fmt(worth(round)) + UNIT : '') : 'Not this time. Listen to the answer.';
       afterPaint(function () { beep(ok); setTimeout(function () { if (!panel.isConnected) return; say(sayText); }, 250); });   // not over the next question after a quick Next
       var nb = E('button', 'btn', k + 1 < qs.length ? 'Next ▶' : 'Done ▶'); nb.type = 'button';
       nb.onclick = function () { afterVoice(function () { k++; show(); }, nb); }; nav.appendChild(nb);
       dock.appendChild(nav);
+      fitQ(box); fitCard();   // the question and the answers (now with their English over each word, and the answer and Next below) stay on one line, at one size, on the screen
     });
-    dock.appendChild(fb);
+    fb.setAttribute('aria-live', 'polite'); dock.appendChild(fb);
     curDock = { d: dock, L: box.querySelector('.lcol'), p: panel };
-    app.appendChild(panel); placeDock(); snugAll(box); fillPanel(panel);   // the dock (the answer and Next) stays at the bottom of the screen, even on a short one
+    app.appendChild(panel); placeDock(); fillPanel(panel); fitQ(box); fitCard();   // the sentences are fitted in the card's final layout (the full-height card has other gaps)   // the dock (the answer and Next) stays at the bottom of the screen, even on a short one
     if (q.sayFirst) afterPaint(function () { if (panel.isConnected) say(q.sayFirst); });
     if (q.first) afterPaint(function () { sayThen(q.first[0], q.first[1], function () { return panel.isConnected; }); });   // the English, then the Chinese (or just the English)
   }
-  function showTotalLive() { var t = total() - (save.days[D.id] ? save.days[D.id].pts : 0) + st.pts; document.getElementById('stamps').textContent = '💰 ' + fmt(t) + UNIT; }
   function end() {
     if (!missed.length) return doneCb();
     app.innerHTML = ''; head(D, S, qs.length, qs.length, round);
@@ -2202,7 +2342,7 @@ function weekOf(D) { return WEEKS.filter(function (W) { return W.n === D.week; }
 function weekName(W) { var i = W.title.indexOf(': '), sub = i < 0 ? '' : W.title.slice(i + 2); return { n: i < 0 ? W.title : W.title.slice(0, i), sub: sub.charAt(0).toUpperCase() + sub.slice(1) }; }   // 'Week 2: everyday life' → Week 2 / Everyday life (a capital on its own line: the owner, 2026-12-01)
 function subZh(W) { return W.subzh ? ' <span class="han nopoly">' + W.subzh + '</span>' : ''; }   // the week's title in Chinese too (the owner, 2026-12-01)
 function daysOf(W) { return W.days.concat(W.review ? [W.review] : []); }
-function leave() { closePopups(); hideTabs(); app.classList.remove('big', 'trial'); app.removeAttribute('data-step'); app.innerHTML = ''; curFill = null; showTotal(); window.scrollTo(0, 0); }
+function leave() { cutSound(); closePopups(); hideTabs(); app.classList.remove('big'); app.removeAttribute('data-step'); app.innerHTML = ''; curFill = null; showTotal(); window.scrollTo(0, 0); }
 function menu() {
   leave(); setUp(null);
   var h = E('div', 'hero'); h.appendChild(E('h2', null, TALK.intro.title));
@@ -2212,11 +2352,12 @@ function menu() {
   WEEKS.forEach(function (W, wi) {
     var all = daysOf(W), nd = all.filter(function (D) { return save.days[D.id]; }).length, nm = weekName(W);
     var b = E('button', 'wk wk' + (wi % 6) + (nd === all.length ? ' done' : '')); b.type = 'button';
-    var t = E('div', 'wkhead'); t.appendChild(E('span', 'wkno', String(W.n)));
+    b.setAttribute('aria-label', nm.n + ' ' + W.zh + ': ' + nm.sub + ', ' + nd + ' of ' + all.length + ' done');
+    var t = E('span', 'wkhead'); t.appendChild(E('span', 'wkno', String(W.n)));
     t.appendChild(E('span', 'wkn', nm.n + ' <span class="han nopoly">' + W.zh + '</span><span class="wksub">' + nm.sub + subZh(W) + '</span>'));
     t.appendChild(E('span', 'wkp', (nd === all.length ? '🏅 ' : '') + nd + '/' + all.length)); b.appendChild(t);
-    var ul = E('ul', 'wkdays');
-    all.forEach(function (D) { ul.appendChild(E('li', save.days[D.id] ? 'ok' : null, (save.days[D.id] ? '✓' : D.e) + ' ' + D.title.replace(/^Day \d+: /, '') + ' <span class="han nopoly">' + D.zh + '</span>')); });
+    var ul = E('span', 'wkdays');
+    all.forEach(function (D) { ul.appendChild(E('span', 'wkd' + (save.days[D.id] ? ' ok' : ''), (save.days[D.id] ? '✓' : D.e) + ' ' + D.title.replace(/^Day \d+: /, '') + ' <span class="han nopoly">' + D.zh + '</span>')); });
     b.appendChild(ul);
     b.appendChild(E('span', 'wkgo', all.some(function (D) { return save.at[D.id]; }) ? '⏯ Continue ▶' : 'Open ▶'));
     b.onclick = function () { afterVoice(function () { weekPage(W); }, b); };
@@ -2304,21 +2445,15 @@ function polyWrap(root) {
 /* a tap on a grey dotted character (the owner, 2026-12-01: "it opens, but I cannot write in it"): the same box as on the learn card, to write
    it, with "All readings 多音字" for its readings; the readings alone only where its sentence is not known */
 function openChar(s) {
+  var w0 = s.closest('.wd');
+  if ((w0 && w0.textContent.indexOf('＿') >= 0) || s.closest('.tiles, .bline:not(.ok):not(.no)')) return;   // its box would name the hidden word (Fill in) or the sentence to build
   var ch = s.getAttribute('data-c'), holder = s.closest('[data-item]'), it = holder && byId(holder.getAttribute('data-item')), sent = s.closest('.sent'), wd = s.closest('.wd');
   if (it && sent && wd) { var n = Array.prototype.indexOf.call(sent.querySelectorAll('.wd'), wd); if (n >= 0 && it.w[n] && it.w[n].indexOf(ch) >= 0) return writePopup(ch, it, n); }
   polyOpen(ch);
 }
 function polyOpen(ch) {   // the box: every reading of the character, with words
   var d = POLY[ch]; if (!d || document.querySelector('.polybox')) return;
-  if (pendBtn) pendBtn.classList.remove('waiting'); pending = pendBtn = null;
-  var o = E('div', 'ask-over polybox'), box = E('div', 'ask-box');
-  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', ch + ': all readings');
-  var x = E('button', 'ask-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
-  var shut = function () { navAt = Date.now(); o.remove(); document.removeEventListener('keydown', esc, true); };   // navAt: a double tap must not also tap what is under the cross
-  var esc = function (e) { if (!o.isConnected) { document.removeEventListener('keydown', esc, true); return; } if (e.key === 'Escape') shut(); };
-  o.dismiss = shut;
-  x.onclick = shut; o.onclick = function (e) { if (e.target === o) shut(); }; document.addEventListener('keydown', esc, true);   // the cross, a tap beside the box, or Esc
-  box.appendChild(x);
+  var pop = popBox('polybox', ch + ': all readings'), box = pop.box;
   box.appendChild(E('div', 'pbig han', ch));
   box.appendChild(E('h3', null, d.length + ' readings <span class="han">多音字</span>'));
   d.forEach(function (rd) {
@@ -2330,7 +2465,7 @@ function polyOpen(ch) {   // the box: every reading of the character, with words
     row.appendChild(ws); box.appendChild(row);
   });
   box.appendChild(E('p', 'pnote', 'The voice does its best but can pick the wrong reading. Check here. <span class="han">声音可能读错，请看这里。</span>'));
-  o.appendChild(box); document.body.appendChild(o); setTimeout(function () { x.focus(); }, 0);
+  document.body.appendChild(pop.o); setTimeout(function () { pop.x.focus(); }, 0);
 }
 (function () {
   var hold = 0, timer = 0, fired = false, xy = null;
@@ -2350,7 +2485,7 @@ function polyOpen(ch) {   // the box: every reading of the character, with words
   document.addEventListener('pointerdown', function (e) {
     var s = at(e); if (!s || !s.closest('button,.bubble')) return;
     fired = false; xy = [e.clientX, e.clientY]; clearTimeout(timer);
-    timer = setTimeout(function () { fired = true; openChar(s); }, 650);
+    timer = setTimeout(function () { if (!s.isConnected) return; fired = true; openChar(s); }, 650);
   }, true);
   document.addEventListener('pointermove', function (e) { if (timer && xy && Math.abs(e.clientX - xy[0]) + Math.abs(e.clientY - xy[1]) > 14) { clearTimeout(timer); timer = 0; } }, true);
   ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function () { clearTimeout(timer); timer = 0; if (fired) { hold = Date.now() + 400; fired = false; } }, true); });
