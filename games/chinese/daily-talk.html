@@ -852,7 +852,8 @@ body{min-height:100vh;min-height:100dvh}   /* the shared 100vh is taller than th
 .noen .wg,.noen .cen{display:none}   /* English off: the English over each word, and under each Fill in character */
 .sent.right .wh,.opt.ok .wh,.opt.ok .wp{color:var(--green)}
 .opt.no .wh,.opt.no .wp{color:var(--red)}
-.sent.gl .poly,.bline.glb .poly{display:inline-block;line-height:1}
+/* the dotted line under a character with two readings is drawn as an underline, not a border: a border (on a box) set those words lower than the rest on the iPad (the owner, 2026-12-05) */
+.sent .poly,.bline .poly{display:inline;border-bottom:0;-webkit-text-decoration:underline dotted #9aa1ad;text-decoration:underline dotted #9aa1ad;text-decoration-thickness:3px;text-underline-offset:.12em}
 .opt.ok .poly,.opt.no .poly,.sent.right .poly,.starc .poly{color:inherit}
 .wch,.sent,.enq{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wch{display:inline-grid;min-width:44px;min-height:44px;place-items:center;cursor:pointer;border-radius:7px}
