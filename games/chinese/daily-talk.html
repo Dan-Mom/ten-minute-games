@@ -1652,7 +1652,7 @@ function mateOf(D, it) { var m = {}; (D.pairs || []).forEach(function (p) { if (
 var DBGON = /[?&]debug/.test(location.search), DBGL = [];
 function sessionInfo() { return 'sess=' + (navigator.audioSession ? navigator.audioSession.type : '-') + ' ctx=' + (AC ? AC.state + '@' + AC.sampleRate : '-'); }
 function reviveSound() {   // after the microphone: the model voice must still be heard (iPad can leave the sound session in recording mode: quiet, or on the earpiece)
-  var back = function () { if (RECORDING) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} };   // never while a take is being recorded
+  var back = function () { if (RECORDING || KEPT) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} };   // never while a take is being recorded
   back(); setTimeout(back, 300);   // the microphone lets go a little later than the call returns
   if (!AC) return;
   try { var q = AC.resume(); if (q && q.catch) q.catch(function () {}); } catch (e) {}
@@ -1850,7 +1850,7 @@ function qBuild(D, it) {   // tap the pieces in order
 /* ---------- a day: learn the sentences, then the questions ---------- */
 var TABLAB = { learn: '📖 Learn 学一学', listen: '👂 Listen 听一听', en: '💬 Say it 怎么说', answer: '↩️ Reply 怎么答', star: '🔤 Fill in 填一填', build: '🧩 Build 拼一拼' };   // the tabs at the top of a day, in English and Chinese (the owner, 2026-11-30) (the owner, 2026-11-22: the child picks the part to do)
 var tabsEl = document.getElementById('daytabs');
-function hideTabs() { if (tabsEl) { tabsEl.classList.remove('on'); tabsEl.innerHTML = ''; } if (curRec) { curRec.dispose(); curRec = null; } }   // the day is left (menu, or finished): no tab stays behind, no recording
+function hideTabs() { if (tabsEl) { tabsEl.classList.remove('on'); tabsEl.innerHTML = ''; } if (curRec) { curRec.dispose(); curRec = null; } dropKept(); }   // the day is left (menu, or finished): no tab stays behind, no recording, no open microphone
 var STEPS = [
   { key: 'learn', title: 'Learn the sentences', zh: '学句子' },
   { key: 'listen', title: 'Hear it, find the answer', zh: '听一听' },
@@ -1875,6 +1875,7 @@ function closePopups() { var w = document.querySelector('.writepop, .polybox'); 
 function head(D, S, k, kn, round, label, frac) {
   closePopups();
   if (curRec) { curRec.dispose(); curRec = null; }   // a recording is dropped when its card is left
+  if (!S || S.key !== 'learn') dropKept();   // the microphone kept open (&keepmic) closes when Learn is left
   app.setAttribute('data-step', S && S.key || '');   // each part has its own colour (the owner, 2026-12-01: livelier, it is for a child)
   var f = frac != null ? frac : kn ? k / kn : 0;   // the bar: how far in this part
   var br = E('div', 'barrow'), bar = E('div', 'bar'); bar.appendChild(E('i')); bar.firstChild.style.width = Math.round(100 * f) + '%'; br.appendChild(bar);
@@ -2055,6 +2056,11 @@ document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.
 /* "Record me" (the owner, 2026-11-22): the child says the sentence after hearing it, the voice is recorded, and the child plays it back to compare with the model.
    The recording lives only in this page's memory (never saved, never sent anywhere) and is dropped when the card is left. */
 var curRec = null;
+/* &keepmic at the end of the address (a trial, 2026-12-05: Record me is slow on the iPad): after a take the microphone stays open (KEPT) until Learn
+   is left or the page is hidden, so only the first take waits for it */
+var KEEPMIC = /[?&]keepmic/.test(location.search), KEPT = null;
+function stopTracks(s) { s.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} }); }
+function dropKept() { if (!KEPT) return; stopTracks(KEPT); KEPT = null; dbg('microphone closed'); reviveSound(); }
 function recSupported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
 function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMine }
   var recB = E('button', 'btn ghost recbtn'), playB = E('button', 'btn ghost recplay', '▶ My voice'), msg = E('p', 'recmsg', 'Now say it yourself: tap 🎤 Record me. <span class="han nopoly">听完，自己说一遍。</span>');
@@ -2067,15 +2073,16 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
     recB.setAttribute('aria-label', state === 'rec' ? 'Stop 停止' : 'Record me 跟读录音'); recB.classList.toggle('recording', state === 'rec'); recB.classList.toggle('starting', state === 'ask'); recB.disabled = state === 'ask' || state === 'stopping';
     playB.textContent = playing ? '⏸ Playing…' : '▶ My voice'; playB.disabled = !url || state !== 'idle';
   }
-  function release() {   // let go of the microphone, and give iPad its normal sound back
+  function release(keep) {   // let go of the microphone, and give iPad its normal sound back (keep: a finished take, with &keepmic the microphone stays open)
     clearTimeout(timer); clearTimeout(askTimer); clearTimeout(stopTimer);
-    if (stream) stream.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} });
-    stream = null;
+    var s = stream; stream = null;
+    if (s && keep && KEEPMIC) KEPT = s;
+    else if (s) { stopTracks(s); if (s === KEPT) KEPT = null; }
     if (recOwner === me) { RECORDING = false; recOwner = null; reviveSound(); }   // only the recorder that opened the microphone gives it back
   }
   function finishTake() {   // the take is over (the recorder said so, or it did not answer in time)
     if (finished) return; finished = true; clearTimeout(stopTimer);
-    dbg('recording saved after ' + ms(tStop)); release(); state = 'idle';
+    dbg('recording saved after ' + ms(tStop)); release(true); state = 'idle';
     if (!gone && chunks.length) {
       playB.hidden = true;
       if (url) URL.revokeObjectURL(url);
@@ -2134,11 +2141,14 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
     var request = ++requestId;
     state = 'ask'; RECORDING = true; recOwner = me; show();
     msg.textContent = 'Getting the microphone ready… wait for the red button. (Tap Allow if Safari asks.)';
+    clearTimeout(askTimer); askTimer = setTimeout(function () { if (state === 'ask') fail('The microphone did not answer. Tap 🎤 to try again.'); }, 20000);   // an unanswered request does not hold the button for ever
+    // &keepmic (a trial, 2026-12-05): the microphone kept open after the last take is used again, so the take starts at once
+    if (KEPT && KEPT.getAudioTracks().some(function (k) { return k.readyState === 'live'; })) { dbg('microphone kept open'); return gotMic(KEPT); }
+    if (KEPT) { stopTracks(KEPT); KEPT = null; }
     try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}   // as in the version that recorded on the iPad
     // asked for inside the tap itself, with no extra settings: iPad Safari only opens the microphone for a request made straight from a tap, and an
     // earlier version that waited a moment and asked for special settings was refused ("Could not start the microphone", the owner, 2026-11-23)
     navigator.mediaDevices.getUserMedia({ audio: true }).then(gotMic, noMic);
-    clearTimeout(askTimer); askTimer = setTimeout(function () { if (state === 'ask') fail('The microphone did not answer. Tap 🎤 to try again.'); }, 20000);   // an unanswered request does not hold the button for ever
     function gotMic(s) {
       if (gone || request !== requestId || state !== 'ask') { s.getTracks().forEach(function (k) { try { k.stop(); } catch (e) {} }); return; }   // an answer that came after the request was given up, or the card was left
       clearTimeout(askTimer);
@@ -2183,7 +2193,7 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
   return { recB: recB, playB: playB, msg: msg, suspend: function () { stopMine(); if (state !== 'idle') fail('Tap Record me when you are ready.'); }, stopMine: stopMine,
     dispose: function () { gone = true; requestId++; detachRecorder(); finished = true; release(); stopMine(); chunks = []; if (audio) { audio.onended = audio.onpause = null; audio.removeAttribute('src'); try { audio.load(); } catch (e) {} } if (url) URL.revokeObjectURL(url); url = null; } };
 }
-document.addEventListener('visibilitychange', function () { if (document.hidden && curRec) curRec.suspend(); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) return; if (curRec) curRec.suspend(); dropKept(); });
 window.addEventListener('pagehide', function () { if (curRec) menu(); });   // leaving the app ends a recording
 /* the learn card: the picture and the English in a box on the left, the sentence on the right, "listen again" under it (talk-engine.css lays it out) */
 function learn(D, S, done) {   // five cards: the picture and the English on the left, the sentence on the right (tap a character to write it)
