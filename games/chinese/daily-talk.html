@@ -795,7 +795,7 @@ button{-webkit-appearance:none;appearance:none}
 .navbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px}
 .navbtn.pybtn{margin-left:auto}
 .navbtn.waiting{opacity:.7}
-.pybtn[aria-pressed="false"]{background:var(--blue-s)}
+.navbtn[aria-pressed="false"]{background:var(--blue-s)}
 .daytabs{display:none;gap:6px;padding-top:8px}
 .daytabs.on{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .daytab{padding:4px;overflow-wrap:anywhere}
@@ -849,6 +849,7 @@ body{min-height:100vh;min-height:100dvh}   /* the shared 100vh is taller than th
 .wendg .wg,.wendg .wp{visibility:hidden}
 .wg{display:block;font:750 var(--ens)/1.2 var(--body);color:var(--accent);margin-bottom:2px;white-space:normal}
 .nopy .wp,.nopy .spy,.nopy .pyhelp{display:none}
+.noen .wg,.noen .cen{display:none}   /* English off: the English over each word, and under each Fill in character */
 .sent.right .wh,.opt.ok .wh,.opt.ok .wp{color:var(--green)}
 .opt.no .wh,.opt.no .wp{color:var(--red)}
 .sent.gl .poly,.bline.glb .poly{display:inline-block;line-height:1}
@@ -1042,7 +1043,7 @@ body{font-size:22px}
 </head>
 <body>
 <header class="top"><h1>💬 Daily Talk <span class="han">日常对话</span></h1><span class="pill-slot" data-pill-slot></span><span class="stamps" id="stamps">💰 0¢</span></header>
-<nav class="navrow" aria-label="Where to go"><button class="navbtn" id="lvbtn" type="button" hidden>◀ All weeks <span class="han">全部</span></button><a class="navbtn" id="chbtn" href="../../index.html#chinese">◀ Chinese <span class="han">中文课</span></a><button class="navbtn pybtn" id="pybtn" type="button" aria-pressed="true">Pinyin <span class="han">拼音</span>: on</button></nav>
+<nav class="navrow" aria-label="Where to go"><button class="navbtn" id="lvbtn" type="button" hidden>◀ All weeks <span class="han">全部</span></button><a class="navbtn" id="chbtn" href="../../index.html#chinese">◀ Chinese <span class="han">中文课</span></a><button class="navbtn pybtn" id="pybtn" type="button" aria-pressed="true">Pinyin <span class="han">拼音</span>: on</button><button class="navbtn" id="enbtn" type="button" aria-pressed="true">English <span class="han">英文</span>: on</button></nav>
 <div class="daytabs" id="daytabs" role="tablist" aria-label="Parts of this day"></div>
 <div class="wrap" id="app"></div>
 <script>
@@ -1597,8 +1598,14 @@ function sumParts(sp) { var p = 0, o = 0; Object.keys(sp).forEach(function (k) {
 showTotal();
 /* pinyin on or off (the owner, 2026-11-22): one switch in the header hides every pinyin line of the game (over the sentences, on the tiles, by the star
    character); the readings box of a grey character is a dictionary and keeps its pinyin. The choice is saved with the progress. */
-function setPinyin(on, keep) { save.nopy = !on; if (!keep) store(); document.body.classList.toggle('nopy', !on); if (!keep) refit(); var b = document.getElementById('pybtn'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = 'Pinyin <span class="han nopoly">拼音</span>: ' + (on ? 'on' : 'off'); } }
-(function () { var b = document.getElementById('pybtn'); if (b) b.onclick = function () { setPinyin(!!save.nopy); }; setPinyin(!save.nopy, true); })();   // at load nothing is written: the account script must not see a change that is not one
+/* the switches in the top bar: the pinyin, and the English over each word (the owner, 2026-12-05); the English of a whole sentence always stays.
+   Each hides with a class on body (no*), remembered in save, and refits the card, since the sentences grow or shrink. */
+[['pybtn', 'nopy', 'Pinyin <span class="han nopoly">拼音</span>'], ['enbtn', 'noen', 'English <span class="han nopoly">英文</span>']].forEach(function (sw) {
+  var b = document.getElementById(sw[0]), cls = sw[1];
+  function set(on, keep) { save[cls] = !on; if (!keep) store(); document.body.classList.toggle(cls, !on); if (!keep) refit(); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = sw[2] + ': ' + (on ? 'on' : 'off'); } }
+  if (b) b.onclick = function () { set(!!save[cls]); };
+  set(!save[cls], true);   // at load nothing is written: the account script must not see a change that is not one
+});
 function cutSound() { sayTok++; if (voiceDone) voiceDone(); stopSound(); if (pendBtn) pendBtn.classList.remove('waiting'); pending = pendBtn = null; }   // stops what is said now, and what waits to be said
 function sayThen(a, b, alive) {   // say a, and when it is over b (the Chinese after the English, 2026-11-30), unless the child moved on or tapped something else
   if (RECORDING || (alive && !alive())) return;
