@@ -2144,7 +2144,7 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
       clearTimeout(askTimer);
       var took = performance.now() - tTap; dbg('microphone ready after ' + ms(tTap));
       if (!recB.isConnected) { s.getTracks().forEach(function (k) { k.stop(); }); state = 'idle'; release(); return; }
-      stream = s;   // every take and every failure let go of the last stream (release), so there is none to stop here chunks = []; finished = false; takeType = '';
+      stream = s; chunks = []; finished = false; takeType = '';   // every take and every failure let go of the last stream (release), so there is none to stop here
       s.getAudioTracks().forEach(function (k) { k.onended = function () { stopRec(); }; });   // another app took the microphone
       var type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].filter(function (m) { return window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0];
       try {
@@ -2179,7 +2179,8 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
     dbg('my voice played from the file, asked after ' + ms(t0));
   };
   show();
-  return { recB: recB, playB: playB, msg: msg, suspend: function () { stopMine(); if (state !== 'idle') fail('Tap Record me when you are ready.'); },   // the page hidden: the microphone is let go at once, the take dropped (Codex review, 2026-12-02) stopMine: stopMine,
+  // suspend: the page hidden, so the microphone is let go at once and the take dropped (Codex review, 2026-12-02)
+  return { recB: recB, playB: playB, msg: msg, suspend: function () { stopMine(); if (state !== 'idle') fail('Tap Record me when you are ready.'); }, stopMine: stopMine,
     dispose: function () { gone = true; requestId++; detachRecorder(); finished = true; release(); stopMine(); chunks = []; if (audio) { audio.onended = audio.onpause = null; audio.removeAttribute('src'); try { audio.load(); } catch (e) {} } if (url) URL.revokeObjectURL(url); url = null; } };
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden && curRec) curRec.suspend(); });
