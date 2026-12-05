@@ -2172,7 +2172,9 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
       if (gone || request !== requestId || state !== 'ask') return;
       clearTimeout(askTimer);
       var n = err && err.name; dbg('microphone refused: ' + n + (err && err.message ? ' - ' + err.message : ''));
-      fail(n === 'NotAllowedError' || n === 'SecurityError' ? 'The microphone is off for this page. Ask a grown-up to allow it (aA, Website Settings, Microphone), then reload the page.'
+      // where to turn the microphone on: Chrome on the iPad has its own switch in the iPad's Settings (the owner, 2026-12-05)
+      fail(n === 'NotAllowedError' || n === 'SecurityError' ? (/CriOS/.test(navigator.userAgent) ? 'The microphone is off for Chrome. Ask a grown-up to turn it on (iPad Settings, Chrome, Microphone), then reload the page.'
+        : 'The microphone is off for this page. Ask a grown-up to allow it (aA, Website Settings, Microphone), then reload the page.')
         : n === 'NotFoundError' || n === 'NotReadableError' ? 'The microphone is busy or missing. Close other apps and try again.' : 'Could not start the microphone (' + (n || 'unknown') + ').');
     }
   };
@@ -2191,7 +2193,7 @@ function recorder() {   // returns { recB, playB, msg, dispose, suspend, stopMin
   show();
   // suspend: the page hidden, so the microphone is let go at once and the take dropped (Codex review, 2026-12-02)
   return { recB: recB, playB: playB, msg: msg, suspend: function () { stopMine(); if (state !== 'idle') fail('Tap Record me when you are ready.'); }, stopMine: stopMine,
-    dispose: function () { gone = true; requestId++; detachRecorder(); finished = true; release(); stopMine(); chunks = []; if (audio) { audio.onended = audio.onpause = null; audio.removeAttribute('src'); try { audio.load(); } catch (e) {} } if (url) URL.revokeObjectURL(url); url = null; } };
+    dispose: function () { gone = true; requestId++; detachRecorder(); finished = true; release(true); stopMine(); chunks = []; if (audio) { audio.onended = audio.onpause = null; audio.removeAttribute('src'); try { audio.load(); } catch (e) {} } if (url) URL.revokeObjectURL(url); url = null; } };
 }
 document.addEventListener('visibilitychange', function () { if (!document.hidden) return; if (curRec) curRec.suspend(); dropKept(); });
 window.addEventListener('pagehide', function () { if (curRec) menu(); });   // leaving the app ends a recording
