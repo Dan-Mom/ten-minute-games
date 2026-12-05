@@ -2036,8 +2036,8 @@ function popBox(cls, label, onShut, escOk) {
 function writePopup(ch, it, n) {
   if (document.querySelector('.writepop')) return;
   var word = it.w[n];
-  var hearIt = word.length === 1 && '了得的着吗么呢吧地不'.indexOf(ch) >= 0 ? sentOf(it) : word;   // a bare 了, 得, 不 … is read in another way than in its sentence
-  var wb = writeBox({ c: ch, py: it.p[n], en: word.length > 1 ? 'in ' + word : '', hear: hearIt });
+  // the tapped word itself, never the sentence (the owner, 2026-12-05); a lone 得 read "de" is recorded so (voice-lines.cjs)
+  var hearIt = word, wb = writeBox({ c: ch, py: it.p[n], en: word.length > 1 ? 'in ' + word : '', hear: hearIt });
   var pop = popBox('writepop', 'Write ' + ch, function () { if (curWrite === wb) curWrite = null; }, function () { return !document.querySelector('.polybox'); });   // Esc: the readings box above it closes first
   pop.box.classList.add('wpop'); pop.box.appendChild(wb.el);   // not "wbig": the shared stylesheet gives .wbig a 52px size and a tight line height
   if (POLY[ch]) { var pr = E('div', 'row'), pb = E('button', 'btn ghost', 'All readings <span class="han nopoly">多音字</span>'); pb.type = 'button'; pb.onclick = function () { polyOpen(ch); }; pr.appendChild(pb); pop.box.appendChild(pr); }
