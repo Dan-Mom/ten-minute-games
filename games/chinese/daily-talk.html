@@ -1671,8 +1671,9 @@ function dbg(m) {
   if (!DBGON) return;
   DBGL.push(m); if (DBGL.length > 12) DBGL.shift();
   var d = document.getElementById('dbg');
-  if (!d) { d = document.createElement('pre'); d.id = 'dbg'; d.setAttribute('style', 'position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:6px 10px;background:rgba(0,0,0,.8);color:#7CFC00;font:13px/1.35 monospace;white-space:pre-wrap;pointer-events:none'); document.body.appendChild(d); }
-  d.textContent = 'iOS=' + IOS + ' fastiOS=' + IOS_FAST + ' ' + sessionInfo() + ' recordings=' + (VKEYS ? Object.keys(VKEYS).length : 'not loaded') + '\n' + DBGL.join('\n');
+  // a small box in the top-left corner, over the title: at the bottom it hid Next on the iPad (the owner, 2026-12-05)
+  if (!d) { d = document.createElement('pre'); d.id = 'dbg'; d.setAttribute('style', 'position:fixed;left:0;top:0;width:min(60vw,560px);z-index:99999;margin:0;padding:4px 8px;background:rgba(0,0,0,.75);color:#7CFC00;font:11px/1.3 monospace;white-space:pre;overflow:hidden;pointer-events:none'); document.body.appendChild(d); }
+  d.textContent = ['iOS=' + IOS + ' fastiOS=' + IOS_FAST + ' ' + sessionInfo() + ' recordings=' + (VKEYS ? Object.keys(VKEYS).length : 'not loaded')].concat(DBGL.slice(-8)).map(function (l) { return l.slice(0, 90); }).join('\n');
 }
 
 /* ---------- small pieces ---------- */
