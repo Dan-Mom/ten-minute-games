@@ -866,7 +866,7 @@ body{min-height:100vh;min-height:100dvh}   /* the shared 100vh is taller than th
 .recplay[hidden]{display:none}
 .dock{position:sticky;bottom:0;z-index:4;margin-top:12px;padding:8px 0 4px;background:var(--card);border-top:1px solid var(--line)}
 .dock .row,.qbox .row{gap:8px;margin-top:4px}
-.qdock:not(:has(button)){display:none}
+.qdock[hidden]{display:none}   /* until the question is answered (runQs): a :has(button) rule here never showed it again on the owner's iPad */
 .learnnav .btn{flex:1 1 115px;max-width:235px}
 .learndock{position:static}
 .big .fb,.dock .fb{min-height:0;margin:0;font:800 19px/1.35 var(--body)}
@@ -2328,6 +2328,7 @@ function runQs(D, S, st, qs, round, doneCb) {
     var q = qs[k]; app.innerHTML = '';
     head(D, S, k, qs.length, round);
     var panel = E('div', 'panel'), box = E('div', 'qbox two'), fb = E('div', 'fb'), nav = E('div', 'row'), dock = E('div', 'dock qdock'); panel.appendChild(box);
+    dock.hidden = true;   // shown once answered. Not by CSS :has(button): the owner's iPad never showed it again once Next came in (Listen, 2026-12-05)
     q.render(box, function (ok, sayText) {
       beepPrep();   // the sound system is woken inside the tap
       if (round === 1) st.of += 1;
@@ -2337,7 +2338,7 @@ function runQs(D, S, st, qs, round, doneCb) {
       afterPaint(function () { beep(ok); setTimeout(function () { if (!panel.isConnected) return; say(sayText); }, 250); });   // not over the next question after a quick Next
       var nb = E('button', 'btn', k + 1 < qs.length ? 'Next ▶' : 'Done ▶'); nb.type = 'button';
       nb.onclick = function () { afterVoice(function () { k++; show(); }, nb); }; nav.appendChild(nb);
-      dock.appendChild(nav);
+      dock.appendChild(nav); dock.hidden = false;
       fitQ(box); fitCard();   // the question and the answers (now with their English over each word, and the answer and Next below) stay on one line, at one size, on the screen
     });
     fb.setAttribute('aria-live', 'polite'); dock.appendChild(fb);
